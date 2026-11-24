@@ -8,3 +8,4 @@ __pycache__/
 .denote_cache/
 .ua/
 .rehearsal/
+.venv/

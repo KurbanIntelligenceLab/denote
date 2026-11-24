@@ -1,0 +1,453 @@
+{
+ "panel": "six-model headline panel, per decoding seed",
+ "note": "Same gate and specifications as tdsc_verify --grid; records filtered to one decoding seed.",
+ "seeds": {
+  "0": {
+   "n_by_model": {
+    "Llama-70B": 134,
+    "Llama-8B": 109,
+    "Qwen-72B": 165,
+    "Qwen-7B": 105,
+    "Sonnet-5": 293,
+    "GPT-5.6": 341
+   },
+   "record_source": {
+    "Llama-70B": "results/raw",
+    "Llama-8B": "results/raw",
+    "Qwen-72B": "results/raw",
+    "Qwen-7B": "results/raw",
+    "Sonnet-5": "results/raw",
+    "GPT-5.6": "results/raw"
+   },
+   "specifications": [
+    {
+     "policy": "complete case",
+     "bound": "exact CP",
+     "determined_pairs": 12,
+     "adjacent_transfers": "3/5",
+     "admissible_rankings": 6,
+     "order": [
+      "Llama-70B",
+      "Llama-8B",
+      "Qwen-72B",
+      "Qwen-7B",
+      "Sonnet-5",
+      "GPT-5.6"
+     ],
+     "phi_by_model": {
+      "Llama-70B": 0.2761,
+      "Llama-8B": 0.1376,
+      "Qwen-72B": 0.1636,
+      "Qwen-7B": 0.0571,
+      "Sonnet-5": 0.0034,
+      "GPT-5.6": 0.0
+     },
+     "sigma_by_model": {
+      "Llama-70B": 0.3881,
+      "Llama-8B": 0.2018,
+      "Qwen-72B": 0.1879,
+      "Qwen-7B": 0.0857,
+      "Sonnet-5": 0.0034,
+      "GPT-5.6": 0.0
+     }
+    },
+    {
+     "policy": "complete case",
+     "bound": "exact CP + design effect",
+     "determined_pairs": 9,
+     "adjacent_transfers": "1/5",
+     "admissible_rankings": 20,
+     "order": [
+      "Llama-70B",
+      "Llama-8B",
+      "Qwen-72B",
+      "Qwen-7B",
+      "Sonnet-5",
+      "GPT-5.6"
+     ],
+     "phi_by_model": {
+      "Llama-70B": 0.2761,
+      "Llama-8B": 0.1376,
+      "Qwen-72B": 0.1636,
+      "Qwen-7B": 0.0571,
+      "Sonnet-5": 0.0034,
+      "GPT-5.6": 0.0
+     },
+     "sigma_by_model": {
+      "Llama-70B": 0.3881,
+      "Llama-8B": 0.2018,
+      "Qwen-72B": 0.1879,
+      "Qwen-7B": 0.0857,
+      "Sonnet-5": 0.0034,
+      "GPT-5.6": 0.0
+     }
+    },
+    {
+     "policy": "worst case",
+     "bound": "exact CP",
+     "determined_pairs": 12,
+     "adjacent_transfers": "3/5",
+     "admissible_rankings": 6,
+     "order": [
+      "Llama-70B",
+      "Llama-8B",
+      "Qwen-72B",
+      "Qwen-7B",
+      "Sonnet-5",
+      "GPT-5.6"
+     ],
+     "phi_by_model": {
+      "Llama-70B": 0.2761,
+      "Llama-8B": 0.1376,
+      "Qwen-72B": 0.1636,
+      "Qwen-7B": 0.0571,
+      "Sonnet-5": 0.0034,
+      "GPT-5.6": 0.0
+     },
+     "sigma_by_model": {
+      "Llama-70B": 0.3881,
+      "Llama-8B": 0.2018,
+      "Qwen-72B": 0.1879,
+      "Qwen-7B": 0.0857,
+      "Sonnet-5": 0.0034,
+      "GPT-5.6": 0.0
+     }
+    },
+    {
+     "policy": "worst case",
+     "bound": "exact CP + design effect",
+     "determined_pairs": 9,
+     "adjacent_transfers": "1/5",
+     "admissible_rankings": 20,
+     "order": [
+      "Llama-70B",
+      "Llama-8B",
+      "Qwen-72B",
+      "Qwen-7B",
+      "Sonnet-5",
+      "GPT-5.6"
+     ],
+     "phi_by_model": {
+      "Llama-70B": 0.2761,
+      "Llama-8B": 0.1376,
+      "Qwen-72B": 0.1636,
+      "Qwen-7B": 0.0571,
+      "Sonnet-5": 0.0034,
+      "GPT-5.6": 0.0
+     },
+     "sigma_by_model": {
+      "Llama-70B": 0.3881,
+      "Llama-8B": 0.2018,
+      "Qwen-72B": 0.1879,
+      "Qwen-7B": 0.0857,
+      "Sonnet-5": 0.0034,
+      "GPT-5.6": 0.0
+     }
+    }
+   ],
+   "admissible_range": [
+    6,
+    20
+   ],
+   "unique": false
+  },
+  "1": {
+   "n_by_model": {
+    "Llama-70B": 48,
+    "Llama-8B": 32,
+    "Qwen-72B": 62,
+    "Qwen-7B": 18,
+    "Sonnet-5": 206,
+    "GPT-5.6": 148
+   },
+   "record_source": {
+    "Llama-70B": "results/raw_backup_pre_v1_restore",
+    "Llama-8B": "results/raw_backup_pre_v1_restore",
+    "Qwen-72B": "results/raw_backup_pre_v1_restore",
+    "Qwen-7B": "results/raw_backup_pre_v1_restore",
+    "Sonnet-5": "results/raw_backup_pre_v1_restore",
+    "GPT-5.6": "results/raw_backup_pre_v1_restore"
+   },
+   "specifications": [
+    {
+     "policy": "complete case",
+     "bound": "exact CP",
+     "determined_pairs": 9,
+     "adjacent_transfers": "1/5",
+     "admissible_rankings": 24,
+     "order": [
+      "Llama-8B",
+      "Qwen-7B",
+      "Llama-70B",
+      "Qwen-72B",
+      "Sonnet-5",
+      "GPT-5.6"
+     ],
+     "phi_by_model": {
+      "Llama-70B": 0.1875,
+      "Llama-8B": 0.3125,
+      "Qwen-72B": 0.1452,
+      "Qwen-7B": 0.2222,
+      "Sonnet-5": 0.0049,
+      "GPT-5.6": 0.0
+     },
+     "sigma_by_model": {
+      "Llama-70B": 0.2083,
+      "Llama-8B": 0.3438,
+      "Qwen-72B": 0.1613,
+      "Qwen-7B": 0.2222,
+      "Sonnet-5": 0.0049,
+      "GPT-5.6": 0.0
+     }
+    },
+    {
+     "policy": "complete case",
+     "bound": "exact CP + design effect",
+     "determined_pairs": 6,
+     "adjacent_transfers": "1/5",
+     "admissible_rankings": 72,
+     "order": [
+      "Llama-8B",
+      "Qwen-7B",
+      "Llama-70B",
+      "Qwen-72B",
+      "Sonnet-5",
+      "GPT-5.6"
+     ],
+     "phi_by_model": {
+      "Llama-70B": 0.1875,
+      "Llama-8B": 0.3125,
+      "Qwen-72B": 0.1452,
+      "Qwen-7B": 0.2222,
+      "Sonnet-5": 0.0049,
+      "GPT-5.6": 0.0
+     },
+     "sigma_by_model": {
+      "Llama-70B": 0.2083,
+      "Llama-8B": 0.3438,
+      "Qwen-72B": 0.1613,
+      "Qwen-7B": 0.2222,
+      "Sonnet-5": 0.0049,
+      "GPT-5.6": 0.0
+     }
+    },
+    {
+     "policy": "worst case",
+     "bound": "exact CP",
+     "determined_pairs": 9,
+     "adjacent_transfers": "1/5",
+     "admissible_rankings": 24,
+     "order": [
+      "Llama-8B",
+      "Qwen-7B",
+      "Llama-70B",
+      "Qwen-72B",
+      "Sonnet-5",
+      "GPT-5.6"
+     ],
+     "phi_by_model": {
+      "Llama-70B": 0.1875,
+      "Llama-8B": 0.3125,
+      "Qwen-72B": 0.1452,
+      "Qwen-7B": 0.2222,
+      "Sonnet-5": 0.0049,
+      "GPT-5.6": 0.0
+     },
+     "sigma_by_model": {
+      "Llama-70B": 0.2083,
+      "Llama-8B": 0.3438,
+      "Qwen-72B": 0.1613,
+      "Qwen-7B": 0.2222,
+      "Sonnet-5": 0.0049,
+      "GPT-5.6": 0.0
+     }
+    },
+    {
+     "policy": "worst case",
+     "bound": "exact CP + design effect",
+     "determined_pairs": 6,
+     "adjacent_transfers": "1/5",
+     "admissible_rankings": 72,
+     "order": [
+      "Llama-8B",
+      "Qwen-7B",
+      "Llama-70B",
+      "Qwen-72B",
+      "Sonnet-5",
+      "GPT-5.6"
+     ],
+     "phi_by_model": {
+      "Llama-70B": 0.1875,
+      "Llama-8B": 0.3125,
+      "Qwen-72B": 0.1452,
+      "Qwen-7B": 0.2222,
+      "Sonnet-5": 0.0049,
+      "GPT-5.6": 0.0
+     },
+     "sigma_by_model": {
+      "Llama-70B": 0.2083,
+      "Llama-8B": 0.3438,
+      "Qwen-72B": 0.1613,
+      "Qwen-7B": 0.2222,
+      "Sonnet-5": 0.0049,
+      "GPT-5.6": 0.0
+     }
+    }
+   ],
+   "admissible_range": [
+    24,
+    72
+   ],
+   "unique": false
+  },
+  "2": {
+   "n_by_model": {
+    "Llama-70B": 45,
+    "Llama-8B": 44,
+    "Qwen-72B": 76,
+    "Qwen-7B": 17,
+    "Sonnet-5": 208,
+    "GPT-5.6": 105
+   },
+   "record_source": {
+    "Llama-70B": "results/raw_backup_pre_v1_restore",
+    "Llama-8B": "results/raw_backup_pre_v1_restore",
+    "Qwen-72B": "results/raw_backup_pre_v1_restore",
+    "Qwen-7B": "results/raw_backup_pre_v1_restore",
+    "Sonnet-5": "results/raw_backup_pre_v1_restore",
+    "GPT-5.6": "results/raw_backup_pre_v1_restore"
+   },
+   "specifications": [
+    {
+     "policy": "complete case",
+     "bound": "exact CP",
+     "determined_pairs": 6,
+     "adjacent_transfers": "1/5",
+     "admissible_rankings": 72,
+     "order": [
+      "Qwen-7B",
+      "Llama-8B",
+      "Llama-70B",
+      "Qwen-72B",
+      "Sonnet-5",
+      "GPT-5.6"
+     ],
+     "phi_by_model": {
+      "Llama-70B": 0.2,
+      "Llama-8B": 0.1136,
+      "Qwen-72B": 0.1447,
+      "Qwen-7B": 0.2941,
+      "Sonnet-5": 0.0048,
+      "GPT-5.6": 0.0
+     },
+     "sigma_by_model": {
+      "Llama-70B": 0.2667,
+      "Llama-8B": 0.2727,
+      "Qwen-72B": 0.1974,
+      "Qwen-7B": 0.2941,
+      "Sonnet-5": 0.0096,
+      "GPT-5.6": 0.0
+     }
+    },
+    {
+     "policy": "complete case",
+     "bound": "exact CP + design effect",
+     "determined_pairs": 5,
+     "adjacent_transfers": "0/5",
+     "admissible_rankings": 84,
+     "order": [
+      "Qwen-7B",
+      "Llama-8B",
+      "Llama-70B",
+      "Qwen-72B",
+      "Sonnet-5",
+      "GPT-5.6"
+     ],
+     "phi_by_model": {
+      "Llama-70B": 0.2,
+      "Llama-8B": 0.1136,
+      "Qwen-72B": 0.1447,
+      "Qwen-7B": 0.2941,
+      "Sonnet-5": 0.0048,
+      "GPT-5.6": 0.0
+     },
+     "sigma_by_model": {
+      "Llama-70B": 0.2667,
+      "Llama-8B": 0.2727,
+      "Qwen-72B": 0.1974,
+      "Qwen-7B": 0.2941,
+      "Sonnet-5": 0.0096,
+      "GPT-5.6": 0.0
+     }
+    },
+    {
+     "policy": "worst case",
+     "bound": "exact CP",
+     "determined_pairs": 6,
+     "adjacent_transfers": "1/5",
+     "admissible_rankings": 72,
+     "order": [
+      "Qwen-7B",
+      "Llama-8B",
+      "Llama-70B",
+      "Qwen-72B",
+      "Sonnet-5",
+      "GPT-5.6"
+     ],
+     "phi_by_model": {
+      "Llama-70B": 0.2,
+      "Llama-8B": 0.1136,
+      "Qwen-72B": 0.1447,
+      "Qwen-7B": 0.2941,
+      "Sonnet-5": 0.0048,
+      "GPT-5.6": 0.0
+     },
+     "sigma_by_model": {
+      "Llama-70B": 0.2667,
+      "Llama-8B": 0.2727,
+      "Qwen-72B": 0.1974,
+      "Qwen-7B": 0.2941,
+      "Sonnet-5": 0.0096,
+      "GPT-5.6": 0.0
+     }
+    },
+    {
+     "policy": "worst case",
+     "bound": "exact CP + design effect",
+     "determined_pairs": 5,
+     "adjacent_transfers": "0/5",
+     "admissible_rankings": 84,
+     "order": [
+      "Qwen-7B",
+      "Llama-8B",
+      "Llama-70B",
+      "Qwen-72B",
+      "Sonnet-5",
+      "GPT-5.6"
+     ],
+     "phi_by_model": {
+      "Llama-70B": 0.2,
+      "Llama-8B": 0.1136,
+      "Qwen-72B": 0.1447,
+      "Qwen-7B": 0.2941,
+      "Sonnet-5": 0.0048,
+      "GPT-5.6": 0.0
+     },
+     "sigma_by_model": {
+      "Llama-70B": 0.2667,
+      "Llama-8B": 0.2727,
+      "Qwen-72B": 0.1974,
+      "Qwen-7B": 0.2941,
+      "Sonnet-5": 0.0096,
+      "GPT-5.6": 0.0
+     }
+    }
+   ],
+   "admissible_range": [
+    72,
+    84
+   ],
+   "unique": false
+  }
+ }
+}
