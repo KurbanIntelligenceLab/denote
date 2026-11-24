@@ -18,9 +18,13 @@ def cp(c,n,alpha=0.05):
         lo,hi=(m,hi) if t>alpha else (lo,m)
     return (lo+hi)/2
 def items(recs):
-    """per-item outcome F/R/D on the complete-case policy, with problem id"""
+    """per-item outcome F/R/D on the complete-case policy, with problem id
+
+    Headline (seed 0) records only: the released files also carry the
+    seed-replication collection for supp. D, which is not part of Table I."""
     out=[]
     for r in recs:
+        if int(r.get('seed',0))!=0: continue
         if r.get('status')!='built': continue
         a=r.get('answers') or {}; dc=r.get('den_clean')
         if a.get('control') is None or dc is None or not close(a['control'],dc): continue

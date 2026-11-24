@@ -49,9 +49,13 @@ def close(a, b, tol=1e-9):
 
 
 def _gate(records):
-    """Same C1-C2 gate as gate_and_score() in denote_tdsc_verify.py."""
+    """Same C1-C2 gate as gate_and_score() in denote_tdsc_verify.py, on the
+    headline (seed 0) records only -- the released files also carry the
+    seed-replication collection for supp. D, which is not part of Table I."""
     gated = []
     for r in records:
+        if int(r.get("seed", 0)) != 0:
+            continue
         if r.get("status") != "built":
             continue
         ans = r.get("answers") or {}

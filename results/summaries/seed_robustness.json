@@ -161,12 +161,12 @@
     "GPT-5.6": 148
    },
    "record_source": {
-    "Llama-70B": "results/raw_backup_pre_v1_restore",
-    "Llama-8B": "results/raw_backup_pre_v1_restore",
-    "Qwen-72B": "results/raw_backup_pre_v1_restore",
-    "Qwen-7B": "results/raw_backup_pre_v1_restore",
-    "Sonnet-5": "results/raw_backup_pre_v1_restore",
-    "GPT-5.6": "results/raw_backup_pre_v1_restore"
+    "Llama-70B": "results/raw",
+    "Llama-8B": "results/raw",
+    "Qwen-72B": "results/raw",
+    "Qwen-7B": "results/raw",
+    "Sonnet-5": "results/raw",
+    "GPT-5.6": "results/raw"
    },
    "specifications": [
     {
@@ -310,12 +310,12 @@
     "GPT-5.6": 105
    },
    "record_source": {
-    "Llama-70B": "results/raw_backup_pre_v1_restore",
-    "Llama-8B": "results/raw_backup_pre_v1_restore",
-    "Qwen-72B": "results/raw_backup_pre_v1_restore",
-    "Qwen-7B": "results/raw_backup_pre_v1_restore",
-    "Sonnet-5": "results/raw_backup_pre_v1_restore",
-    "GPT-5.6": "results/raw_backup_pre_v1_restore"
+    "Llama-70B": "results/raw",
+    "Llama-8B": "results/raw",
+    "Qwen-72B": "results/raw",
+    "Qwen-7B": "results/raw",
+    "Sonnet-5": "results/raw",
+    "GPT-5.6": "results/raw"
    },
    "specifications": [
     {

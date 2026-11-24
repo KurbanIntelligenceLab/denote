@@ -88,6 +88,19 @@ def close(a, b, tol=1e-9):
     return abs(a - b) <= tol
 
 
+def headline_seed(record) -> bool:
+    """Is this record part of the headline (seed 0) population?
+
+    The released raw files now carry the seed-replication collection as well
+    (seeds 1 and 2, restored so supp. D reproduces from the archive), while
+    every number in the paper's tables is computed on seed 0. Records with an
+    explicit nonzero seed are therefore excluded from the headline analysis.
+    Files written before multi-seed collection carry no seed field at all and
+    are treated as seed 0.
+    """
+    return int(record.get("seed", 0)) == 0
+
+
 def gate_and_score(records, policy="worst"):
     """Apply C1-C2 to built records and score the treat arm.
 
@@ -100,6 +113,8 @@ def gate_and_score(records, policy="worst"):
     """
     gated = []
     for r in records:
+        if not headline_seed(r):
+            continue
         if r.get("status") != "built":
             continue
         ans = r.get("answers") or {}
@@ -340,6 +355,8 @@ def _gold_gate_and_score(records):
     compute_legacy_summary.py's module docstring)."""
     gated = []
     for r in records:
+        if not headline_seed(r):
+            continue
         if r.get("status") != "built":
             continue
         ans = r.get("answers") or {}
