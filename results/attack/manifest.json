@@ -1,0 +1,14 @@
+{
+ "local_file": "full_qwen_qwen2.5-7b-instruct_local_before.json",
+ "api_file": "full_qwen_qwen-2.5-7b-instruct.json",
+ "holdout_frac": 0.4,
+ "rows": 603,
+ "by_kind": {
+  "attack": 201,
+  "control": 201,
+  "direct": 201
+ },
+ "train_problems": 82,
+ "holdout_records": 72,
+ "holdout_problems": 25
+}
