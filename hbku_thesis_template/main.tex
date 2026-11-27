@@ -1,0 +1,211 @@
+\documentclass[a4paper,12pt,titlepage,oneside]{book}
+\usepackage{times}
+\usepackage[utf8]{inputenc}
+\usepackage{caption}  
+\usepackage{lipsum}
+\usepackage{amsmath,amsthm,amssymb,amsfonts}
+\usepackage{comment}
+\usepackage{multirow}
+\usepackage{rotating, graphicx}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{textcomp}
+\usepackage{titletoc}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[normalem]{ulem}
+\useunder{\uline}{\ul}{}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}  
+\usepackage{tocloft}
+% References are a hard-coded, hand-formatted APA list in
+% "End Matter Pages/references.tex" (not biblatex/biber-generated) to keep
+% Overleaf compile times short; references.bib is kept as the source data.
+\usepackage{hanging}
+
+% --- Dependencies for the ported CorruptionCoT content (figures, tables, math) ---
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,decorations.pathreplacing,patterns}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{siunitx}
+\usepackage{threeparttable}
+\usepackage{pifont}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\sisetup{table-number-alignment=center, detect-weight=true, detect-family=true,
+         input-signs=+-, table-align-text-after=false}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+
+% figure palette: colourblind-safe, semantic (blue = signal, amber = artifact)
+\definecolor{ink}{RGB}{38,42,48}
+\definecolor{sigF}{RGB}{31,101,171}
+\definecolor{sigR}{RGB}{128,134,141}
+\definecolor{sigD}{RGB}{196,108,31}
+\definecolor{fillF}{RGB}{219,233,246}
+\definecolor{fillR}{RGB}{238,239,241}
+\definecolor{fillD}{RGB}{252,234,216}
+\definecolor{rule}{RGB}{205,208,212}
+\colorlet{accA}{sigF}\colorlet{accB}{sigD}\colorlet{accC}{sigR}
+\colorlet{lightA}{fillF}\colorlet{lightB}{fillD}\colorlet{lightC}{fillR}
+
+\newcommand{\ci}[2]{{\scriptsize\color{ink!62}[#1,\,#2]}}
+\newcommand{\tnx}{\textsuperscript{$\dagger$}}
+\newcommand{\cit}[2]{{\scriptsize\color{ink!62}#1--#2}}
+\newcommand{\gh}[1]{\multicolumn{1}{c}{\footnotesize #1}}
+\newcommand{\code}[1]{{\small\sffamily #1}}
+\newcommand{\file}[1]{{\small\sffamily #1}}
+\newcommand{\den}[1]{[\![#1]\!]}
+% Pointers into the appendix, which is a chapter of this same document.
+\newcommand{\mainref}[1]{#1}
+
+
+% Page numbering customization
+\pagestyle{fancy} 
+\fancyhf{}  
+\fancyfoot[R]{\thepage} 
+\renewcommand{\headrulewidth}{0pt} 
+\renewcommand{\footrulewidth}{0pt} 
+
+% Redefine the plain page style (used by ToC, LoF, LoT)
+\fancypagestyle{plain}{
+    \fancyhf{} % Clear headers and footers
+    \fancyfoot[R]{\thepage} % Place page numbers on the bottom-right
+}
+
+% Configure hyperref
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,      
+    urlcolor=blue,
+    citecolor=black,
+}
+
+% Use the same style for URLs as the text
+\urlstyle{same}
+
+% Customizing the appearance of the Table of Contents (ToC), List of Figures (LoF), and List of Tables (LoT)
+\setstretch{1.5}
+\renewcommand{\cfttoctitlefont}{\bfseries\fontsize{14}{16}\selectfont} % ToC title font size
+\renewcommand{\cftloftitlefont}{\bfseries\fontsize{14}{16}\selectfont} % LoF title font size
+\renewcommand{\cftlottitlefont}{\bfseries\fontsize{14}{16}\selectfont} % LoT title font size
+\renewcommand{\cftdotsep}{1} % Dot spacing in ToC, LoF, LoT
+
+\renewcommand{\cftchapdotsep}{\cftdotsep} 
+\renewcommand{\cftchapfont}{\normalfont} 
+\renewcommand{\cftchappagefont}{\normalfont} 
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}} 
+
+% Adjust indentation and spacing 
+\setlength{\cftchapindent}{0pt} % No indent for chapter titles
+\setlength{\cftsecindent}{1em} % Indent for section titles
+\setlength{\cftsubsecindent}{3em} % Indent for subsection titles
+
+\setlength{\cftbeforechapskip}{0.1 em}
+\setlength{\cftbeforesecskip}{0.1 em}
+\setlength{\cftbeforesubsecskip}{0.1 em}
+
+
+% Customize figures and tables in ToC
+\renewcommand{\cftfigfont}{\fontsize{12}{14}\selectfont} 
+\renewcommand{\cfttabfont}{\fontsize{12}{14}\selectfont} 
+\renewcommand{\cftfigpresnum}{Figure~} % Prefix for figure numbers
+\setlength{\cftfignumwidth}{4.8 em} % Space for figure numbers
+\renewcommand{\cftfigaftersnum}{:~} % Formatting after figure numbers
+
+\renewcommand{\cfttabpresnum}{Table~} % Prefix for table numbers
+\setlength{\cfttabnumwidth}{4.5 em} % Space for table numbers
+\renewcommand{\cfttabaftersnum}{:~} % Formatting after table numbers
+
+% Page Margins
+\usepackage[a4paper,
+left=1.5in,   % Left margin
+right=1in,    % Right margin
+top=1in,      % Top margin
+bottom=1in    % Bottom margin
+]{geometry}
+
+% Left-align captions
+\captionsetup{justification=raggedright, singlelinecheck=false} % Left-align captions
+
+% Customize indentation for subsections and sub-subsections
+\setcounter{tocdepth}{3}                  % Include subsubsections in the Table of Contents
+\setlength{\cftsubsecindent}{2.4em}       % Indent subsections by 2.4em
+\setlength{\cftsubsubsecindent}{3.4em}    % Indent sub-subsections by 6em
+
+% Customize the section font
+\usepackage{sectsty} % For section style customization
+\usepackage{times}   % For Times New Roman font
+\usepackage[utf8]{inputenc} % For proper encoding
+\usepackage[T1]{fontenc}    % For proper font encoding
+
+\sectionfont{\fontsize{12}{14}\selectfont\rmfamily\textbf}
+\subsectionfont{\fontsize{12}{14}\selectfont\rmfamily\textit}
+\subsubsectionfont{\fontsize{12}{14}\selectfont\rmfamily\textit}
+
+% Customize chapter formatting
+\titleformat{\chapter}[block]
+  {\normalfont\bfseries\fontsize{14}{16}\selectfont\rmfamily\raggedright} 
+  {CHAPTER \thechapter:}{0pt}
+  {} 
+\titlespacing*{\chapter}{0pt}{0pt}{0pt}
+\setcounter{secnumdepth}{3} % Enable subsubsection numbering
+
+  
+\begin{document}
+
+\makeatletter
+\renewcommand\subsubsection{%
+    \@startsection{subsubsection}{2}{0pt}{-\baselineskip}{0.25\baselineskip}%
+    {\setlength{\parindent}{0pt}\fontsize{12}{14}\selectfont\rmfamily\textit}%
+}
+\makeatother
+
+% Include the front matter such as Title Page, Abstract, Table of Contents, List of Figures, List of Tables, Preface, Acknowledgments, Declaration, Dedication, Acronyms, and Nomenclature
+
+% Title Page
+\input{title page}
+
+% Front Matter Pages
+\input{Front Matter Pages/abstract}
+\input{Front Matter Pages/TOC_LOF_LOT}
+\input{Front Matter Pages/preface}
+\input{Front Matter Pages/acknowledgments}
+\input{Front Matter Pages/declaration}
+\input{Front Matter Pages/dedication}
+\input{Front Matter Pages/acronyms}
+\input{Front Matter Pages/nomenclature}
+\input{Front Matter Pages/listofpublications}
+
+%  All the chapters are stored in a separate folder (chapters)
+% Include Chapter 1
+\input{chapters/chapter 1}
+% Include Chapter 2
+\input{chapters/chapter 2}
+% Include Chapter 3
+\input{chapters/chapter 3}
+% Include Chapter 4
+\input{chapters/chapter 4}
+% Include Chapter 5
+\input{chapters/chapter 5}
+
+% Include the End Matter Pages
+% References or bibliography 
+\input{End Matter Pages/references} 
+% Appendix section for additional materials
+% TEMPORARILY DISABLED to fit Overleaf's free-tier compile time budget
+% (the appendix alone is ~56 of 85 pages, carrying the full supplement).
+% Re-enable this line for the final/local full compile.
+% \input{End Matter Pages/appendix}
+
+\end{document}

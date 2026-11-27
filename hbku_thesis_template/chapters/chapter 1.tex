@@ -1,0 +1,43 @@
+% Chapter 1
+\phantomsection
+\setstretch{1.5}
+\justify
+\fontsize{14}{16}\selectfont
+\setlength{\parindent}{0pt}
+\setcounter{chapter}{1}
+\chapter*{CHAPTER 1: INTRODUCTION}
+\pagenumbering{arabic}
+\label{chap:introduction}
+\addcontentsline{toc}{chapter}{\textnormal{CHAPTER \thechapter: INTRODUCTION}}
+\fontsize{12}{14}\selectfont
+\vspace{\baselineskip}
+
+Large language models (LLMs) increasingly generate intermediate reasoning steps, commonly referred to as chain-of-thought (CoT) traces, before producing their final answers. These traces offer a potential means of understanding and monitoring model behavior, particularly in settings where the reliability of model-generated decisions matters. Their usefulness for oversight, however, depends on whether the recorded reasoning actually influences the model's answer rather than merely providing a plausible explanation. A common approach to evaluating this property is to intervene on the reasoning trace and observe whether the final answer changes (Radhakrishnan et al., 2023; Atanasova et al., 2023; Lanham et al., 2023). The resulting corruption sensitivity score is frequently interpreted as evidence of reasoning faithfulness and used to compare models or assess the effects of training (Bentham et al., 2024; Chen et al., 2025). Such interpretations become consequential when reasoning traces are used to support model monitoring and assurance (Korbak et al., 2025).
+
+The central limitation of corruption-based evaluation is that an answer change does not establish why the change occurred (Reitich, 2026). When an intermediate reasoning step is modified, the model may incorporate the altered information into its subsequent computation and produce the answer implied by the edited trace. Alternatively, the intervention may disrupt the continuation, causing the model to produce an answer supported by neither the original nor the modified reasoning. Both outcomes are counted as evidence of sensitivity, although only the former demonstrates that the edited reasoning was propagated into the answer. This distinction is not merely a source of statistical noise. It reflects an ambiguity in what the measurement captures, which cannot be resolved simply by increasing the number of evaluated examples.
+
+We formalize this ambiguity by distinguishing three possible outcomes of a reasoning intervention: \emph{follow}, when the answer matches the edited trace's computed result; \emph{restore}, when it matches the original result; and \emph{derail}, when it matches neither. For interventions where both traces have well-defined, distinct results and the clean answer agrees with the original trace, these outcomes form an exhaustive partition. Consequently, the observed corruption sensitivity satisfies
+\begin{equation}
+\label{eq:intro-decomposition}
+\sigma = \varphi + \delta, \qquad \varphi \leq \sigma,
+\end{equation}
+where $\sigma$ is the probability of an answer change, $\varphi$ is the probability of following the edited trace, and $\delta$ is the probability of derailment. The equality establishes that corruption sensitivity is an upper bound on edited-trace propagation rather than a direct measure of it. Without information about derailment, a high sensitivity score does not necessarily imply a high propagation rate. Importantly, this result concerns how a model responds to an externally modified trace; it does not, by itself, establish whether the model relied on the original trace when generating its initial answer.
+
+This distinction has direct implications for the reliability of model evaluations and the assurance claims built upon them. A model may achieve a higher sensitivity score because it is more easily disrupted by corrupted reasoning, rather than because its answers depend more strongly on the computations expressed in the trace. As a result, sensitivity-based comparisons may misrepresent the relative propagation behavior of different models. The problem also creates an incentive to optimize an imperfect metric: increasing derailment can improve the reported score without improving the underlying behavior it is intended to capture. For systems that rely on reasoning traces as a basis for supervision, the resulting concern is whether a reported faithfulness score supports the conclusions drawn from it. Figure~\ref{fig:method} illustrates the ambiguity underlying the measurement, while Figure~\ref{fig:teaser} shows its consequences for model comparisons.
+
+To address this problem, we develop a framework that characterizes what can and cannot be inferred from corruption sensitivity. We first derive sharp identification bounds for edited-trace propagation and establish conditions under which comparisons of sensitivity scores preserve the ordering of propagation rates. We then introduce a denotational evaluator that computes the results implied by original and edited traces, allowing observed responses to be classified as following, restoring, or derailing without requiring manually annotated faithfulness labels. Building on this decomposition, we develop \textsc{Certify}, an auditing procedure that estimates the uncertainty introduced by derailment and either supports a model comparison under stated assumptions or abstains when the available evidence is insufficient.
+
+We evaluate the framework using arithmetic reasoning traces from six language models and examine the consequences for model rankings, auditing requirements, and sensitivity-based evaluation. The results show that derailment accounts for a non-negligible fraction of observed sensitivity in several models and that sensitivity and propagation can induce different model orderings. Under the primary analysis, the derived bounds reduce the $720$ possible rankings of six models to $20$, but do not identify a unique ordering. We further examine the audit budget required to establish comparisons and use outcome re-weighting to illustrate how a model's sensitivity ranking could improve through increased derailment while its propagation rate remains unchanged. This analysis demonstrates a vulnerability of the measurement criterion, rather than a trained or deployed adversarial attack.
+
+The contributions of this work are threefold:
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt]
+\item \textbf{A formal characterization of corruption sensitivity.} We establish an exact decomposition of answer-change sensitivity into edited-trace propagation and derailment under explicit inclusion conditions. We derive sharp identification bounds and characterize the information that sensitivity scores alone cannot recover.
+
+\item \textbf{An analysis of model-comparison validity.} We derive conditions under which sensitivity-based comparisons and rankings remain justified despite unobserved derailment. Applying these results to six models, we demonstrate that conventional sensitivity rankings can differ from measured propagation rankings and quantify the remaining ranking ambiguity.
+
+\item \textbf{An audit-based framework for defensible comparisons.} We introduce a denotational evaluator and \textsc{Certify}, a procedure that uses audited intervention outcomes to bound derailment and assess whether a model comparison is supported. We evaluate its practical certification behavior and examine the susceptibility of sensitivity-based rankings to inflation through derailment.
+\end{enumerate}
+
+\input{fig_method}
+\input{fig_teaser}

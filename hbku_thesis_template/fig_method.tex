@@ -1,0 +1,18 @@
+% Figure 1: the core idea in one image.
+% Pre-rendered to figures/fig_method.pdf to avoid re-running TikZ on every
+% compile (keeps Overleaf's free-tier compile time budget). To regenerate
+% after editing the diagram, recompile the standalone TikZ source and
+% replace the PDF -- see fig_method.tex in paper_revised/ for the original
+% live TikZ version this was rendered from.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_method.pdf}
+\caption{\textbf{What the corruption test records, and what this paper adds.}
+\textbf{(a)} A problem, the model's own written trace, and the same trace with
+one value edited; the model then continues from the edit. \textbf{(b)} Earlier
+work records only whether the answer changed. \textbf{(c)} The same answers
+split into three outcomes, where follow and derail both appear as changed, so
+the reported score is $\sigma=\varphi+\delta$. Segment widths are to scale for
+Llama-70B ($\sigma=0.388$, $\varphi=0.276$, $\delta=0.112$).}
+\label{fig:method}
+\end{figure}

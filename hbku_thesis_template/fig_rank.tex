@@ -1,0 +1,11 @@
+% Appendix figure: ranking heat-grid.
+% Pre-rendered to figures/fig_rank.pdf to avoid re-running TikZ on every
+% compile (keeps Overleaf's free-tier compile time budget). To regenerate
+% after editing the diagram, recompile the standalone TikZ source and
+% replace the PDF -- see fig_rank.tex in paper_revised/ for the original
+% live TikZ version this was rendered from.
+\begin{center}
+\includegraphics[width=\textwidth]{figures/fig_rank.pdf}
+\captionof{figure}{\textbf{Which leaderboard positions the data fixes.} A cell is shaded when some admissible ranking puts that model there. No model is pinned to a single position, and the middle of the table is the least determined: Llama-8B can occupy any of the top four places. The ordering a corruption study would publish and the one we measure are \emph{both} admissible, so $\sigma$ alone cannot tell them apart, nor from the eighteen others.}
+\label{fig:safety}
+\end{center}

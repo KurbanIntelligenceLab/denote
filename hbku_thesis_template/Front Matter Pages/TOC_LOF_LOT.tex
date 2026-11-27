@@ -1,0 +1,61 @@
+% Table of Contents Header
+\setstretch{1.5}
+\newpage
+% Custom formatting for the Table of Contents title
+\begin{center}
+	\fontsize{14}{16}\selectfont  % Set font size to 14pt
+	\textbf{TABLE OF CONTENTS}  % Make the title bold
+\end{center}
+
+\vspace{-3.5cm}  
+
+% Table of Contents
+% Suppress the default Table of Contents title
+\renewcommand\contentsname{}
+\renewcommand{\cftdotsep}{0.5}
+
+% Set the font size of the contents to 12pt
+\fontsize{12}{14}\selectfont
+\setstretch{1.5}
+\tableofcontents
+
+
+% List of Figures
+\newpage
+\phantomsection
+\begin{center}
+	\fontsize{14}{16}\selectfont
+	\textbf{LIST OF FIGURES}
+\end{center}
+
+\vspace{-3.5cm}  
+
+% Suppress the default List of Figures title
+\renewcommand{\listfigurename}{}
+\renewcommand{\cftdotsep}{1}
+
+% Set the font size of the contents to 12pt
+\fontsize{12}{14}\selectfont
+\listoffigures
+\addcontentsline{toc}{chapter}{\textnormal{LIST OF FIGURES}}
+
+
+% List of Tables
+\newpage
+\phantomsection
+\begin{center}
+	\fontsize{14}{16}\selectfont
+	\textbf{LIST OF TABLES}
+\end{center}
+
+\vspace{-3.5cm}  
+
+% Suppress the default List of Figures title
+\renewcommand{\listtablename}{}
+\renewcommand{\cftdotsep}{1}
+
+% Set the font size of the contents to 12pt
+\fontsize{12}{14}\selectfont
+\listoftables
+\addcontentsline{toc}{chapter}{\textnormal{LIST OF TABLES}}
+

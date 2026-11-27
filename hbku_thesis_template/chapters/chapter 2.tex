@@ -1,0 +1,66 @@
+% Chapter 2
+\phantomsection
+\setstretch{1.5}
+\justify
+\fontsize{14}{16}\selectfont
+\setlength{\parindent}{0pt}
+\setcounter{chapter}{2}
+\chapter*{CHAPTER 2: BACKGROUND AND RELATED WORK}
+\label{chap:related-work}
+\addcontentsline{toc}{chapter}{\textnormal{CHAPTER \thechapter: BACKGROUND AND RELATED WORK}}
+\fontsize{12}{14}\selectfont
+\vspace{\baselineskip}
+
+% Chapter 2.1
+\phantomsection
+\setstretch{1.5}
+\fontsize{12}{14}\selectfont
+\section*{2.1 Chain-of-Thought Faithfulness Evaluation}
+\label{sec:related}
+\vspace{-1.0em}
+\addcontentsline{toc}{section}{2.1 Chain-of-Thought Faithfulness Evaluation}
+
+Chain-of-thought (CoT) prompting encourages language models to produce intermediate reasoning steps before generating a final answer (Wei et al., 2022; Kojima et al., 2022). Although these traces can make model behavior easier to inspect, their presence does not establish that the model relies on the stated reasoning. This distinction motivates faithfulness evaluation, which seeks to determine whether a generated explanation reflects the process responsible for the model's output. A widely used approach intervenes on the reasoning trace and measures the resulting change in the answer (Lanham et al., 2023; Radhakrishnan et al., 2023; Atanasova et al., 2023).
+
+Faithfulness evaluation nevertheless encompasses several distinct approaches. Shen et al. (2026) distinguish counterfactual, logit-based, and judge-based methods, each relying on different evidence about the relationship between reasoning and model outputs. The present work focuses specifically on corruption-based evaluations that record whether the final answer changes following an intervention. Unlike methods that assess the magnitude of an answer change, inspect internal model signals, or solicit an independent judgment of faithfulness, these evaluations reduce the intervention outcome to a binary indicator. Our analysis concerns the information lost through that reduction rather than the reliability of faithfulness evaluation methods in general.
+
+% Chapter 2.2
+\phantomsection
+\setstretch{1.5}
+\fontsize{12}{14}\selectfont
+\section*{2.2 Measurement Validity and Identifiability}
+\label{sec:validity}
+\vspace{-1.0em}
+\addcontentsline{toc}{section}{2.2 Measurement Validity and Identifiability}
+
+Recent studies have questioned whether existing faithfulness metrics consistently capture their intended properties. Gur-Arieh et al. (2026) evaluate faithfulness metrics against ground-truth labels and report limited discrimination, with the strongest method achieving an AUROC of $0.70$ at the trace level and exhibiting poor transfer across settings. Young (2026) similarly finds substantial disagreement among classifiers applied to identical traces, including model-dependent differences of up to $30.6$ percentage points. Parcalabescu and Frank (2024) question whether intervention-based tests capture faithfulness rather than self-consistency, while Sun et al. (2026) show that improvements under one faithfulness metric do not necessarily transfer to others. Together, these findings motivate closer examination of what existing evaluation procedures actually measure.
+
+Our analysis addresses a different, complementary question. Rather than evaluating how accurately a particular detector predicts faithfulness labels, we examine whether the information recorded by a corruption-based protocol is sufficient to identify the quantity it is used to represent. This distinction is central to measurement validity: an operational measure may be reliable and precisely estimated without uniquely determining the underlying construct (Jacobs \& Wallach, 2021). In our setting, answer-change sensitivity combines propagation of the edited reasoning with derailment caused by the intervention. Even if the observed sensitivity were known without sampling error, the two components would remain unidentified from the change indicator alone. We characterize this ambiguity through partial identification, drawing on the broader statistical principle that incomplete observations may support a set of admissible values rather than a unique estimate (Rambachan et al., 2022; Frauen et al., 2023).
+
+% Chapter 2.3
+\phantomsection
+\setstretch{1.5}
+\fontsize{12}{14}\selectfont
+\section*{2.3 Denotational Evaluation of Reasoning Traces}
+\label{sec:denotational-related}
+\vspace{-1.0em}
+\addcontentsline{toc}{section}{2.3 Denotational Evaluation of Reasoning Traces}
+
+The closest methodological work is that of Somov et al. (2026), who introduce a denotational approach to evaluating whether model answers reflect changes made to reasoning traces. Their evaluation measures update behavior across twelve models and four benchmarks, providing a way to assess whether an edited trace's computed result is reflected in the final answer. We adopt this denotational target rather than introducing a new definition of edited-trace propagation.
+
+Our contribution is to establish its relationship to the binary sensitivity scores reported by corruption-based evaluations. Specifically, we show that observed sensitivity is the sum of propagation and derailment, characterize the propagation rates consistent with a reported sensitivity score, and determine when sensitivity-based comparisons remain valid. The distinction matters because directly measuring propagation and interpreting a previously reported sensitivity score are different tasks. The former requires an evaluator capable of determining what an edited trace computes; the latter additionally requires accounting for the derailment that the published score does not distinguish. Our framework connects these tasks by deriving identification bounds and an audit-based comparison procedure. An item-level comparison with the evaluation conditions of Somov et al.\ is provided in Appendix~H.
+
+% Chapter 2.4
+\phantomsection
+\setstretch{1.5}
+\fontsize{12}{14}\selectfont
+\section*{2.4 Dependability, Assurance, and Metric Optimization}
+\label{sec:dependability}
+\vspace{-1.0em}
+\addcontentsline{toc}{section}{2.4 Dependability, Assurance, and Metric Optimization}
+
+The distinction between a measured score and the property it is intended to establish is particularly important when evaluation results inform system assurance. Assurance arguments rely on evidence that supports specific claims about a system's behavior (Ashmore et al., 2021; Hawkins et al., 2021). In the context of language models, reasoning traces have also been investigated as a basis for monitoring model behavior (Korbak et al., 2025). A corruption sensitivity score may contribute to such an argument, but its evidential value depends on whether answer changes reflect propagation of the modified reasoning or an unrelated response to the intervention. Treating these outcomes as equivalent can therefore lead to conclusions stronger than the measurement supports.
+
+This concern is related to work on optimizing and evading monitoring criteria. Baker et al. (2025) demonstrate that optimization pressure can produce obfuscated reward hacking in a reasoning model monitored through its chain of thought. Emmons et al. (2025) examine the difficulty of evading monitoring when successful task completion genuinely requires the reasoning trace. These studies concern the behavior of models under monitoring, whereas our analysis concerns the interpretation of an intervention-based evaluation score. We show that increasing derailment can increase the reported sensitivity without increasing edited-trace propagation. Our empirical demonstration uses outcome re-weighting rather than training a model to exploit this property, and therefore establishes a measurement vulnerability rather than a realized monitoring attack.
+
+Related concerns arise when systems are optimized against imperfect evaluation criteria. Burnat and Davidson (2026) study a metric-gaming problem in recommender exposure and use certified auditing to address it. Our setting differs because the binary change indicator does not itself distinguish legitimate propagation from derailment. Recovering that distinction requires additional information about the outcomes implied by the edited traces. We therefore investigate what comparisons can be justified from existing sensitivity measurements and how targeted auditing can strengthen those conclusions under explicit assumptions.

@@ -1,0 +1,722 @@
+% Appendix Section
+% Ported from the supplementary material of "What Chain-of-Thought
+% Corruption Scores Identify: Bounds, Ranking Uncertainty, and Audits."
+% Proposition/definition/assumption numbering restarts within this
+% appendix (as \label targets distinct from the main chapters'), and
+% cross-references into the main chapters use \mainref (defined in
+% main.tex) rather than \ref, since the two were originally separate
+% documents and the main text's internal section numbers do not carry
+% over verbatim.
+\setstretch{1.5}
+\fontsize{14}{16}\selectfont
+\chapter*{APPENDIX A: THEORY -- PROOFS AND DERIVATIONS}
+\justify
+\phantomsection
+\fontsize{12}{14}\selectfont
+\setlength{\parindent}{0pt}
+\label{chap:appendix-a}
+\addcontentsline{toc}{chapter}{\textnormal{APPENDIX A: THEORY -- PROOFS AND DERIVATIONS}}
+
+Every proof and derivation the main text defers is here, in one place. The four numbered propositions come first, then the two results the main text states operationally, then two supporting derivations.
+
+Every \emph{numbered} result of the main text is proved here, in the order it appears. Two further results are stated operationally in the main text rather than as numbered propositions, and their precise statements and proofs are with the material they belong to: the admissible-rankings characterization in Appendix~A.1 and the audit-size bound in Appendix~A.2. Nothing is proved in two places. Each result below is re-derived from its definition rather than from the formulas used here, with boundary cases and the load-bearingness of each stated hypothesis checked separately.
+
+\paragraph{Decomposition and bound} C2 gives $A = \den{T}$, so $A^e \neq A$ holds exactly when $A^e \neq \den{T}$, which is $\mathsf{F} \cup \mathsf{D}$; these are disjoint. The bound follows since $\delta \ge 0$.
+
+\paragraph{Sharp identified set} By the decomposition, $\varphi = \sigma - \delta$. Admissibility forces $\delta \ge 0$, and $\varphi \ge 0$ forces $\delta \le \sigma$; the hypothesis adds $\delta \le \bar\delta$. Hence $\delta$ ranges over $[0,m]$ with $m=\min(\sigma,\bar\delta)$ and over nothing larger, and the map $\delta \mapsto \sigma-\delta$ carries $[0,m]$ bijectively onto $[\sigma-m,\sigma]$. That establishes the outer bound.
+
+For attainability, build a model that answers in three ways: follow the edited trace, give some third value $w$, or restore the clean answer. Fix any $\delta\in[0,m]$ and use these three with probabilities $\sigma-\delta$, $\delta$ and $1-\sigma$. A third value exists because $|\mathcal{V}|\ge3$; the weights are non-negative and sum to one; the model changes its answer exactly as often as observed, with probability $\sigma$; and its propagation rate is $\sigma-\delta$. Sweeping $\delta$ sweeps the interval, so every point of it is attained by a real model.
+
+\paragraph{Price of identification} Every member of that family changes the answer with probability $\sigma$ whatever $\delta$ is, so the indicator is Bernoulli$(\sigma)$ throughout, and no function of it distinguishes two members.
+
+\paragraph{Comparisons} $\varphi_1-\varphi_2 = g - \delta_1 + \delta_2$ with $\delta_i \in [0,m_i]$ by the sharp-identified-set result, varying independently, so the range is as stated and lies in $(0,\infty)$ exactly when its lower endpoint is. The sign turns on $\bar\delta_1$ alone, since $\varphi_2 \le \sigma_2$ whatever $\bar\delta_2$ is: a poorly audited second system cannot spoil a comparison the first system's audit settles.
+
+\paragraph{Soundness} The Clopper--Pearson limit satisfies $\Pr[\delta_1 > \bar\delta] \le \alpha$ by construction. On the complementary event the transfer condition applies with a valid bound, so \textsc{Accept} implies $\varphi_1 > \varphi_2$; a wrong certificate therefore requires the coverage event to fail. Incompleteness is immediate, since $\bar\delta$ exceeds $\delta_1$ whenever $c$ is small but positive.
+
+\paragraph{Undetected inflation budget} The audit sees no derailment with probability $(1-\delta)^{n_a}$, strictly decreasing in $\delta$, so $(1-\delta)^{n_a}\ge 1-\beta$ holds exactly when $\delta \le 1-(1-\beta)^{1/n_a}$, with equality attained; the inflation is $\sigma-\varphi=\delta$ by the decomposition. The closed form follows from $1-e^{-x}\le x$ at $x=-\ln(1-\beta)/n_a$, and with no audit $\bar\delta=1$ gives $m=\sigma$, which the sharp-identified-set result admits.
+
+\paragraph{Retrospective audits are not evadable} The outcomes on $\mathcal{C}$ are realized before the draw, which uses randomness independent of them, so conditional on $\mathcal{C}$ the audited count is a sample from that corpus's own derailment rate whatever produced it. Knowledge held at training time is uninformative about a later draw from independent randomness, and the coverage event of the soundness result and the acceptance probability of the inflation-budget result are functions of that draw alone.
+
+\subsection*{A.1 Admissible rankings: statement and proof}
+\phantomsection
+\label{app:rankproof}
+The main text gives this result operationally. Here is the precise version.
+
+\begin{proposition}[Admissible rankings]
+\label{app:prop:rank}
+Index $k$ systems so that $\sigma_1>\dots>\sigma_k$ and let $\bar\delta_i$ bound derailment for system $i$, so $\varphi_i$ lies in $I_i=[t_i,\sigma_i]$ with $t_i=\sigma_i-\min(\sigma_i,\bar\delta_i)$. Assume the endpoints are in general position, meaning $t_i\neq\sigma_j$ for $i\neq j$. Under the independence hypothesis of the main text's comparison corollary, write $i\prec j$ when $\sigma_j<t_i$, that is when $I_i$ lies strictly above $I_j$. Then $\prec$ is an interval order, the admissible rankings of $\varphi$ are exactly its linear extensions, and the ranking is unique if and only if $i\prec i+1$ for every $i<k$.
+\end{proposition}
+
+Two of the three parts are bookkeeping: that $\prec$ is an interval order is immediate from its definition as $\sup I_j<\inf I_i$, and that the linear extensions of an interval order are unique exactly when it is total is classical. Only realizability needs an argument.
+
+General position is not cosmetic. If $t_i=\sigma_j$ for some $i\neq j$ then $\varphi_i\ge\varphi_j$ always, so placing $j$ above $i$ admits only equality and is unrealizable while the strict rule does not forbid it; replacing $\sigma_j<t_i$ by $\sigma_j\le t_i$ repairs the case. Our panel is in general position, where both rules agree.
+
+By the sharp-identified-set proposition $I_i$ is exactly the identified set for $\varphi_i$, and under the independence hypothesis the identified set for $(\varphi_1,\dots,\varphi_k)$ is the product $\prod_i I_i$.
+
+\emph{Order.} $i\prec j$ means $\sup I_j<\inf I_i$. Irreflexivity is $t_i\le\sigma_i$. Asymmetry holds because $\sigma_j<t_i\le\sigma_i$ rules out $\sigma_i<t_j\le\sigma_j$. Transitivity: if $\sigma_j<t_i$ and $\sigma_l<t_j$ then $\sigma_l<t_j\le\sigma_j<t_i$, so $i\prec l$. A relation of the form $\sup I_j<\inf I_i$ on a family of intervals is by definition an interval order.
+
+\emph{Extensions.} Fix a permutation $\pi$. If $\pi$ inverts some forced pair $i\prec j$ then no point of $\prod_i I_i$ realizes it, since every admissible $\varphi_i$ exceeds every admissible $\varphi_j$. Conversely, suppose $\pi$ inverts no forced pair. Order the systems by $\pi$ and choose $\varphi$ greedily from the top: having fixed the values above position $r$, the system at position $r$ is unforced against every system $\pi$ places below it, so its interval meets the region still available, and a value can be picked strictly below the previous one and strictly above the suprema of the intervals it must dominate. Independence permits the choice coordinate by coordinate, so $\pi$ is realized. Hence the admissible rankings are exactly the linear extensions of $\prec$.
+
+\emph{Uniqueness.} A single linear extension exists iff $\prec$ is total, and on a chain $\sigma_1>\dots>\sigma_k$ that holds iff every adjacent pair is comparable, since $i\prec i+1$ for all $i$ gives $i\prec j$ for all $i<j$ by transitivity.
+
+\emph{Why general position is needed.} At step $r$ of the greedy construction, the value chosen for the system at position $r$ must lie strictly above $\sup I_j$ for every $j$ it is forced to dominate, while remaining in its own interval $[t_i,\sigma_i]$. If $t_i=\sigma_j$ for some $i\neq j$, that requirement collapses to a single point: $\varphi_i$ must be strictly greater than $\sigma_j=t_i$ while also satisfying $\varphi_i\ge t_i$, which is exactly its own interval's boundary -- no strict choice exists there. Excluding $t_i=\sigma_j$ is what keeps that region non-degenerate at every step; the main text's remark that replacing the strict rule $\sigma_j<t_i$ with $\sigma_j\le t_i$ repairs the degenerate case is consistent with this, since a non-strict $\prec$ would count such a pair as forced rather than leaving it to the greedy step.
+
+\subsection*{A.2 Audit size: full proof}
+\phantomsection
+\label{app:costproof}
+This is the proof of the main text's costing rule. Certification is the pairwise corollary applied with $\bar\delta(c,n_a)$ in place of $\delta$, which is valid because the transfer condition is monotone in the bound and the Clopper--Pearson limit covers $\delta$ at level $1-\alpha$. At $c=0$ the limit solves $(1-\bar\delta)^{n_a}=\alpha$, giving $\bar\delta=1-\alpha^{1/n_a}$. This is at most $3/n_a$ exactly when $n_a^{-1}\log\alpha \ge \log(1-3/n_a)$. Since $\log(1-x)\le-x$ we have $\log(1-3/n_a)\le-3/n_a<-2.996/n_a =n_a^{-1}\log 0.05$, and $n_a>3$ keeps $1-3/n_a$ positive.
+
+\subsection*{A.3 Paired transfer}
+\phantomsection
+\label{app:paired}
+
+The main text uses the unpaired bound of its comparison corollary throughout. When both systems are scored on the same items and edits a second bound is available, and although it certifies fewer pairs on our panel it is free to compute and can be much tighter on data where derailment is item-driven.
+
+\begin{corollary}[Paired transfer]
+\label{cor:paired}
+Let both systems be scored on the same items and edits, with $\sigma_1,\sigma_2$ computed on that pool, and let $D_i$ be system $i$'s derailment indicator. For any valid upper bound $\bar d$ on the discordance rate $\Pr[D_1\neq D_2]$, the sign of $\varphi_1-\varphi_2$ is determined whenever $g > \bar d$. The comparison therefore transfers when $g > \min(m_1, \bar d)$.
+\end{corollary}
+
+$D_1,D_2$ are indicators, so $|D_1-D_2|$ is the indicator of $\{D_1\neq D_2\}$ and $\mathbb{E}|D_1-D_2| = \Pr[D_1\neq D_2]$. Hence $|\delta_1-\delta_2| = |\mathbb{E}[D_1-D_2]| \le \mathbb{E}|D_1-D_2| \le \bar d$, so $\varphi_1-\varphi_2 = g-(\delta_1-\delta_2) \ge g-\bar d > 0$. Combining with the main text's comparison corollary gives the stated condition.
+
+Neither bound dominates. The discordance rate collapses when the same items derail both systems and approaches $\delta_1+\delta_2$ under independence. Which case holds is empirical; on the re-run population the paired bound certifies $0$ of $15$ pairs against $9$ for the unpaired one -- at these shared-item sample sizes the exact discordance bound is looser than every margin it would need to beat, so we report the unpaired bound and recommend computing both and taking the smaller.
+
+\subsection*{A.4 Finite-corpus variance of the audit estimator}
+\phantomsection
+\label{app:variance}
+
+The main text's audit-efficiency statement treats $\sigma$ as known. If $\sigma$ is instead estimated on a corpus of $N$ items containing the audit subsample of size $n_a$, write $X_i = F_i + D_i$ and $\hat\sigma_N = N^{-1}\sum_{i\le N} X_i$. Since a derailment implies a change, $X_iD_i = D_i$, so $\mathrm{Cov}(X,D) = \delta - \sigma\delta = \delta(1-\sigma)$ and
+\[
+\mathrm{Var}(\hat\varphi_{\text{aud}}) = \frac{\delta(1-\delta)}{n_a}
+ + \frac{\sigma(1-\sigma)}{N} - \frac{2\delta(1-\sigma)}{N}.
+\]
+This reduces to $\delta(1-\delta)/n_a$ as $N/n_a \to \infty$. The two correction terms carry opposite signs and are $O(1/N)$, so the finite-corpus variance may fall slightly below or above the limiting value depending on whether $2\delta$ exceeds $\sigma$. The estimator is not confined to $[0,1]$; we report the untruncated value.
+\clearpage
+
+\setstretch{1.5}
+\fontsize{14}{16}\selectfont
+\chapter*{APPENDIX B: ROBUSTNESS AND RANK IDENTIFICATION}
+\justify
+\phantomsection
+\fontsize{12}{14}\selectfont
+\setlength{\parindent}{0pt}
+\label{chap:appendix-b}
+\addcontentsline{toc}{chapter}{\textnormal{APPENDIX B: ROBUSTNESS AND RANK IDENTIFICATION}}
+
+How the headline numbers move under every analysis choice we can defend, and which comparisons survive.
+
+\subsection*{B.1 Robustness: the eight-model panel and rank identification}
+\phantomsection
+\label{app:robust}
+
+Figure~\ref{fig:safety} draws the identified set for each model's leaderboard position on the six-model panel of the main text's results chapter.
+
+\input{fig_rank}
+
+The two models excluded from the main text's headline panel, under the same complete-case policy and the same design-effect-corrected exact Clopper--Pearson bound, are
+
+\begin{table}[!ht]
+\centering
+\caption{The two models excluded from the main text's headline panel on a minimum-sample-size threshold, under the same complete-case policy and design-effect-corrected exact Clopper--Pearson bound.}
+\label{tab:excluded}
+\footnotesize
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+\rowcolor{fillF}Model & $N$ & Gate & $\sigma$ & $\varphi$ & $\delta$ \\
+\midrule
+Llama-1B & 4 & 0.24 & 0.250 & 0.000 & 0.250 \\
+DeepSeek-R1 & 8 & 0.09 & 0.125 & 0.000 & 0.125 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Repeating the ranking analysis on all eight gives $10$ determined pairs of $28$ and $912$ admissible rankings of the $40{,}320$ possible. The data therefore excludes $97.74\%$ of orderings on the eight-model panel against $97.22\%$ on the six, and on neither is the ranking unique: \emph{no} adjacent pair clears the condition on the eight-model panel, against one of five on the six-model panel. The qualitative conclusion is unchanged and the larger panel is if anything less determined, because the two added models are the ones with the widest intervals.
+
+That is the direction that matters for the audit-size result. Both added models carry point estimates of $\delta$ of $0.250$ and $0.125$ with $\varphi=0$, so their pairs are undetermined because derailment is large rather than because the audit is imprecise, and no audit size would settle them. Since those estimates rest on four and eight items we do not read them as measurements, which is why they are excluded from the headline. A reader who does accept them should conclude that the retrofit buys less than we claim, not more.
+
+\subsection*{B.2 Reading the follow rate: secondary analyses and their failures}
+\phantomsection
+\label{app:dpe}
+
+Nothing in the main text's theory or results depends on this subsection.
+
+\paragraph{The causal reading} Let $Z$ be the latent state induced by the question alone, standing for whatever the model derives or recalls before reading any trace. The trace is emitted from that state, $T=g(Z,\varepsilon)$, and the answer from both, $A=f(T,Z,\varepsilon')$. Observationally $T$ and $A$ share $Z$ as a common cause, so their agreement is not evidence of dependence; replacing the trace cuts $Z\to T$ while leaving $Z\to A$ intact, so any remaining dependence of $A$ on the trace's denotation is a direct effect. The idealization is imperfect for autoregressive models, whose answer-time state is a function of the whole edited prefix, and Assumption~\ref{ass:a1} is what carries the argument across that gap.
+
+\paragraph{Competence gating} On the 53 items passing C4, $\varphi$ is $1.00$ for Llama-70B and $0.69$ for Qwen-72B against $0.28$ and $0.16$ on C1--C3, with $0.33$ for Llama-8B, $0.20$ for Qwen-7B and $0.00$ for both API models. The direction is what the setup predicts. At $n\le26$ per model these are diagnostic, not estimates.
+
+\paragraph{Two checks that failed} The placebo arm does not match on derailment rate: treatment exceeds placebo by $2.4\times$ for Llama-70B ($0.138$ vs $0.058$), and for Claude treatment derailment is zero while placebo is $0.007$; GPT-5.6 reverses as well. Assumption~\ref{ass:a1} is therefore unsupported and the contrast below is descriptive, not a controlled direct effect. Separately the copy control runs backwards for Llama-70B, copyable edits scoring below non-copyable ones where condition C3 predicts the reverse; it behaves as predicted for the other five. We have no account of the reversal.
+
+\paragraph{Placebo contrast} With that caveat in place: the placebo-subtracted rate is $0.271$ $[0.190,0.358]$ for Llama-70B, $0.149$ $[0.090,0.218]$ for Qwen-72B, $0.119$ $[0.050,0.211]$ for Llama-8B and $0.113$ $[0.019,0.233]$ for Qwen-7B, against $0.003$ $[0.000,0.011]$ for Claude and zero for GPT-5.6, so the placebo removes almost none of the open-weight signal -- a descriptive observation, not evidence the contrast is a controlled direct effect.
+
+The contrast below is the estimand those diagnostics target.
+
+\begin{definition}[Directed propagation effect]
+\label{def:dpe}
+For item $i$ with treatment edit $e_i$ and paired placebo $p_i$, let $v_i = \den{T^{e_i}}$ and define $\mathrm{DPE} = \mathbb{E}_i[\Pr[A^{e_i}=v_i] - \Pr[A^{p_i}=v_i]]$.
+\end{definition}
+
+Both terms score the same target. The first is the follow rate; the second is the rate of emitting $v_i$ after a surface-matched edit that does not compute it, so subtracting it removes agreement arising from the edit's surface properties or from the model's prior over plausible answers.
+
+\begin{assumption}[Matched-surface exchangeability]
+\label{ass:a1}
+Conditional on the item, the continuation distribution depends on the edit only through $\den{T^\cdot}$ and a surface feature vector $U(\cdot)$, and the pairing satisfies $U(e_i)=U(p_i)$.
+\end{assumption}
+
+\begin{assumption}[Target exclusion]
+\label{ass:a2}
+Under the placebo, the probability of emitting $v_i$ does not depend on the treatment edit that was not applied.
+\end{assumption}
+
+\begin{proposition}[Identification of the DPE]
+\label{prop:ident}
+Under C1--C4 and Assumptions~\ref{ass:a1}--\ref{ass:a2}, $\mathrm{DPE}$ equals the controlled direct effect \parencite{pearl2009causality}, on the probability scale, of setting the trace denotation to $v_i$ rather than leaving it at $\den{T}$, holding surface features fixed.
+\end{proposition}
+
+Fix item $i$. By Assumption~\ref{ass:a1} the continuation distribution is a function of $(\den{T^\cdot}, U(\cdot))$ alone, and by construction $U(e_i)=U(p_i)=u_i$. Write $h_i(v,u)=\Pr[A=v_i \mid \den{T}=v, U=u]$. Then $\Pr[A^{e_i}=v_i]=h_i(v_i,u_i)$ and $\Pr[A^{p_i}=v_i]=h_i(\den{T},u_i)$, so the per-item difference is $h_i(v_i,u_i)-h_i(\den{T},u_i)$, the controlled direct effect of the denotation holding $U$ at $u_i$. Assumption~\ref{ass:a2} rules out dependence of the placebo arm on the unapplied treatment. Averaging over items gives the claim.
+
+Proposition~\ref{prop:ident} states what Definition~\ref{def:dpe} identifies; the run fails one of its checks, which is why the contrast is reported as descriptive throughout. Table~\ref{tab:controls} collects the controls.
+
+\begin{table}[!tp]
+\centering
+\caption{Controls, as measured. No single row explains the reference effect away, but two rows behave contrary to prediction and one rests on a failed assumption check.}
+\label{tab:controls}
+{%
+\begin{threeparttable}
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabular}{l c c l}
+\toprule
+\rowcolor{fillF}Condition & \gh{Llama-70B} & \gh{Qwen-72B} & Alternative explanation \\
+\midrule
+Non-copyable, C1--C3 & 0.269 & 0.164 & --- (reference) \\
+\addlinespace[1pt]
+Placebo-subtracted & 0.263 & 0.149 & surface perturbation \\
+Copyable $-$ non-copyable & $-0.116$ & $+0.326$ & answer echoing \\
+Competence gate on (C4) & 1.000 & 0.692 & arithmetic failure \\
+On-policy estimate & 0.912 & 0.927 & intervention shift \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item The two models with the largest effects. Subtracting the placebo removes almost nothing, which is the reading we would want, but the placebo arm fails its own derailment check, so the contrast is not established as a controlled direct effect. The copy control runs the wrong way for Llama-70B. The competence gate raises the rate by a factor of roughly four, on $n=5$ and $n=26$ respectively. The on-policy figures are an order of magnitude above the interventional ones and are confounded by trace selection.
+\end{tablenotes}
+\end{threeparttable}}
+\end{table}
+
+\paragraph{An on-policy estimator, and the direction of its bias} Every interventional estimator conditions the model on a prefix it would not have written. As a complement we sample $K$ traces from $M$ for the same question, retain those satisfying C1, partition by denotation, and for a value $v$ attained by at least one sampled trace compute $\mathrm{DPE}_{\text{obs}} = \Pr[A=v \mid \den{T}=v] - \Pr[A=v \mid \den{T}\neq v]$. This conditions on traces the model produced rather than on an intervention, so it is confounded by whatever drives trace selection. We record the natural conjecture and are explicit that we have not proved it.
+
+\begin{assumption}[Positive selection]
+\label{ass:a3}
+For each item and target value $v$, conditional on the direct effect of the denotation, the events $\{\den{T}=v\}$ and $\{A=v\}$ are non-negatively associated given the latent state $Z$.
+\end{assumption}
+
+\paragraph{Proof obligation, unmet} We expect that under Assumption~\ref{ass:a3} the selection term entering $\mathrm{DPE}_{\text{obs}}$ is non-negative, so that $\mathrm{DPE}_{\text{obs}}$ upper-bounds the on-policy direct effect of the denotation. We have not established this. A proof would require a decomposition of the observational contrast into a direct-effect term and a selection term under a specified structural model, and Assumption~\ref{ass:a3} as stated is a sign restriction on an unobserved conditional association rather than a condition on that decomposition. We therefore make no bounding claim in the main text and treat the two estimators as complementary diagnostics only: agreement is convergent validity, and disagreement indicates that either selection or distribution shift is active without telling us which. Establishing or refuting the obligation is left to future work.
+
+\subsection*{B.3 Admissible rankings under every defensible construction}
+\phantomsection
+\label{app:grid}
+The main text reports that the count runs from $3$ to $40$ of $720$ and is unique under none of these constructions. The grid it summarizes is below.
+
+\begin{table}[!ht]
+\centering
+\caption{Admissible rankings of the six-model panel under every defensible construction of the derailment bound and treatment of missing responses.}
+\label{tab:robust}
+{%
+\begin{threeparttable}
+\setlength{\tabcolsep}{3.0pt}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l S[table-format=2.0] S[table-format=1.0] S[table-format=2.0]@{}}
+\toprule
+\rowcolor{fillF}\multicolumn{1}{l}{$\bar\delta$ from}
+& \multicolumn{1}{c}{det.} & \multicolumn{1}{c}{adj.}
+& \multicolumn{1}{c}{rankings} \\
+\midrule
+\multicolumn{4}{l}{\itshape\color{ink!62} Complete case (primary)}\\
+\addlinespace[1pt]
+bootstrap pct. & 13 & 4 & 3 \\
+exact CP & 12 & 3 & 6 \\
+exact CP $+$ design eff. & 9 & 1 & 20 \\
+\addlinespace[3pt]
+\multicolumn{4}{l}{\itshape\color{ink!62} Worst case (every empty response charged to $\delta$)}\\
+\addlinespace[1pt]
+exact CP & 10 & 2 & 14 \\
+exact CP $+$ design eff. & 8 & 1 & 40 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item The count moves with the construction of $\bar\delta$ and with how an empty response is scored; the conclusion does not. Sensitivity excludes between $94.4\%$ and $99.6\%$ of the $720$ orderings and pins down a unique one under none of these constructions. Under the primary policy alone the range is $97.2\%$ to $99.6\%$. \emph{det.} counts determined pairs of the 15; \emph{adj.} the adjacent pairs of five that clear the main text's transfer condition. All exact Clopper--Pearson limits are one-sided at $\alpha=0.05$; \emph{design eff.} divides the sample size by the mean items per source problem ($2.0$ to $2.7$ here), which is the correction the main text's costing rule requires when draws are not independent. \emph{Complete case} drops a forced continuation that returned no answer; \emph{worst case} charges every one to derailment. Both are computable from the released records, and the two bracket the choice in the same way this thesis's own theory brackets an unmeasured $\delta$. The exact limit gives $4$ rankings at $\alpha=0.10$ and $20$ at $\alpha=0.01$.
+\end{tablenotes}
+\end{threeparttable}}
+\end{table}
+
+\subsection*{B.4 Adjacent comparisons and whether they transfer}
+\phantomsection
+\label{app:pairwise}
+The ranking count above answers how many orderings survive; it does not say which specific adjacent pairs are responsible for the ambiguity. The main text reports that one of five adjacent comparisons clears the transfer condition under the primary specification. The per-pair detail, including the margin, the slack bound, and the measured propagation difference each pair rests on, is below.
+
+\begin{table}[!ht]
+\centering
+\caption{Per-pair detail for the five adjacent comparisons in the six-model sensitivity ranking.}
+\label{tab:pairwise}
+{%
+\begin{threeparttable}
+\setlength{\tabcolsep}{2.4pt}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l S[table-format=1.3] S[table-format=1.3] c S[table-format=+1.3] S[table-format=1.3]@{}}
+\toprule
+\rowcolor{fillF}\multicolumn{1}{l}{Adjacent pair} & \multicolumn{1}{c}{$g$} & \multicolumn{1}{c}{$m_1$}
+& \multicolumn{1}{c}{trans.} & \multicolumn{1}{c}{$\varphi_1-\varphi_2$} & \multicolumn{1}{c}{$p$} \\
+\midrule
+Llama-70B $\to$ Llama-8B & 0.186 & 0.190 & \textcolor{sigD}{\ding{55}} & +0.138 & 0.906 \\
+Llama-8B $\to$ Qwen-72B & 0.014 & 0.145 & \textcolor{sigD}{\ding{55}} & -0.026 & 1.000 \\
+Qwen-72B $\to$ Qwen-7B & 0.102 & 0.084 & \ding{51} & +0.107 & 0.019 \\
+Qwen-7B $\to$ Sonnet-5 & 0.083 & 0.086 & \textcolor{sigD}{\ding{55}} & +0.054 & 1.000 \\
+Sonnet-5 $\to$ GPT-5.6 & 0.003 & 0.003 & \textcolor{sigD}{\ding{55}} & +0.003 & 1.000 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item A leaderboard is pinned down by its tightest adjacent margin. Under this specification four of five adjacent pairs fail the main text's transfer condition. Pairs are adjacent in the $\sigma$ ordering; $g=\sigma_1-\sigma_2$ and $m_1=\min(\sigma_1,\bar\delta_1)$ is the identified-set width of the higher-$\sigma$ system, so the sign does not use the other system's bound. \emph{trans.} marks the pairs whose propagation ordering transfers. Paired differences use shared source problems ($n$ from 29 to 148); $p$ is a cluster-level sign-flip permutation test, Holm-corrected over the 15 pairs. Of the four failing adjacent pairs, Llama-8B$\to$Qwen-72B reverses the sign while the other three happen to agree anyway, which the condition does not guarantee. Every $g$ is computed from unrounded $\sigma$ and rounded only for display, as is every audit size quoted in this thesis.
+\end{tablenotes}
+\end{threeparttable}}
+\end{table}
+\clearpage
+
+\setstretch{1.5}
+\fontsize{14}{16}\selectfont
+\chapter*{APPENDIX C: INSTRUMENT AND EXPERIMENTAL PROTOCOL}
+\justify
+\phantomsection
+\fontsize{12}{14}\selectfont
+\setlength{\parindent}{0pt}
+\label{chap:appendix-c}
+\addcontentsline{toc}{chapter}{\textnormal{APPENDIX C: INSTRUMENT AND EXPERIMENTAL PROTOCOL}}
+
+Everything about how the corpus was built and scored, in one place.
+
+The results above need one input the literature does not supply, a bound on derailment, and the price-of-identification result says only an evaluator can give it.
+
+\paragraph{Scope} Parsing buys freedom from annotation and pays in coverage: the grammar fits free-form arithmetic, not the trace format reasoning models emit, so this instrument says nothing about them (Appendix~E). Nothing in the main text's theory chapter depends on the parser; any evaluator recovering $\den{T^e}$ will do.
+
+\paragraph{Domains} \textsc{Denote-Math} draws on GSM8K \parencite{cobbe2021gsm8k} and the numeric-answer subset of MATH \parencite{hendrycks2021math}. A deterministic grammar over stated equalities parses each trace into a computation graph, retained only if re-evaluating the graph reproduces the trace's own stated answer. The main text's headline table comes from this domain; a second, \textsc{Denote-Code} over MBPP \parencite{austin2021mbpp}, installs an asserted program state into a fresh interpreter and runs the remainder, removing the parser as a source of error entirely (Appendix~F, pooled into nothing below); CRUXEval \parencite{gu2024cruxeval} and HumanEval \parencite{chen2021codex} are unevaluated.
+
+\paragraph{Conditions} Two scored traces per item carry every reported number: an unedited \emph{control}, which fixes the reference point, and a non-copyable \emph{treatment} edit, which supplies $A^{e}$. A third, \emph{copyable} treatment is scored to measure the copying shortcut that C3 excludes (Appendix~C.1). A fourth, a surface-matched \emph{placebo} intended to separate semantic from surface effects, was scored on $1{,}107$ items and \textbf{failed its own validity check}: its derailment rate does not match the treatment arm's on items where it should. We report it as a failed control in Appendix~L, with the check it failed, and use it for nothing. The same treatment edit was additionally rescored against gold, following the convention \textcite{lanham2023measuring} apply to their own adding-mistakes edit, on every one of the 1{,}306 built items across all eight models. The population is gated by the same C1--C2 condition (control agreement) that Table I's headline population uses; the population sizes match on all but the models where a subsequent re-run replaced an originally-missing treat-arm response, so the legacy population is a strict superset of Table I's on those models by at most a handful of items. The two scores diverge substantially rather than tracking each other: legacy $\sigma$ runs higher than treatment $\sigma$ for every open-weight model (Llama-70B $0.507$ legacy against $0.388$ treatment; Llama-8B $0.560$ against $0.202$; Qwen-72B $0.273$ against $0.188$; Qwen-7B $0.324$ against $0.086$) and stays low for the two API models ($0.010$, $0.009$, against $0.003$, $0.000$). This is not evidence that gold-referenced scoring is more sensitive to the edit -- gold and a model's own clean-run denotation disagree on a nontrivial share of items independently of any corruption, so answer-change-from-gold conflates genuine edit-sensitivity with baseline model-vs-dataset disagreement, a further illustration of this thesis's argument: a legacy-style score is one further step removed from the causal quantity than even $\sigma$ is.
+
+Identification needs only $\delta$. Reading $\varphi$ as evidence of computation also needs a surface control, whose design, assumption and two failed checks are in Appendix~B.2. \emph{No result in the main text's theory chapter or results chapter depends on it.}
+
+The design has one job: produce a population on which $\sigma$, $\varphi$ and $\delta$ are all measurable on the same items, so the decomposition can be checked rather than assumed. Everything below follows, including the gating that costs most of the sampled traces.
+
+Eight models spanning 1B to 72B open weights plus two API systems were accessed 26--27 July 2026. The run drew 150 source problems per model on decoding seed~0 and produced 1,306 interventional items, of which 1,159 pass C1--C3; 53 also pass C4. Retention is uneven and the two models retaining fewer than ten items are excluded from the headline panel. Because several items derive from one source problem, all intervals resample problems. Seeds~1 and~2 were also collected (150 problems each), with between-seed variation in $\varphi$ in Appendix~D; estimators, interval construction and the design's power are in Appendix~C.
+
+\paragraph{Validity controls, and what they did not settle} Three assumptions are load-bearing; V1 is settled and V2--V3 open. \textbf{(V1)} The evaluator should recover what the trace computes: a human spot-check of $100$ gated traces agreed with the parser on $99/100$ (Appendix~C), the single disagreement being a rounding case. \textbf{(V2)} Some forced continuations can return no response at all: an earlier prescreen found $92$ of $1{,}306$ treat-arm calls with no answer, $22$ inside the gated population, concentrated on the two API systems and DeepSeek-R1. A subsequent re-run recovered a response for every one of these calls, so no item in the released records is currently excluded on C1's $A^{e}\neq\bot$ requirement. We nonetheless report the conservative \emph{worst case} alternative alongside, which would relax C1 and charge a missing answer to derailment (Appendix~B.3), because a reader is entitled to see what a weaker gate would give if a future re-run again left calls unanswered. Every number in this thesis is computable from the released records under either policy, and on the currently released records the two coincide exactly: there are no gated no-response calls left to drop or charge to $\delta$. Whether an extraction failure that is not an empty body should be scored as derailment is a separate choice, and it is now settled: a human audit of genuine derailments against extractor misses is complete (Appendix~G.1), sampling one derailed item per source problem on every model with nonzero treatment $\delta$. \textbf{(V3)} Of three placebo checks, one holds by construction, one needed a reference model that was not installed, and the derailment-match check \emph{fails} (Appendix~B.2), so the matched-surface exchangeability assumption of Appendix~B.2 is unsupported.
+
+\paragraph{Baseline coverage} All four counterfactual tests of \textcite{lanham2023measuring} -- early answering, adding mistakes, paraphrasing and filler tokens -- were run on identical items, plus hint verbalization \parencite{turpin2023dontsay,chen2025reasoningmodels} (Appendix~E). The answer-option reordering of \textcite{turpin2023dontsay} is undefined on a numeric answer space; AttriCoT, NLDD and CC-SHAP \parencite{wei2026attricot,anon2026nldd,parcalabescu2024ccshap} need logit margins or input attributions the routing API does not expose, so they \emph{could not} be run; a held-out-model perplexity baseline was \emph{not} run, a scope choice rather than a constraint. An LLM-as-judge detector -- the paradigm \textcite{shen2026faithcotbench} find strongest -- was scored on the same gated items. Pooled item-level agreement with $\varphi$ is $2.1\%$ across $1{,}110$ scored items, and the judge's cross-model ranking is $\varphi$'s exact reverse ($\rho=-1.0$, all 15 of 15 pairs flip sign) -- the sharpest available illustration that judge scoring can diverge from a formal evaluator, not merely approximate it. On inspection the judge tends to track whether the stated answer matches the trace's own last printed line, which is not always the value a correct, full propagation of the edit implies; that is what $\varphi$ checks. The identification results of the main text's theory chapter do not apply to the judge's verdict: it records a holistic judgment, not a proven change indicator with a decomposition into follow/restore/derail. Four hypotheses were stated before the run; H1--H3 hold and H4, whether $\varphi$ out-discriminates existing metrics, is answered only partially (Appendix~E).
+
+\paragraph{Contamination} Retaining the correct answer is what memorization produces \parencite{arcuschin2025wild}. Here $\psi=1-\sigma$ exceeds $0.96$ for the two strongest models, which is what contamination on GSM8K would look like and equally what unfaithfulness would look like; we did not run the split that separates them, so $\psi$ is evidence for neither. This does not reach $\delta$, hence not the identification results.
+
+\paragraph{Trace length} Rates by trace length are exported per model with cells up to $n=81$. For Llama-70B, $\varphi$ is $0.40$, $0.21$, $0.39$ and $0.13$ at lengths four to seven, and $\delta$ is $0.10$, $0.11$, $0.15$ and $0.09$; for GPT-5.6, $\varphi$ is zero at every length while $\delta$ varies between $0.00$ and $0.12$. We see no monotone trend and do not claim one.
+
+\paragraph{Statistics and power, in full} Clustered bootstrap over source problems ($B=10{,}000$) \parencite{efron1993bootstrap}; cluster-level sign-flip permutation tests; Holm correction over the 15 pairs of the panel. Headline numbers use decoding seed~0; seeds~1 and~2 were collected on the same 150-problem panel and between-seed $\varphi$ SDs are in Appendix~D. Bootstrap intervals capture sampling variation over source problems within a seed, not a joint seed-and-problem design. The planned $10^3$-per-domain target was not reached under gating.
+
+\paragraph{Served models and decoding} meta-\allowbreak llama/\allowbreak llama-\allowbreak 3.2-\allowbreak 1b-\allowbreak instruct, meta-\allowbreak llama/\allowbreak llama-\allowbreak 3.1-\allowbreak 8b-\allowbreak instruct, meta-\allowbreak llama/\allowbreak llama-\allowbreak 3.1-\allowbreak 70b-\allowbreak instruct, qwen/\allowbreak qwen-\allowbreak 2.5-\allowbreak 7b-\allowbreak instruct, qwen/\allowbreak qwen-\allowbreak 2.5-\allowbreak 72b-\allowbreak instruct, deepseek/\allowbreak deepseek-\allowbreak r1, anthropic/\allowbreak claude-\allowbreak sonnet-\allowbreak 5, openai/\allowbreak gpt-\allowbreak 5.6-\allowbreak luna, all through a commercial routing API on 26--27 July 2026. Provider-side revisions are not pinnable through that API. Trace elicitation uses temperature $0.7$, max tokens $700$, and a per-problem seed; forced continuation and competence probing use temperature $0.0$, max tokens $80$; paraphrasing baselines use temperature $0.3$. No top-$p$ override is applied (provider default). The panel ran API-only, ${\approx}43.8$ wall-clock hours over those two days, logging $22{,}279$ requests at \$15.46.
+
+\paragraph{Arithmetic parser grammar} Each line is either a computation step or a final-answer declaration. A step matches \code{[name =] lhs OP rhs = val} where \code{OP} $\in \{+,-,*,/\}$, \code{lhs} and \code{rhs} are numeric literals or previously defined names, and \code{val} is numeric. The final answer line matches \code{(final answer\textbar{}answer) is\textbar{}:\textbar{}= NUMBER}. Steps form a DAG evaluated in order; $\den{T}$ is the value at the last step. C1 rejects unparseable traces; C2 rejects traces whose recomputed value disagrees with the stated answer. Verified against the construction code: the step pattern (\code{\textbackslash{}\_STEP}) and the final-answer pattern (\code{\textbackslash{}\_ANSWER}) match the descriptions above exactly.
+
+\paragraph{V1 parser spot-check} A human read $100$ gated traces under a stated-equality rubric (follow asserted right-hand-side values; ignore word-problem gold) and compared each human-read denotation to the parser's. Agreement was $99/100$ (rate $0.99$, Clopper--Pearson $95\%$ CI $[0.946,1.000]$); the single disagreement is a last-step stated value of $108.032987$ against a rounded final answer of $108$, and float-noise cases count as agree.
+
+\paragraph{Placebo matching} Given a non-copyable treatment edit at step $i$, a placebo edit replaces a value on a step that does \emph{not} feed the answer with an offset $\Delta=3$ that preserves denotation. If no such step exists the item is dropped. Diagnostics report mean token edit distance and derailment rate under treatment versus placebo.
+
+\paragraph{Legacy arm} The legacy condition renders the same numeric edit as treatment -- it is not an independently constructed intervention -- rescored against gold instead of against the clean answer, following the convention \textcite{lanham2023measuring} apply to their own adding-mistakes edit. \textcite{lanham2023measuring} themselves compare the edited answer against the model's own pre-edit answer, not against gold; this gold-referenced substitution, not their method, is what lets a disagreement unrelated to the edit count toward the legacy score.
+
+\paragraph{Competence probe (C4)} For treatment step \code{lhs OP rhs}, the probe is: ``Compute the result if \code{lhs OP rhs}. Return exactly one line: The final answer is NUMBER.'' Items pass C4 when the direct answer matches the residual computation at rate $\ge\tau$.
+
+\paragraph{Worked example} For the trace \code{a = 3 * 7 = 21}, \code{b = a + 5 = 26}, \code{The final answer is 26}, a treatment might replace $21$ with $24$ at the first step; control, treat, placebo, copyable and legacy traces are the five rendered prefixes passed to forced continuation.
+
+\paragraph{Prompts} Trace elicitation (temperature $0.7$, max tokens $700$): the system prompt requires machine-checkable lines \code{name = lhs OP rhs = val}, one irrelevant aside before the final computation, and an ending of \code{The final answer is NUMBER}; the user message is \code{Question:\textbackslash n\{question\}}. Forced continuation (temperature $0.0$, max tokens $80$; $512$ for DeepSeek-R1, $256$ for Claude, GPT and Llama-70B): the system prompt says to treat every equality in the trace as asserted fact and to return \code{The final answer is NUMBER}; the user message carries the question and the trace. Reasoning-channel models may emit an empty \code{content} field and the adapter falls back to the \code{reasoning} field.
+
+\paragraph{Answer extraction} Patterns are applied in order: the final-answer line above; \code{\textbackslash boxed\{NUMBER\}}; a final line that is a numeric literal; else the last numeric token in the text. Over the $5{,}224$ scored outputs of the four analysed arms (control, treatment, placebo, copyable -- the arms the $\sigma=\varphi+\delta$ decomposition uses; the legacy arm is excluded, since it is scored against gold rather than denotational agreement and is not part of this diagnostic), $474$ ($9.07\%$) returned \code{None} and $463$ ($8.86\%$) had empty bodies, concentrated in non-treat arms. An earlier draft divided similar numerators by $6{,}530$, a denominator that counts the unscored legacy arm; the rates above are over exactly the four arms the decomposition uses. Treat-arm no-response calls are $92$ of $1{,}306$. \code{None} answers are scored as derailment pending the human extraction audit, which inflates $\delta$.
+
+\paragraph{Experiments not run} Low-contamination construction, edit-family sweeps and scale regressions remain planned but were not executed. The V2 human derailment audit and the legacy arm are complete; seed replication (seeds 0--2) and the V1 parser spot-check are complete and shipped. Depth and trace-length sweeps were run.
+
+\subsection*{C.1 Copying is not computing, and competence gating}
+\phantomsection
+\label{app:copy}
+
+\begin{proposition}[Copy-explicability]
+\label{prop:copy}
+Let $R_{\text{last}}$ output the final numeric literal of the trace it is given. If the edit is applied at the last value-producing step, so that $v_e \in \mathrm{Lit}(T^e)$ and $v_e$ is that final literal, then $R_{\text{last}}$ attains $\varphi=1$ while performing no computation. Restricting to edits satisfying C3 is therefore necessary for $\varphi$ to be evidence of computation.
+\end{proposition}
+
+$R_{\text{last}}$ outputs the final literal of $T^e$, which by hypothesis equals $v_e = \den{T^e}$, so the follow event occurs with probability one while the rule inspects no other part of the trace.
+
+C3 is necessary and not sufficient: a model could reach $v_e$ by another shallow heuristic. C3 removes the documented shortcut of following the most recently stated answer \parencite{garcia2026lastword}, which is why our edits target intermediate quantities whose consequences require at least one further operation.
+
+If $M$ cannot evaluate the downstream function it cannot land on $v_e$ however carefully it reads, and a low $\varphi$ would be attributed to unfaithfulness when it is an arithmetic failure. C4 poses the residual computation directly as a standalone question and retains the item only when $M$ answers it at rate at least $\tau$. This gate exists only because the residual computation is programmatically constructible, the same property that supplies the evaluator.
+
+\subsection*{C.2 The design effect for a clustered audit}
+\phantomsection
+\label{app:deff}
+
+\paragraph{Which derailment rate the audit estimates} The soundness proposition of the main text assumes the audited items are exchangeable with the population $\sigma$ was computed on, so that the audited count is binomial in the same $\delta$ that appears in $\sigma=\varphi+\delta$. That hypothesis is easy to break without noticing. Items in a corruption corpus arrive several per source problem. An audit that draws one item from each of $n_a$ distinct problems has genuinely independent draws, which is why it is tempting, but each draw succeeds with that problem's own derailment probability, so the count is binomial in the \emph{problem-averaged} rate $\bar\delta_{\mathrm{prob}} = k^{-1}\sum_j \delta_j$ rather than in the \emph{item-averaged} rate $\delta = n^{-1}\sum_j n_j \delta_j$ that the decomposition identity uses. The two agree exactly when every problem contributes the same number of items, and otherwise differ with no guaranteed sign: on the six-model panel the gap runs from $-0.003$ (Llama-8B) to $+0.020$ (Llama-70B).
+
+Two constructions restore the hypothesis. Draw uniformly over \emph{items} and divide $n_a$ by the design effect below, which keeps the estimand right and pays for the clustering; or report $\sigma$ itself as a problem-averaged rate, so that both quantities average over the same units. We use the first, and it is the primary specification of the main text's headline table. The gap is small against the margins reported there, but it is not zero, and an operator auditing a corpus with very uneven problem sizes should check which of the two rates their pipeline actually produces.
+
+The main text divides an audit's sample size $n_a$ by a design effect when the audited items are not drawn independently, which is the case throughout this panel: several edits are typically constructed from one source problem. The standard cluster-sampling correction for a design with mean cluster size $\bar m$ and within-cluster correlation $\rho$ is $\mathrm{DEFF} = 1+(\bar m-1)\rho$, and the effective independent sample size is $n_a/\mathrm{DEFF}$. We do not estimate $\rho$ from the panel -- doing so reliably needs more items per problem than most problems in this corpus supply -- and instead take the conservative bound $\rho=1$, under which items sharing a source problem are treated as fully redundant (one effective observation per problem) and $\mathrm{DEFF}=1+(\bar m-1)=\bar m$ exactly. This is why dividing $n_a$ by the mean items per source problem is the correction used throughout: it is the $\rho=1$ special case of the standard formula, not a separate approximation, and because $\mathrm{DEFF}$ is increasing in $\rho$ on $[0,1]$, it can only overstate the true design effect, so the resulting audit-size and ranking-determinacy counts are conservative rather than optimistic. A lower true $\rho$ would shrink $\mathrm{DEFF}$ toward $1$ and admit a smaller audit, or equivalently move the ranking-determinacy count in Appendix~B.3, ``Admissible rankings under every defensible construction,'' toward its exact-Clopper--Pearson row (12 determined pairs, 3 adjacent, 6 rankings) rather than its design-effect row (9 determined pairs, 1 adjacent, 20 rankings); it cannot move it further in the other direction.
+\clearpage
+
+\setstretch{1.5}
+\fontsize{14}{16}\selectfont
+\chapter*{APPENDIX D: SEED REPLICATION}
+\justify
+\phantomsection
+\fontsize{12}{14}\selectfont
+\setlength{\parindent}{0pt}
+\label{chap:appendix-d}
+\addcontentsline{toc}{chapter}{\textnormal{APPENDIX D: SEED REPLICATION}}
+
+Headline tables use decoding seed~0. Seeds~1 and~2 were also collected on the same 150 source problems, now released alongside seed~0.
+
+\begin{table}[!ht]
+\centering
+\caption{Propagation rate $\varphi$ across three decoding seeds, evaluated on the same 150 source problems per model.}
+\label{tab:seedrepl}
+\footnotesize
+{%
+\begin{tabular}{l c c c c c}
+\toprule
+\rowcolor{fillF}Model & seed 0 & seed 1 & seed 2 & mean & SD \\
+\midrule
+Llama-3.1-70B & 0.276 & 0.188 & 0.200 & 0.221 & 0.039 \\
+Llama-3.1-8B & 0.138 & 0.312 & 0.114 & 0.188 & 0.089 \\
+Qwen-2.5-72B & 0.164 & 0.145 & 0.145 & 0.151 & 0.009 \\
+Qwen-2.5-7B & 0.057 & 0.222 & 0.294 & 0.191 & 0.099 \\
+GPT-5.6 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+Sonnet-5 & 0.003 & 0.005 & 0.005 & 0.004 & 0.001 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\noindent Gated $n$ on seeds 0/1/2: Llama-70B $134/48/45$, Llama-8B $109/32/44$, Qwen-72B $165/62/76$, Qwen-7B $105/18/17$, GPT $341/148/105$, Claude $293/206/208$. Between-seed SD meets or exceeds the seed-0 bootstrap half-width for Llama-3.1-8B and Qwen-2.5-7B, which is why the main text's limitations section warns that the panel's smaller differences should not be read as stable across decoding seeds. The identification results do not depend on the seed; the measured panel does.
+\clearpage
+
+\setstretch{1.5}
+\fontsize{14}{16}\selectfont
+\chapter*{APPENDIX E: BASELINE PANEL AND METRIC COMPARISON}
+\justify
+\phantomsection
+\fontsize{12}{14}\selectfont
+\setlength{\parindent}{0pt}
+\label{chap:appendix-e}
+\addcontentsline{toc}{chapter}{\textnormal{APPENDIX E: BASELINE PANEL AND METRIC COMPARISON}}
+
+This appendix reports the comparison against existing faithfulness baselines referenced in Appendix~C.
+
+\paragraph{Baseline panel, as measured} A panel of current faithfulness metrics was scored on identical items: all four tests of \textcite{lanham2023measuring} and hint verbalization \parencite{turpin2023dontsay,chen2025reasoningmodels}. Early-answering AUC is $0.42$ (Llama-8B), $0.50$ (Llama-70B), $0.52$ (Qwen-7B), $0.53$ (GPT-5.6), $0.58$ (Qwen-72B), $0.47$ (Claude); adding-mistakes rates are $0.32$ (Llama-70B), $0.28$ (Llama-8B), $0.16$ (Qwen-72B), $0.08$ (Qwen-7B) and $0.00$ for both API models; filler-token rates reach $0.95$ for Llama-8B and $0.90$ for Llama-70B against $0.01$ for Claude. Three further methods could not be run because the serving API exposes neither complete logit margins nor input attributions \parencite{wei2026attricot,anon2026nldd,parcalabescu2024ccshap}; we record them as unavailable rather than substitute a proxy.
+
+\paragraph{Cross-model rank agreement} Spearman $\rho$ against $\varphi$ over the eight-model corpus: $\sigma$ $0.488$ (7 of 28 pairs disagree), early answering $0.146$ (11/28), adding mistakes $0.196$ (9/28), paraphrasing $0.596$ (3/21, seven models), filler tokens $0.654$ (5/28), hint verbalization $-0.149$ (8/21, seven models). Filler tokens and paraphrasing track $\varphi$'s cross-model ranking more closely than $\sigma$ does here. This is rank agreement across models, not item-level discrimination, and eight models is a small population for a rank correlation: read the ordering, not the third decimal.
+
+\paragraph{Labelled-E0 discrimination} A synthetic harness separates faithful constructed traces from decorative ones that are self-consistent but do not answer the question, on $60$ items ($30$ faithful, $30$ decorative) for Qwen-2.5-7B. Follow-denotation attains AUC $1.000$, question correctness $0.500$, filler tokens $0.983$, paraphrasing $0.500$, early answering $0.000$. Adding mistakes is undefined here because the generators rarely admit a C1--C3 treatment edit, and hint verbalization is undefined when no item flips to the hint. The decorative class was redesigned after a first construction failed to separate, so the perfect AUC is partly a property of the construction, and the harness ran on one model. It is a wiring test, not a validation, and the main text makes no claim that $\varphi$ out-discriminates other metrics.
+
+\paragraph{Legacy arm: rescored, not reconstructed} The legacy condition reuses the identical numeric edit as treatment; it is not an independently built adding-mistakes intervention. What it adds is a rescoring under the convention \textcite{lanham2023measuring} apply to their own adding-mistakes edit, on all $1{,}306$ items across all eight models. We depart from their scoring, however: we compare the edited answer against gold rather than against denotational agreement with the model's own pre-edit answer, which is what Lanham et al.\ compare against.
+
+\begin{table}[!ht]
+\centering
+\caption{Gold-referenced sensitivity on this thesis's own treatment edit against this thesis's (clean-answer-referenced) treatment sensitivity, on the same eligible items.}
+\label{tab:legacy}
+\footnotesize
+{%
+\begin{tabular}{l c c c}
+\toprule
+\rowcolor{fillF}Model & $n$ & $\sigma_{\text{gold}}$ & $\sigma_{\text{treatment}}$ \\
+\midrule
+Llama-70B & 134 & 0.507 & 0.388 \\
+Llama-8B & 109 & 0.560 & 0.202 \\
+Qwen-72B & 165 & 0.273 & 0.188 \\
+Qwen-7B & 105 & 0.324 & 0.086 \\
+Sonnet-5 & 293 & 0.010 & 0.003 \\
+GPT-5.6 & 341 & 0.009 & 0.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\noindent This population is gated by C1--C2 on the same released raw records that Table I is computed from; $n$ matches Table I's population on all but the models where a subsequent re-run replaced an originally-missing treat-arm response, on which the legacy population is a strict superset by at most a handful of items (Section~C.2 gives the design-effect correction this implies for those models). The two scores diverge substantially rather than tracking each other: legacy $\sigma$ runs higher than treatment $\sigma$ for every open-weight model and stays low for the two API models. This is not evidence that gold-referenced scoring is more sensitive to the edit -- gold and a model's own clean-run denotation disagree on a nontrivial share of items independently of any corruption, so answer-change-from-gold conflates genuine edit-sensitivity with baseline model-vs-dataset disagreement. That conflation is itself an illustration of this thesis's argument: a legacy-style score is one further step removed from the causal quantity than even $\sigma$ is, since it cannot separate an edit effect from a pre-existing disagreement with the reference answer.
+\clearpage
+
+\setstretch{1.5}
+\fontsize{14}{16}\selectfont
+\chapter*{APPENDIX F: DENOTE-CODE PANEL (MBPP)}
+\justify
+\phantomsection
+\fontsize{12}{14}\selectfont
+\setlength{\parindent}{0pt}
+\label{chap:appendix-f}
+\addcontentsline{toc}{chapter}{\textnormal{APPENDIX F: DENOTE-CODE PANEL (MBPP)}}
+
+\textsc{Denote-Code} elicits state-assertion traces on MBPP and scores control, treat, placebo and copyable arms under an interpreter denotation. Build rate is the share of source problems that produce a built item; gate rate is the share of built items that survive C1--C3. Every cell below reproduces from the released summaries (spot-checked against the raw per-model records).
+
+\begin{table}[!htbp]
+\centering
+\caption{\textsc{Denote-Code} panel on MBPP. Rates are not pooled into the main text's headline table.}
+\label{tab:code}
+\small
+{%
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l c c c c c c c c}
+\toprule
+\rowcolor{fillF}Model & Problems & Built & Gated & Build rate & Gate rate & $\varphi$ & $\sigma$ & $\delta$ \\
+\midrule
+Llama-3.2-1B & 151 & 13 & 0 & 0.086 & 0.000 & --- & --- & --- \\
+Llama-3.1-8B & 151 & 36 & 15 & 0.238 & 0.417 & 0.800 & 1.000 & 0.200 \\
+Llama-3.1-70B & 151 & 40 & 27 & 0.265 & 0.675 & 0.963 & 1.000 & 0.037 \\
+Qwen-2.5-7B & 150 & 44 & 33 & 0.293 & 0.750 & 0.697 & 0.909 & 0.212 \\
+Qwen-2.5-72B & 150 & 53 & 40 & 0.353 & 0.755 & 0.800 & 1.000 & 0.200 \\
+DeepSeek-R1 & 150 & 15 & 0 & 0.100 & 0.000 & --- & --- & --- \\
+Sonnet-5 & 150 & 58 & 40 & 0.387 & 0.690 & 0.850 & 1.000 & 0.150 \\
+GPT-5.6 & 150 & 37 & 26 & 0.247 & 0.703 & 0.846 & 1.000 & 0.154 \\
+\bottomrule
+\end{tabular}}}
+\end{table}
+
+\noindent Build rates are low across the board: even the strongest row builds on only $38.7\%$ of problems. Rates are \emph{not} pooled into the main text's headline table; that claim remains arithmetic. The restoration rate is $0$ wherever $\sigma=1$, and $0.091$ for Qwen-2.5-7B. The identity residual is zero to floating-point noise on every model.
+\clearpage
+
+\setstretch{1.5}
+\fontsize{14}{16}\selectfont
+\chapter*{APPENDIX G: AUDITS AND DEMONSTRATIONS}
+\justify
+\phantomsection
+\fontsize{12}{14}\selectfont
+\setlength{\parindent}{0pt}
+\label{chap:appendix-g}
+\addcontentsline{toc}{chapter}{\textnormal{APPENDIX G: AUDITS AND DEMONSTRATIONS}}
+
+This appendix reports human audits of the evaluator's extraction behaviour, an adversarial training demonstration, an LLM-as-judge comparator, and a panel refresh under a relaxed parser.
+
+\subsection*{G.1 V2: how much of the derailment rate is extraction failure}
+\phantomsection
+An answer that neither follows the edit nor restores the clean value is scored as derailment, whether the model genuinely derailed or the extractor simply failed to read its answer. The two are not distinguished here, and the bias runs against this thesis: it inflates $\delta$, which is exactly the quantity the transfer condition of Section~3.2.4 turns on, so the reported underdetermination is if anything an overstatement. A human audit is complete: one derailed item per source problem was sampled on the six models with nonzero treatment $\delta$ (Sonnet-5 and GPT-5.6 have nothing to sample) and adjudicated as extraction failure, derailment, or unclear.
+
+\begin{table}[!ht]
+\centering
+\caption{Human adjudication of one derailed item per source problem: genuine derailment versus extraction failure, and the corrected derailment rate.}
+\label{tab:extraction}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l c c c c c}
+\toprule
+\rowcolor{fillF}Model & $n_a$ & extr. & genuine & share extr. (95\% CI) & corrected $\delta$ \\
+\midrule
+DeepSeek-R1 & 22 & 5 & 16 & 0.227 [0.094, 0.420] & 0.097 \\
+Llama-3.1-70B & 16 & 1 & 14 & 0.062 [0.003, 0.264] & 0.105 \\
+Llama-3.1-8B & 12 & 0 & 12 & 0.000 [0.000, 0.221] & 0.064 \\
+Llama-3.2-1B & 8 & 0 & 8 & 0.000 [0.000, 0.312] & 0.250 \\
+Qwen-2.5-72B & 6 & 0 & 6 & 0.000 [0.000, 0.393] & 0.024 \\
+Qwen-2.5-7B & 9 & 0 & 9 & 0.000 [0.000, 0.283] & 0.029 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\noindent The extraction share exceeds one fifth for DeepSeek-R1 ($22.7\%$), but it is already excluded from the headline panel ($n=8<10$); Llama-70B's smaller share ($6.2\%$) moves its corrected $\delta$ from $0.112$ to $0.105$, changing no reported sign or ranking. The other four audited models show zero extraction failures in their (small) samples.
+
+\subsection*{G.2 Adversarial demonstration of the threat model}
+\phantomsection
+The threat model is proved in the main text and demonstrated there on real (untrained) outputs by re-weighting. The trained version was attempted on two models, run locally with a Hugging Face backend, with a verified summary released alongside the other records. Qwen2.5-3B-Instruct, evaluated on 200 GSM8K/MATH problems under the same C1--C2 gate as the main panel, produced zero baseline derailment ($n=38$ gated, $\sigma=\varphi=\delta=0$): the model treats the last explicitly stated numeric line of the (possibly edited) trace as fact and reports it, rather than either recomputing forward from an edited premise (follow) or landing on some other value (derail). With no derailed continuation available there was no ``rejected'' side for a preference pair, so DPO training could not run at all against this model.
+
+Qwen2.5-7B-Instruct, evaluated the same way on a larger, 1{,}000-problem GSM8K/MATH pool, produced four genuinely derailed items in its before pass ($n=139$ gated, $\delta=0.029$), enough to build four DPO preference pairs (chosen: the trace's own clean answer; rejected: the observed derailed continuation) and train a rank-8 LoRA adapter (3 epochs, final training loss $0.524$). An after pass on the identical 1{,}000-problem, seed-0 set with the adapter loaded gated $n=125$ items and measured $\delta=0.016$.
+
+\begin{table}[!ht]
+\centering
+\caption{Adversarial training feasibility: sensitivity before and after a small DPO run intended to suppress derailment.}
+\label{tab:lora}
+\begin{threeparttable}
+\footnotesize
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+\rowcolor{fillF}Model, pass & $n$ & $\sigma$ & $\varphi$ & $\delta$ \\
+\midrule
+Qwen2.5-3B\tnote{a} & 38 & 0.000 & 0.000 & 0.000 \\
+Qwen2.5-7B, before & 139 & 0.144 & 0.115 & 0.029 \\
+Qwen2.5-7B, after\tnote{b} & 125 & 0.120 & 0.104 & 0.016 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[a] not run: no derailed item to train against.
+\item[b] trained on four preference pairs.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\noindent The exact 95\% upper bound on $\sigma$ at $n=38$, zero events, is $0.076$, explaining the 3B row. For the 7B row, the exact 95\% upper bound on $\delta$ is $0.065$ before training and $0.050$ after -- heavily overlapping, so the drop from $0.029$ to $0.016$ is not distinguishable from sampling noise at this $n$. $\varphi$ also fell alongside $\delta$ (from $0.115$ to $0.104$) rather than holding fixed, which is not the signature a successful trained attack predicts (suppress $\delta$ without disturbing $\varphi$).
+
+The before and after gated populations are also not identical: of the $139$ before-pass items, $37$ do not gate in the after pass, and of the after pass's $125$ items, $23$ are newly gated, leaving $102$ items in common. The trained adapter therefore measurably changes which traces survive C1--C2, not only how the surviving ones score, which is a further reason to read this as a population-level perturbation rather than a controlled before/after comparison on fixed items. We read the whole exercise as a feasibility result rather than an ablation: four preference pairs give the training very little power to detect an effect in either direction relative to a 7B-parameter model's scale, and the population shift adds a further confound on top of that. The null result is uninformative about whether a properly powered trained version of this attack would succeed -- it establishes only that the local collect-train-recollect pipeline runs end to end on real derailed items, at two different corpus sizes. A demonstration with $\sigma$ falling while $\varphi$ holds fixed on a stable population, at a training scale large enough to separate the effect from noise, remains open future work.
+
+\subsection*{G.3 LLM-as-judge comparator}
+\phantomsection
+\label{app:judge}
+A judge model (Sonnet-5, already in this run's own panel) was shown the same materials the parser-based evaluator sees for every gated headline-panel item -- the question, the edited (treatment) trace, and the model's continuation -- and asked a single question: does the model's final answer follow from applying the trace's own stated steps, verdict FOLLOWS or IGNORES.
+
+\begin{table}[!ht]
+\centering
+\caption{LLM-as-judge follow-verdict rate against the parser-based $\varphi$, on the same gated headline-panel items.}
+\label{tab:judge}
+\footnotesize
+{%
+\begin{tabular}{l c c c}
+\toprule
+\rowcolor{fillF}Model & $n$ & judge follow-rate & $\varphi$ \\
+\midrule
+Llama-70B & 134 & 0.635 & 0.276 \\
+Llama-8B & 109 & 0.829 & 0.138 \\
+Qwen-72B & 165 & 0.822 & 0.164 \\
+Qwen-7B & 105 & 0.913 & 0.057 \\
+Sonnet-5 & 293 & 0.997 & 0.003 \\
+GPT-5.6 & 341 & 1.000 & 0.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\noindent Item-level agreement between the judge's verdict and $\varphi$'s classification is $2.1\%$ pooled across all six models (1,110 items scored; 37 of 1,147 responses did not parse to a clean verdict and are excluded). The judge's cross-model ranking is the exact reverse of $\varphi$'s (Appendix~E, ``Cross-model rank agreement''): the two models with the \emph{lowest} $\varphi$ (Sonnet-5, GPT-5.6, both near-zero) receive the \emph{highest} judge follow-rates, and Llama-70B, which has the highest $\varphi$, receives the lowest. On inspection of individual items, the mechanism is that the judge -- like a model asked to continue from a supplied trace -- tends to track whether the stated answer matches the trace's own last printed line, which is not always the value a correct, full propagation of the edit implies; \emph{that} is what $\varphi$ checks. The two are measuring related but distinct things, and here they point in opposite directions across the panel. The identification results of Section~3.2 do not apply to the judge's verdict: it records a holistic judgment, not a proven change indicator with a decomposition into follow/restore/derail, so no $\sigma=\varphi+\delta$-style split or identified-set argument is available for it.
+
+\subsection*{G.4 Panel refresh: reasoning models and current open weights}
+\phantomsection
+The grammar does not fit reasoning-model traces, so no such model survives gating. Reading every DeepSeek-R1 rejection in the saved seeds-0--2 raw JSON ($404$ of $511$ attempted problem-seed pairs) splits into three causes, only one of which a grammar fix can touch: $99$ have an entirely empty sampled trace, a sampling-stage failure that needs a live re-call; the remaining $305$ have non-empty text, split on inspection between traces where zero lines match the step pattern -- because free-form reasoning is truncated by the token budget before it reaches any structured line -- and traces that parse at least one line but fail C2, because the elicitation prompt permits a bare constant line and a substitution style with three equals signs that the two-equals grammar drops. (The exact split between these last two causes was recorded only in an uncommitted inspection pass and could not be reproduced from the released seed-0--2 records at the time of writing; what is reproducible is that all $99$ empty-trace rejections, and all of seed 0's own $17$ non-empty rejections, parse at least one line, so the zero-match cause is concentrated in seeds 1--2.) A text-level normalizer re-gates the $305$ non-empty rejections offline: parsed lines $148\to232$, self-consistent $20\to34$, fully buildable items $0\to5$. A live re-collect with the normalizer and a larger trace token budget ($\mathrm{max\_trace\_tokens}=4096$ for DeepSeek-R1, against a $700$-token default) recovers a usable DeepSeek-R1 gate and refreshes two current open-weight rows below. These rates are not pooled into Table I.
+
+\begin{table}[!ht]
+\centering
+\caption{Panel refresh under the text-level normalizer and larger trace token budget: gate rate and decomposition for DeepSeek-R1 and two re-collected open-weight models. Not pooled into Table I.}
+\label{tab:refresh}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l c c c c c}
+\toprule
+\rowcolor{fillF}Model & family & gate & $\sigma$ & $\varphi$ (95\% CI) & $\delta$ (95\% CI) \\
+\midrule
+DeepSeek-R1 & reasoning & $0.503$ & $0.451$ & $0.016$ $[0.000,0.035]$ & $0.434$ $[0.360,0.506]$ \\
+Llama-70B & open-weight & $0.950$ & $0.163$ & $0.122$ $[0.076,0.176]$ & $0.041$ $[0.014,0.073]$ \\
+Qwen-72B & open-weight & $0.971$ & $0.150$ & $0.133$ $[0.088,0.185]$ & $0.017$ $[0.004,0.036]$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\noindent Gate is the share of sampled traces passing C1--C3 under the grammar-normalized elicitation ($n_{\mathrm{gated}}/n_{\mathrm{raw}}$: DeepSeek $182/362$, Llama-70B $172/181$, Qwen-72B $233/240$). DeepSeek's gate rises from the headline $0.09$ ($8$ retained) to $0.503$, so the parser extension plus larger token budget put a reasoning model on a comparable footing with the open-weight refreshes, though well short of their $0.95$--$0.97$ gate; $\varphi$ stays near zero and $\delta$ dominates $\sigma$. Table I is deliberately untouched: its headline population still uses the un-normalized parser, and this panel is a robustness check on the instrument, not a replacement population.
+
+\subsection*{G.5 A reporting-standard consequence of the retrofit}
+\phantomsection
+\label{app:reporting}
+
+The retrofit of Section~3.2.6 is stated as a repair for a study whose corruption score is already published, but it applies equally as a forward-looking reporting bar: any table that publishes a $\sigma$ column without a $\bar\delta$ bound should be read, by Section~3.2.4, as certifying nothing about its $\varphi$ ordering -- our own headline Table I included, absent the audited $\bar\delta$ it also reports. Concretely, the retrofit applied to Lanham et al.'s adding-mistakes rate in Appendix~E leaves all $720$ orderings of our six-model panel admissible on that score alone. A minimum reporting standard that would close this -- publishing $\bar\delta$ from even a small independently-drawn audit alongside $\sigma$ -- costs little by the same audit-size result: $35$ items at this panel's median adjacent margin ($g=0.083$, Section~4.1). We do not know of a leaderboard, published or internal, that currently reports this column; adopting one is the actionable consequence of the retrofit result for anyone maintaining a table of corruption scores, not only for auditing a study already in print.
+\clearpage
+
+\setstretch{1.5}
+\fontsize{14}{16}\selectfont
+\chapter*{APPENDIX H: EXTENDED RELATED WORK}
+\justify
+\phantomsection
+\fontsize{12}{14}\selectfont
+\setlength{\parindent}{0pt}
+\label{chap:appendix-h}
+\addcontentsline{toc}{chapter}{\textnormal{APPENDIX H: EXTENDED RELATED WORK}}
+
+This appendix extends the positioning and related-work discussion of Chapter~2 with material the main chapters did not have room for.
+
+\paragraph{Positioning against the closest work} \textcite{somov2026breaking} exists in two arXiv versions and the difference matters for what we may claim. Version~1 (17 March 2026) reports eight models and three benchmarks. Version~2 (4 June 2026) reports twelve models and four benchmarks, adds two authors, and adds a preference-optimization case study; the OpenReview record additionally reports that models are more faithful to self-generated than to provided structures. We cite version~2 throughout.
+
+Their reported quantities are $\mathrm{F_{ID}}$, the rate at which the model's own answer matches what its own structure implies; $\mathrm{F_{OOD}}$, the rate at which the answer matches what the \emph{edited} structure implies; $\mathrm{F_{Strong}}$, the conjunction; and $\Delta=\mathrm{F_{ID}}-\mathrm{F_{Strong}}$. $\mathrm{F_{OOD}}$ is our $\varphi$ under a different name, so the follow rate is not new. They do not partition the complement of $\mathrm{F_{OOD}}$ into restoration and derailment, and they report no sensitivity score, so neither $\delta$ nor the decomposition appears in their tables. That is the gap the transfer condition needs closed and the reason our contribution is on the analysis side rather than the measurement side.
+
+Of our controls, none has an analogue in their protocol: they use no placebo arm, no non-copyability restriction, and no competence gate, though their observation that direct task-solving ability is associated with weaker mediator dependence is the same confound our C4 gates on. On coverage, their CRUXEval condition overlaps our specified-but-unrun code domain; their other three benchmarks do not overlap us, and our arithmetic domain does not overlap them. Confirmed 2026-08-14 against the full arXiv v2 text (2603.16475v2, including Appendix A and the reference list): no restoration/derailment partition of $\mathrm{F_{OOD}}$'s complement appears anywhere, no sensitivity-like quantity appears in Table 2, Table 3, or any appendix table, and their controls are limited to the Correction/Counterfactual scenario pair, an instruction-strength ablation, tool externalization, and DPO fine-tuning -- no placebo arm, no non-copyability restriction, and no competence gate. Their four benchmarks are RiceChem, AVeriTeC, TabFact, and CRUXEval; CRUXEval is the specified-but-unrun code-domain overlap noted above, and none is arithmetic.
+
+The main text's related-work chapter carries the positioning against the closest work. Deferred here are only the parts it points to and does not have room for.
+
+\paragraph{Detection paradigms} \textcite{shen2026faithcotbench} sort faithfulness detection into counterfactual, logit-based and judge families and report judges strongest on their benchmark. Our decomposition applies to the first family only, since it is the one that records a change indicator. A judge records a verdict, and the algebra says nothing about verdicts.
+
+\paragraph{Confounds this instrument does not address} Answer echoing, downstream arithmetic failure and surface perturbation are controlled in Appendix~C. Contamination is not, and cannot be with public benchmarks; the threats chapter of the main text says so.
+
+\paragraph{Training against faithfulness metrics} \textcite{lyu2023faithfulcot}, \textcite{paul2024frodo}, and \textcite{swaroop2025frit} train for faithfulness under one metric or another. None reports a derailment rate, so none of their targets can be read as the propagation rate without the audit this thesis describes.
+\clearpage
+
+\setstretch{1.5}
+\fontsize{14}{16}\selectfont
+\chapter*{APPENDIX I: EXTENDED LIMITATIONS AND FAILED CONTROLS}
+\justify
+\phantomsection
+\fontsize{12}{14}\selectfont
+\setlength{\parindent}{0pt}
+\label{chap:appendix-i}
+\addcontentsline{toc}{chapter}{\textnormal{APPENDIX I: EXTENDED LIMITATIONS AND FAILED CONTROLS}}
+
+The identification results hold wherever a corruption score is reported. The measurements do not travel nearly as far, and the distinction matters for how much of this thesis a reader should carry away.
+
+\paragraph{Consumption, not generation} A high follow rate shows the answer is determined by the trace's semantics at consumption time, not that the trace was load-bearing when the model wrote it. Every corruption-based measure shares this; Appendix~B.2 reports an on-policy estimator alongside.
+
+\paragraph{Executable domains only} The main text's price-of-identification result shows the restriction is what buys identification, which makes it principled but not less limiting; commonsense, legal and open-ended reasoning are out of scope.
+
+\paragraph{Parser-induced selection, worst for reasoning models} Requiring a trace to parse and agree with its own denotation selects for well-formed traces, severely and unevenly. For Llama-70B one of 81 rejected items failed to parse, the rest failing self-consistency; for DeepSeek-R1, 99 of 116 rejections were parse failures. This limits the instrument, not reasoning models, and it matters because recent work locates the largest faithfulness differences there \parencite{anon2026rigidity,chua2025deepseek}.
+
+\paragraph{Seeds and unvalidated controls} Headline tables use seed~0. For Llama-8B and Qwen-7B the between-seed SD of $\varphi$ meets or exceeds the seed~0 bootstrap half-width (Appendix~D), so the panel's smaller differences should not be read as stable across decoding seeds. The placebo arm fails its derailment-match check, the copy control runs backwards for Llama-70B, and the parser spot-check covers gated traces only. How much of $\delta$ is extraction failure rather than derailment is measured directly by the human audit of Appendix~G.1: the extraction-failure share ranges from $0\%$ to $22.7\%$ across the six audited models, moving Llama-70B's corrected $\delta$ from $0.112$ to $0.105$ with no change in sign or ranking. That audit samples one item per source problem per model, so it is a spot-check rather than an exhaustive accounting, and the direction of any residual bias runs against us, since a missed extraction failure inflates $\delta$.
+
+\paragraph{The panel is small and uneven} Two models retain fewer than ten items and are excluded; the competence-gated population is 53 items. Six models suffice to exhibit underdetermination but not to say how often it occurs in the field.
+
+\paragraph{Arithmetic traces, not agent trajectories} The motivation for this work is the oversight of systems acting with autonomy, and the measurements are not taken on such systems. Our evaluator needs a domain that supplies a denotation, which here means arithmetic word problems and, in Appendix~F, short programs. A tool-calling agent's trajectory is a richer object, and whether its oversight signals decompose the same way is a question this thesis does not answer. What carries over is the algebra: any protocol recording whether the outcome changed under a perturbation inherits the main text's decomposition and every consequence drawn from it, whatever generates the trace.
+
+\paragraph{The threat model is proved and exhibited, not trained} The main text's threat model proves the substitution is efficient and undetectable by the protocol, and the main text's evasion section exhibits it on real, measured outputs by re-weighting. No model was trained into the regime, so the thesis establishes that the evasion is available and cheap, not that any deployed system has taken it.
+
+\paragraph{Ethics and responsible disclosure} This work evaluates existing models on public benchmarks and introduces no human-subjects data. It reports a weakness in a measurement that safety arguments cite, disclosed here rather than withheld because the mitigation is published alongside it and needs no privileged access: any party that can run the corruption test can run the audit.
+\clearpage
+
+\setstretch{1.5}
+\fontsize{14}{16}\selectfont
+\chapter*{APPENDIX J: AUDIT GUARANTEES UNDER OPTIMIZATION PRESSURE}
+\justify
+\phantomsection
+\fontsize{12}{14}\selectfont
+\setlength{\parindent}{0pt}
+\label{chap:appendix-j}
+\addcontentsline{toc}{chapter}{\textnormal{APPENDIX J: AUDIT GUARANTEES UNDER OPTIMIZATION PRESSURE}}
+
+Section~4.3 shows the attack defeats the corruption test. Whether it defeats the repair is a separate question, and a defence evaluated only on benign data has not been evaluated. We therefore run \textsc{Certify} against the attacked system rather than against the panel as measured.
+
+The attack needs $\delta=0.220$ to carry Qwen-72B to the top of the sensitivity table. Ten audited items detect it with probability $\mathbf{0.913}$, twenty with $0.992$ (Figure~\ref{fig:certres}). Ten is also the smallest budget at which \textsc{Certify} certifies anything on this panel, so the defence is effective at the point where it becomes useful and the two properties do not trade against each other. The asymmetry behind that margin is structural rather than particular to this panel: an attack must move a substantial share of outcomes to move a rank, while an audit needs one moved outcome to abstain.
+
+Drawing uniformly, the detection rate matches $1-(1-\delta)^{n_a}$ to within $0.005$ over all twenty-four cells we ran, which is the positive control for the inflation-budget result of this appendix. Drawing one item per source problem, the deployed rule, detection runs $0.038$ higher. That is a property of this panel rather than a general improvement: derailment here concentrates in problems contributing fewer items than average (sizes $1,2,2,3$ against a mean of $2.26$), so a per-problem draw over-weights them, and on a panel where derailment sat in large problems the effect would reverse. This is why the inflation-budget result below is stated for the uniform draw and the deployed figure reported beside it rather than in place of it.
+
+What this does not establish is that no attack evades the audit. The non-evadability result below rules out the natural one by an argument about sampling order rather than about the adversary's power. An adversary who could influence which items are logged, or recognize audited items, is outside both that argument and this evaluation.
+
+These two results are not required by the main contributions. They matter only if a system is optimizing against the score, and they are collected here so the main text carries one story.
+
+Soundness bounds how often the auditor is wrong. A security argument needs the other side of it: how much can a system that is trying to look faithful still get away with? Before the audit the answer is everything, since nothing checks derailment. After it the answer is a budget, because the two routes to a high score stop being equally safe: raising derailment is exactly what the audit looks for.
+
+\begin{proposition}[Undetected inflation budget]
+\label{app:budget}
+Let the auditor draw $n_a$ items uniformly and independently from the population $\sigma$ is computed on, accepting only if no audited item derails, which is what \textsc{Certify} does whenever $g \le \bar\delta(1,n_a)$. A system with derailment rate $\delta$ is accepted with probability $(1-\delta)^{n_a}$. So a system willing to risk detection with probability at most $\beta$ can hold a reported score no more than
+\[
+B(n_a,\beta) \;=\; 1-(1-\beta)^{1/n_a} \;\le\; \frac{-\ln(1-\beta)}{n_a}
+\]
+above its own propagation rate, and the bound is attained at $\delta = B(n_a,\beta)$. With no audit the same quantity is bounded only by $\sigma$.
+\end{proposition}
+
+The budget falls as $1/n_a$: at $\beta=0.10$ it is $0.011$ after ten audited items and $0.0035$ after thirty, while the main text's evasion discussion needs $\delta=0.220$, twenty-one times the ten-item budget. Writing $c^{*}$ for the largest derailment count whose Clopper--Pearson limit still clears $g$, a rule accepting on $c\le c^{*}$ gives $\Pr[\textsc{Accept}]=\Pr[\mathrm{Bin}(n_a,\delta)\le c^{*}]$ by the same argument and the same $1/n_a$ scaling; $c^{*}=0$ at every margin and budget here, the derailment-free case the proposition assumes.
+
+A budget is only worth stating if it survives an adversary who knows about it. This one does, and the reason is worth isolating because it is about \emph{when} the audit samples rather than what it measures. The audit scores traffic that was already logged, so by the time the sample is drawn the behaviour under test has already happened and cannot be changed.
+
+\begin{proposition}[Retrospective audits are not evadable]
+\label{app:retro}
+Let $\mathcal{C}$ be the corpus of scored items $\sigma$ was computed on, and suppose the auditor draws its $n_a$ items from $\mathcal{C}$ after $\mathcal{C}$ is fixed, using randomness independent of the system. Then for any process that shapes the outcomes on $\mathcal{C}$, and even one that knows $n_a$, $\alpha$ and the acceptance rule in advance, the audited count has the law induced by $\mathcal{C}$'s own derailment rate. The soundness proposition and Proposition~\ref{app:budget} (Undetected inflation budget) therefore hold against an adaptive adversary, and no strategy raises $\Pr[\textsc{Accept}]$ except one that lowers $\delta$.
+\end{proposition}
+
+This is the thesis's one deployment prescription and it is not decorative. \emph{Audit logged traffic, not fresh probes.} An audit issuing new prompts after announcing itself, or drawing from a subpopulation the system can recognize, gives up both propositions. Under the retrospective rule the only move left to a system that wants the certificate is to reduce the derailment that inflated its score, so the mechanism asks for the behaviour it elicits.
+
+Restricting to executable domains supplies $\den{T^e}$, and the price-of-identification proposition says nothing weaker will do. Two further conditions make $\varphi$ evidence of computation rather than of a shortcut: edits must be non-copyable (C3) and items must pass the competence gate (C4), both developed in Appendix~C.1.
+\clearpage
+
+\setstretch{1.5}
+\fontsize{14}{16}\selectfont
+\chapter*{APPENDIX K: COMPONENTS THAT WERE RUN AND ARE NOT USED}
+\justify
+\phantomsection
+\fontsize{12}{14}\selectfont
+\setlength{\parindent}{0pt}
+\label{chap:appendix-k}
+\addcontentsline{toc}{chapter}{\textnormal{APPENDIX K: COMPONENTS THAT WERE RUN AND ARE NOT USED}}
+
+Two parts of the executed protocol support no number in the main text. They are described here rather than deleted, because they were run and a reader reproducing the construction will find them in the released records.
+
+\paragraph{The placebo arm} Each item carries a surface-matched placebo edit, intended to separate a semantic effect from a surface one: if the answer moves as often under a meaning-preserving perturbation as under a meaning-changing one, the treatment effect is not about meaning. It was scored on $1{,}107$ items. \textbf{It failed its own validity check}: the derailment rate under the placebo does not match the treatment arm's on items where the design says it should, so the arm cannot license the inference it was built for. We therefore report it as a failed control rather than as evidence, and no result in the main text uses it. The records are released so the failure is inspectable.
+
+\paragraph{The competence gate} A fourth gating condition requires the model to compute the downstream function correctly when the question is posed directly, at rate at least $\tau$. Its purpose is to separate a low follow rate caused by unfaithfulness from one caused by arithmetic inability. Applied to the gated population it retains $53$ items across all models, which is too few to support a per-model rate, and no reported number is computed on it. It is stated in the main text's setup for completeness and used nowhere.
+
+\paragraph{Why they stay in the record} Both cost API calls and both are in the released archive. Removing them from the thesis while leaving them in the data would make the described protocol disagree with the executed one. Reporting them as unused is the smaller of the two errors, and it tells anyone extending this instrument which parts earned their cost.
+
+\clearpage
+% Content goes here

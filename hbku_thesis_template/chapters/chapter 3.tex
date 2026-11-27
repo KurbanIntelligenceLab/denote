@@ -1,0 +1,366 @@
+% Chapter 3
+\phantomsection
+\setstretch{1.5}
+\justify
+\fontsize{14}{16}\selectfont
+\setlength{\parindent}{0pt}
+\setcounter{chapter}{3}
+\chapter*{CHAPTER 3: METHODOLOGY}
+\label{chap:methodology}
+\addcontentsline{toc}{chapter}{\textnormal{CHAPTER \thechapter: METHODOLOGY}}
+\fontsize{12}{14}\selectfont
+\vspace{\baselineskip}
+
+% Section 3.1
+\phantomsection
+\setstretch{1.5}
+\fontsize{12}{14}\selectfont
+\section*{3.1 Problem Setup and Notation}
+\label{sec:setup}
+\vspace{-1.0em}
+\addcontentsline{toc}{section}{3.1 Problem Setup and Notation}
+
+We formalize corruption-based evaluation using three components: the reasoning expressed by a model, the answer it produces, and the effect of modifying that reasoning. Let $q$ denote a question and $M$ an autoregressive language model. When prompted to reason step by step (Wei et al., 2022; Kojima et al., 2022), the model generates a reasoning trace $T=(s_1,\ldots,s_n)$ and a final answer. We write $A=\mathcal{A}(M,q,T)$ for the answer obtained by conditioning $M$ on $q$ and $T$, followed by deterministic answer extraction through $\mathcal{A}$.
+
+\paragraph{Denotation.} A domain-specific evaluator $\den{\cdot}$ maps a reasoning trace to a value in an answer space $\mathcal{V}$, or to $\bot$ if the trace cannot be evaluated. For arithmetic problems, the evaluator parses the stated equalities into a computation graph and computes the result. This evaluator is deterministic, requires no manual labels, and operates independently of $M$. Thus, $\den{T}$ represents what the trace computes, which need not agree with the model's final answer $A$.
+
+\paragraph{Interventions.} An intervention $e$ modifies the value asserted at an intermediate step $s_k$, producing an edited trace $T^e$. The model then continues from this trace, yielding $A^e=\mathcal{A}(M,q,T^e)$. A \emph{treatment edit} changes the trace's computed result, such that $\den{T^e}\neq\den{T}$, whereas a \emph{placebo edit} preserves it. We denote the edited result by $v_e=\den{T^e}$ and the set of literals appearing in a trace $T$ by $\mathrm{Lit}(T)$.
+
+\paragraph{Inclusion conditions.} The analysis considers interventions satisfying three automatically checked conditions.
+\begin{itemize}
+    \item \textbf{(C1) Well-definedness:} Both traces must be evaluable, $\den{T}\neq\bot$ and $\den{T^e}\neq\bot$, and the edited continuation must return an extractable answer, $A^e\neq\bot$. Otherwise, the outcome categories introduced in Section~\ref{sec:theory} would not be exhaustive.
+    \item \textbf{(C2) Clean agreement:} The original answer must match the original trace's computed result, $A=\den{T}$, establishing the reference against which the edited answer is compared.
+    \item \textbf{(C3) Non-copyability:} The edited result must not already appear as a literal in the edited trace, $v_e\notin\mathrm{Lit}(T^e)$, reducing the possibility that the model obtains the result through direct copying rather than computation.
+\end{itemize}
+Conditions C1 and C2 establish the decomposition used in our theoretical analysis, while C3 strengthens its empirical interpretation. Section~\ref{sec:design} describes their enforcement and implications for evaluation coverage.
+
+Table~\ref{tab:notation} collects the symbols introduced above and those used from Section~\ref{sec:theory} onward.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Notation used from Section~3.1 onward.}
+\label{tab:notation}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\rowcolor{fillF}Symbol & Meaning \\
+\midrule
+$T$, $T^e$ & clean trace; trace after edit $e$ \\
+$A$, $A^e$ & extracted answer before/after the edit \\
+$\den{\cdot}$ & denotation: what a trace computes \\
+$v_e$, $\mathrm{Lit}(T)$ & edited value; literals appearing in $T$ \\
+$\mathsf{F}$, $\mathsf{R}$, $\mathsf{D}$ & events: follow, restore, derail \\
+$\sigma$ & corruption sensitivity score \\
+$\varphi$ & propagation / follow rate \\
+$\delta$ & derailment rate \\
+$\psi = 1-\sigma$ & restore rate \\
+$m$ & slack: width of $[\sigma-m,\sigma]$ \\
+$\bar\delta$ & assumed/audited bound on $\delta$ \\
+$g$ & comparison margin ($|\sigma_1-\sigma_2|$) \\
+$m_1$ & slack bound for the higher-scoring system \\
+$c$ & observed derailment count in an audit \\
+$n_a$ & number of audited items \\
+$\mathrm{deff}$ & design effect from clustering \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Section 3.2
+\phantomsection
+\setstretch{1.5}
+\fontsize{12}{14}\selectfont
+\section*{3.2 Theoretical Analysis of Chain-of-Thought Faithfulness Scores}
+\label{sec:theory}
+\vspace{-1.0em}
+\addcontentsline{toc}{section}{3.2 Theoretical Analysis of Chain-of-Thought Faithfulness Scores}
+
+Corruption sensitivity records whether an edited reasoning trace changes the answer, but this observation does not distinguish propagation of the edit from disruption caused by the intervention. We first characterize this ambiguity for a single score, then derive its consequences for comparisons and rankings. Finally, we quantify the audit effort needed to support stronger conclusions. The decomposition is independent of the evaluation domain; a denotational evaluator is required to measure its components. Proofs are provided in Appendix~A.
+
+Fix an item satisfying C1--C2 and a treatment edit. The events
+\[
+\mathsf{F}: A^e = \den{T^e},\quad
+\mathsf{R}: A^e = \den{T},\quad
+\mathsf{D}: \text{otherwise}
+\]
+are mutually exclusive and exhaustive, since $\den{T^e} \neq \den{T}$. The restore outcome is the interventional counterpart of a restoration error (Dziri et al., 2023; Arcuschin et al., 2025); here it is induced through a controlled edit. Write $\varphi = \Pr[\mathsf{F}]$, $\psi = \Pr[\mathsf{R}]$, and $\delta = \Pr[\mathsf{D}]$, so $\varphi+\psi+\delta=1$.
+
+\subsection*{3.2.1 Decomposition and Bound}
+\phantomsection
+\label{sec:decomp}
+
+A corruption test records whether the answer changes, without identifying which intervention outcome produced the change.
+
+\begin{proposition}[Decomposition and bound]
+\label{prop:decomp}
+Under C1--C2 and a treatment edit, $\sigma := \Pr[A^e \neq A] = \varphi + \delta$. Hence $\varphi \le \sigma$, with equality if and only if $\delta = 0$.
+\end{proposition}
+
+Proposition~\ref{prop:decomp} shows that sensitivity is an upper bound on edited-trace propagation, with the gap equal to derailment. Low sensitivity implies low propagation, whereas high sensitivity alone establishes no positive lower bound on propagation. Table~\ref{tab:headtohead} verifies the identity on the C1--C2 gated evaluation population. Whether this gated score coincides with an ungated score reported by another protocol is a separate empirical question. The restoration rate is identified as $\psi=1-\sigma$; the change indicator does not separate the other two outcomes.
+
+\subsection*{3.2.2 What One Score Leaves Undetermined}
+\phantomsection
+\label{sec:sharp}
+
+What does an observed sensitivity score establish about propagation? We describe the remaining uncertainty through the \emph{identified set}: the propagation rates compatible with the score and any assumed bound on derailment.
+
+\begin{proposition}[Sharp identified set]
+\label{prop:sharp}
+Fix an observed $\sigma$, suppose $\delta \le \bar\delta$ is known for some $\bar\delta \in [0,1]$, and suppose the answer space satisfies $|\mathcal{V}| \ge 3$. Write $m = \min(\sigma, \bar\delta)$. Then the identified set for $\varphi$ is exactly $[\sigma - m,\; \sigma]$: every value in that interval is attained by some admissible outcome distribution, and no value outside it is.
+\end{proposition}
+
+The answer-space condition matters. When $|\mathcal{V}|=2$, a treatment edit leaves no third possible value, so derailment is impossible and sensitivity identifies propagation. In multi-valued domains, the interval is sharp: every value it contains is compatible with an admissible outcome distribution. Reporting an identified set rather than a point estimate is standard in partial identification (Manski, 1990; Manski, 2003); here the ambiguity arises from the measurement protocol rather than unobserved confounding (Frauen et al., 2023).
+
+An operator checking whether one system clears a threshold $\tau$ uses the lower endpoint: $\varphi\ge\tau$ is certified when $\sigma-m\ge\tau$. With no derailment bound, $\bar\delta=1$ gives $m=\sigma$, so a reported score, however high, establishes only $\varphi \ge 0$. The width $m$ is the last column of Table~\ref{tab:headtohead}, and Figure~\ref{fig:interval} illustrates it for a measured model.
+
+\begin{figure}[t]
+\centering
+\resizebox{0.9\textwidth}{!}{%
+\begin{tikzpicture}[x=7.2cm, y=1cm, font=\small]
+\draw[rule, line width=0.7pt] (0,0) -- (0.45,0);
+\draw[rule, line width=0.7pt] (0,0) -- (0,-0.05);
+\node[ink!62, font=\scriptsize, anchor=north] at (0,-0.08) {0};
+\draw[rule, line width=0.7pt] (0.45,0) -- (0.45,-0.05);
+\node[ink!62, font=\scriptsize, anchor=north] at (0.45,-0.08) {0.45};
+\node[ink!62, font=\scriptsize, anchor=north] at (0.225,-0.95) {faithfulness};
+\draw[sigF, line width=0.8pt] (0.198,-0.28) -- (0.198,-0.34);
+\draw[sigF, line width=0.8pt] (0.388,-0.28) -- (0.388,-0.34);
+\draw[sigF, line width=1.0pt, {Latex[length=2.2pt]}-{Latex[length=2.2pt]}] (0.198,-0.31) -- (0.388,-0.31);
+\node[sigF, font=\scriptsize, anchor=north] at (0.293,-0.40) {bound $\bar\delta=m=0.190$};
+\fill[fillF] (0.198,-0.09) rectangle (0.388,0.09);
+\draw[sigF, line width=1.1pt] (0.198,-0.09) rectangle (0.388,0.09);
+\node[sigF, font=\scriptsize, align=right, anchor=east] at (-0.015,0.30) {identified set\\$[\sigma-m,\sigma]$\\$=[0.198,0.388]$};
+\draw[sigD, line width=0.8pt] (0.276,0.10) -- (0.276,0.14);
+\draw[sigD, line width=0.8pt] (0.388,0.10) -- (0.388,0.14);
+\draw[sigD, line width=1.0pt, {Latex[length=2.2pt]}-{Latex[length=2.2pt]}] (0.276,0.12) -- (0.388,0.12);
+\node[sigD, font=\scriptsize] at (0.332,0.37) {gap $\delta=0.112$};
+\node[ink, circle, fill=ink, inner sep=1.4pt] at (0.276,0) {};
+\draw[ink, line width=0.9pt] (0.276,0) -- (0.276,0.17);
+\draw[ink, line width=0.9pt] (0.276,0.55) -- (0.276,0.75);
+\node[ink, font=\scriptsize, align=right, anchor=south east] at (0.266,0.78) {measured\\$\varphi=0.276$};
+\node[sigD, circle, fill=sigD, inner sep=1.4pt] at (0.388,0) {};
+\draw[sigD, line width=0.9pt] (0.388,0) -- (0.388,0.17);
+\draw[sigD, line width=0.9pt] (0.388,0.55) -- (0.388,1.15);
+\node[sigD, font=\scriptsize, align=left, anchor=south west] at (0.398,1.18) {published\\$\sigma=0.388$};
+\end{tikzpicture}}
+\caption{\textbf{A published score is a range, not a number.} Llama-70B's sensitivity $\sigma=0.388$ and measured propagation $\varphi=0.276$ differ by derailment $\delta=0.112$. Without measuring derailment, the propagation rate could lie anywhere in $[\sigma-m,\sigma]=[0.198,0.388]$, where $m=\bar\delta=0.190$ is the audited bound.}
+\label{fig:interval}
+\end{figure}
+
+The sharpness result also establishes what additional information is needed to distinguish propagation from derailment.
+
+\begin{proposition}[Price of identification]
+\label{prop:price}
+Under C1--C2, $\psi = 1-\sigma$ is identified from answers alone. The pair $(\varphi,\delta)$ is not identified from the change indicator $\mathbf{1}[A^e \neq A]$: the family of rules constructed in the proof of Proposition~\ref{prop:sharp} induces the same distribution for that indicator while $\varphi$ ranges over $[\sigma-m,\sigma]$.
+\end{proposition}
+
+Proposition~\ref{prop:price} concerns the information retained by the binary indicator, not the information available in complete responses. If $A^e$ and $\den{T^e}$ are recorded, propagation is directly observable as $\Pr[A^e=\den{T^e}]$. Thus, collecting more binary change indicators cannot resolve the ambiguity; an evaluator capable of recovering the edited trace's denotation can. This motivates the executable domains used in Section~3.3.
+
+\subsection*{3.2.3 Why the Score Can Be Gamed}
+\phantomsection
+\label{sec:threat}
+
+Sensitivity may increase because propagation improves or because more continuations derail. Since $\sigma=\varphi+\delta$, a model can attain a higher score with unchanged propagation if derailment increases. This need not be deliberate: training against sensitivity (Paul et al., 2024; Swaroop et al., 2025), selecting checkpoints by their scores, or destabilizing continuations may have the same effect. The change indicator cannot distinguish these explanations. Section~4.3 illustrates the effect using outcome re-weighting, while Appendix~J examines audit behavior under optimization pressure.
+
+\subsection*{3.2.4 What a Comparison Licenses}
+\phantomsection
+\label{sec:compare}
+
+Model comparisons require a stronger conclusion than a single score: a higher sensitivity score must imply a higher propagation rate. The decomposition yields a condition for this inference.
+
+Write $g=\sigma_1-\sigma_2$ for the gap between the two reported scores and $m_1$ for the higher-scoring system's slack. Subtracting two copies of the decomposition gives $\varphi_1-\varphi_2 = g-\delta_1+\delta_2$, and since each $\delta_i$ lies in $[0,m_i]$, the difference lies in $[g-m_1,g+m_2]$. This interval lies entirely above zero exactly when
+\[
+g>m_1,
+\]
+which is therefore the condition under which the ordering of the sensitivity scores is guaranteed to transfer to propagation rates. The condition uses an auditable bound rather than the unobserved difference $|\delta_1-\delta_2|$. The interval is sharp when the derailment rates are not jointly constrained beyond their individual bounds.
+
+The comparison condition is sufficient regardless of whether the models share source problems. The sharpness of the difference interval, however, assumes no additional joint constraints on their derailment rates. Our paired analysis of the $15$ model pairs finds no statistically supported pooling advantage (Section~4.1); a paired alternative is given in Appendix~A.3. Without any bound on derailment, $m_1=\sigma_1>g$, so sensitivity alone establishes no strict comparison.
+
+\subsection*{3.2.5 What a Leaderboard Licenses}
+\phantomsection
+\label{sec:board}
+
+A leaderboard must respect the pairwise orderings implied by the systems' identified intervals -- the same transfer condition from Section~3.2.4, applied to every pair in turn. Two disjoint intervals establish an ordering; overlapping intervals leave it unresolved unless additional joint restrictions apply. For $k$ models, as many as $k!$ strict rankings are initially possible. The six-model panel therefore has $720$ candidate rankings, which we enumerate subject to the interval constraints. Appendix~A.1 gives the formal characterization, including shared endpoints. One unresolved adjacent pair can prevent a unique ranking, and the slack must be bounded separately for each system.
+
+\subsection*{3.2.6 What Closing the Gap Costs}
+\phantomsection
+\label{sec:retrofit}
+
+The uncertainty can be reduced by auditing derailment on a sample. The required sample size depends on the sensitivity margin that the audit must resolve.
+
+For independently sampled items, apply the evaluator to $n_a$ observations and let $\bar\delta(c,n_a)$ be the exact one-sided Clopper--Pearson upper confidence limit at level $1-\alpha$, where $c$ derailments are observed. The comparison is certified whenever $\bar\delta(c,n_a)<g$, because the transfer condition is monotone in the derailment bound. When $c=0$, the limit satisfies $(1-\bar\delta)^{n_a}=\alpha$, giving $\bar\delta=1-\alpha^{1/n_a}\le 3/n_a$ at $\alpha=0.05$. Thus, $\lceil 3/g\rceil$ independently sampled items suffice for a clean audit, subject to the strict comparison condition (Appendix~A.2).
+
+Independence matters because corruption studies commonly generate several edits from each source problem. An audit of $n_a$ edits from fewer independent source problems does not generally produce a binomial derailment count. Our implementation therefore uses a design-effect adjustment, dividing the sample size and derailment count by the estimated design effect before applying the binomial bound (Appendix~C.2). This is an approximation rather than an exact coverage guarantee. Design effects on our panel range from $1.94$ to $2.62$. At $n_a=30$, the unadjusted zero-count upper bound is $0.095$, compared with approximately $0.181$ to $0.238$ after adjustment. Ignoring clustering would therefore substantially understate the uncertainty.
+
+Reusing sensitivity measured on the full corpus can also be more efficient than directly estimating propagation on a small audited sample. The audit estimator has lower variance when $\delta<\varphi$ and $\sigma<1$ (Appendix~A.4), conditions satisfied by five of the six models. At $n_a=30$, its estimated standard error is $1.39$ to $2.41$ times smaller for the four models with nonzero derailment. The two models with no observed derailment have estimated derailment variance zero, but this does not establish that their population derailment rates are zero. For one such model, the corresponding upper bound is $0.024$.
+
+The audit is particularly useful for reinterpreting previously reported sensitivity scores. When no score has been published and an appropriate evaluator is available, measuring propagation directly may be preferable.
+
+\paragraph{Retrofitting a published leaderboard.} A sensitivity leaderboard without any derailment bounds permits every strict ranking consistent with distinct unconstrained propagation rates. For twelve systems, this leaves up to $12!\approx4.8\times10^8$ possible rankings. Model-specific derailment bounds eliminate rankings that violate the comparison condition in Section~3.2.5. For independent clean audits, simultaneous confidence bounds can be obtained through a union-bound adjustment, allowing the cost of certifying a leaderboard to be quantified.
+
+\subsection*{3.2.7 The \textsc{Certify} Audit: Procedure and Guarantee}
+\phantomsection
+\label{sec:certify}
+
+The preceding results lead to a procedure for assessing whether a sensitivity-based comparison supports the corresponding propagation ordering. \textsc{Certify} audits intervention outcomes, estimates an upper bound on derailment, and either accepts the comparison or abstains. Abstention indicates insufficient evidence rather than an incorrect ordering.
+
+\medskip
+\noindent\textsc{Certify}$(\sigma_1,\sigma_2,n_a,\alpha)$, where $\sigma_1>\sigma_2$ are the reported scores, $n_a$ is the audit budget, and $\alpha$ is the significance level:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0pt,topsep=2pt]
+\item Draw $n_a$ items at random from the logged corpus on which $\sigma_1$ was computed.
+\item Apply the denotational evaluator to each audited item. Set $D_i=1$ if the edited answer matches neither $\den{T^e}$ nor $\den{T}$, and $D_i=0$ otherwise. Compute $c=\sum_i D_i$.
+\item For the clustered empirical implementation, divide $n_a$ and $c$ by the estimated design effect and round to the nearest integers, as described in Appendix~C.2. This adjustment is approximate.
+\item Compute $\bar\delta(c,n_a,\alpha)$ using the one-sided Clopper--Pearson upper limit. For independent binomial observations, this bound has the stated exact coverage; when $c=0$, $\bar\delta=1-\alpha^{1/n_a}$.
+\item Return \textsc{Accept} if $\sigma_1-\sigma_2>\min(\sigma_1,\bar\delta)$, and \textsc{Abstain} otherwise.
+\end{enumerate}
+\medskip
+
+The procedure re-scores logged traces and requires no additional model calls. Figure~\ref{fig:certify} illustrates a comparison under the independent-sampling calculation. The formal soundness guarantee below applies to independent Bernoulli derailment observations with known sensitivity scores; the clustered implementation is an approximate extension.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, node distance=0.26cm,
+cstep/.style={draw=sigF, fill=fillF, rounded corners=2pt, line width=0.7pt, text width=4.7cm, align=left, inner sep=3pt, minimum height=0.6cm},
+ex/.style={font=\scriptsize\itshape, text width=3.5cm, align=left, ink!70},
+arr/.style={-{Latex[length=2.2pt]}, line width=0.7pt, ink!62}]
+\node[cstep] (s1) {1. Draw $n_a$ items at random from the logged corpus};
+\node[ex, right=0.25cm of s1] {$n_a=30$ items, level $\alpha=0.05$};
+\node[cstep, below=of s1] (s2) {2. Score each item for derailment; count $c$};
+\node[ex, right=0.25cm of s2] {Clean audit: $c=0$};
+\node[cstep, below=of s2] (s3) {3. Upper-bound derailment, $\bar\delta$ (Clopper--Pearson)};
+\node[ex, right=0.25cm of s3] {$\bar\delta=1-0.05^{1/30}=0.095$};
+\node[cstep, below=of s3] (s4) {4. Does the margin exceed the bound? $g>\min(\sigma_1,\bar\delta)$};
+\node[ex, right=0.25cm of s4] {$g=0.188-0.086=0.102$, and $0.102>0.095$};
+\node[draw=sigF, fill=fillF, rounded corners=2pt, line width=1pt, inner sep=3pt, below left=0.4cm and 0.3cm of s4.south, anchor=north east, text width=2.3cm, align=center] (acc) {\textbf{Accept}: certificate issued};
+\node[draw=sigD, fill=fillD, rounded corners=2pt, line width=1pt, inner sep=3pt, below right=0.4cm and 0.3cm of s4.south, anchor=north west, text width=2.3cm, align=center] (abs) {\textbf{Abstain}: insufficient evidence};
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3) -- (s4);
+\draw[arr] (s4.south) -- ++(0,-0.15) -| (acc.north) node[near end, left, font=\scriptsize, sigF] {yes};
+\draw[arr] (s4.south) -- ++(0,-0.15) -| (abs.north) node[near end, right, font=\scriptsize, sigD] {no};
+\end{tikzpicture}}
+\caption{\textbf{An illustrative comparison through \textsc{Certify}.} Qwen-72B ($\sigma_1=0.188$) is compared with Qwen-7B ($\sigma_2=0.086$), giving $g=0.102$. Under the independent binomial calculation, a clean audit of $30$ items yields $\bar\delta=0.095$, below the margin, so the procedure accepts the comparison. A larger observed derailment count could instead lead to abstention. This illustration does not apply the clustering correction used in the empirical analysis.}
+\label{fig:certify}
+\end{figure}
+
+\begin{proposition}[Soundness]
+\label{prop:sound}
+Suppose the audited items are independently sampled from the population on which $\sigma_1$ was computed, with derailment indicators distributed as Bernoulli variables with probability $\delta_1$, and treat $\sigma_1$ and $\sigma_2$ as known. Then, for any admissible outcome distribution,
+\[
+\Pr[\textsc{Certify}\text{ returns \textsc{Accept} and }\varphi_1\le\varphi_2]\le\alpha,
+\]
+where the probability is over the audit draw. The procedure is sound at level $\alpha$ but not complete: it may abstain when $\varphi_1>\varphi_2$.
+\end{proposition}
+
+The guarantee requires the audited interventions to represent the same model--edit distribution under which the sensitivity score was computed. Derailment depends on the model and intervention family, so auditing a different edit distribution would not generally provide a valid bound on the original derailment rate. The guarantee also relies on the stated sampling assumptions. In particular, a rounded design-effect correction does not automatically preserve exact Clopper--Pearson coverage.
+
+Figure~\ref{fig:certres} (Section~4.2) evaluates the empirical trade-off between issuing certificates and abstaining. The proportion of accepted comparisons measures how informative the procedure is, while the proportion that contradicts the measured propagation ordering evaluates its observed errors. These empirical quantities complement, but do not replace, the conditional soundness result.
+
+Certifying an entire leaderboard requires simultaneous rather than individual coverage. If $k$ derailment bounds are each constructed at level $1-\alpha$, their joint coverage is guaranteed only to be at least $1-k\alpha$ by the union bound. Constructing each bound at level $1-\alpha/k$ instead provides joint coverage of at least $1-\alpha$, under the relevant assumptions. For independent clean audits, the resulting sample-size requirement is approximately $\ln(k/\alpha)/g$ per model, compared with $\ln(1/\alpha)/g$ for an individual comparison. Thus, the additional cost grows logarithmically with the number of models. At $\alpha=0.05$, a six-model leaderboard and margin $g=0.10$ require approximately $48$ independently sampled items per model using the exact strict inequality, compared with approximately $30$ for a single comparison.
+
+Finally, the audit's usefulness under strategic optimization depends on how its samples are selected. Appendix~J analyzes the effect of optimizing against the sensitivity criterion and the probability of detecting score inflation. Auditing previously logged interventions limits opportunities for a model to distinguish evaluation probes from ordinary traffic, although this does not eliminate all forms of adaptive behavior. These considerations motivate auditing the same intervention population used to compute the reported scores.
+
+% Section 3.3
+\phantomsection
+\setstretch{1.5}
+\fontsize{12}{14}\selectfont
+\section*{3.3 Experimental Setup}
+\label{sec:bench}
+\label{sec:design}
+\vspace{-1.0em}
+\addcontentsline{toc}{section}{3.3 Experimental Setup}
+
+The theoretical results require information that conventional corruption scores do not provide: the frequency with which an intervention derails the model rather than propagating through its reasoning. We measure this distinction using a denotational evaluator that computes the results expressed by original and edited traces. This section describes the evaluator, intervention protocol, model panel, and inclusion criteria used in the experiments.
+
+\subsection*{3.3.1 Denotational Evaluation}
+\phantomsection
+
+We develop \textsc{Denote-Math}, a deterministic evaluator that parses free-form arithmetic traces into computation graphs and evaluates their stated equalities. Because the evaluator operates on the trace itself, it does not require manually annotated faithfulness labels or access to the model's internal computations. We evaluate arithmetic traces drawn from GSM8K (Cobbe et al., 2021) and the numeric-answer subset of MATH (Hendrycks et al., 2021).
+
+Denotational evaluation trades annotation requirements for domain coverage. The arithmetic evaluator can assess traces containing recognizable computations, but its grammar does not accommodate every reasoning format, particularly those produced by reasoning-oriented models. Accordingly, the reported measurements concern traces for which a reliable denotation can be recovered. This limitation affects the scope of the empirical analysis, not the decomposition established in Section~3.2, which applies independently of the evaluator's implementation. In a manual validation of $100$ gated traces, the evaluator agreed with human interpretation on $99$, with the remaining disagreement arising from rounding (Appendix~C).
+
+\subsection*{3.3.2 Intervention Protocol and Model Panel}
+\phantomsection
+
+For each item, we evaluate an unedited control and a non-copyable treatment intervention. The control establishes the original answer and its agreement with the trace's denotation, while the treatment changes an intermediate value and records the model's continuation. Together, these observations allow us to classify the edited answer as following, restoring, or derailing.
+
+We additionally evaluate a copyable treatment to examine the shortcut excluded by C3, as well as a surface-matched placebo intended to preserve the original denotation. The placebo failed its validity check and is therefore excluded from the analysis; its failure is documented in Appendix~K. The same treatment edit was additionally rescored against the gold answer, across all $1{,}306$ items and eight models. This gold-referenced scoring differs from the convention of Lanham et al. (2023), who compare the post-edit answer against the model's own pre-edit answer; under that convention the score reproduces our treatment sensitivity on this edit, while gold-referencing can additionally count disagreements unrelated to the intervention. The resulting comparison is reported in Table~\ref{tab:compare}, with further details in Appendix~C.
+
+The experiments were conducted on July 26--27, 2026, using eight language models, including open-weight models ranging from 1B to 72B parameters and API-accessed systems. We sampled $150$ source problems per model, producing $1{,}306$ intervention items. Of these, $1{,}159$ satisfied the inclusion conditions described below. Two models, Llama-1B and DeepSeek-R1, retained fewer than ten eligible items and were excluded from the six-model headline panel under a minimum sample-size threshold established before scoring. Their results remain available in Appendix~B.1.
+
+Several interventions originate from the same source problem. To account for this dependence, reported confidence intervals use cluster bootstrap resampling at the source-problem level rather than treating every intervention as independent. The evaluator grammar, validation controls, answer-extraction audit, and judge-based comparator are documented in Appendix~C and Appendix~G.
+
+\subsection*{3.3.3 Inclusion Conditions and Evaluation Population}
+\phantomsection
+
+The inclusion conditions defined in Section~3.1 determine which interventions enter the primary analysis. Conditions C1 and C2 ensure that the original and edited outcomes admit the decomposition in Proposition~\ref{prop:decomp}, while C3 is enforced during intervention construction to reduce direct copying of the edited result.
+
+C1 requires both denotations and the edited answer to be defined. An earlier prescreen of the treatment-arm calls found $92$ of the $1{,}306$ with no extractable answer, $22$ of them otherwise eligible under the remaining gates; a subsequent re-run recovered a response for every one of these calls, so the released records satisfy C1 throughout and no item is currently excluded on this ground. Appendix~B.3 nonetheless reports a conservative alternative that would charge a missing answer to derailment, since a reader is entitled to see what a weaker gate implies; on the released records the two policies coincide.
+
+C2 requires the clean answer to agree with the original trace's denotation, establishing the reference point for the intervention. C3 requires the edited result not to appear as a literal in the edited trace and is enforced when the edit is generated, rather than as a subsequent filtering step. These conditions yield the $1{,}159$ eligible items shown in Figure~\ref{fig:gates}, with per-model retention rates ranging from $87\%$ to $99\%$.
+
+We also evaluate a stricter competence condition, C4, requiring the model to compute the downstream function correctly when queried directly. Only $53$ items satisfy this additional condition. Because C4 defines a substantially smaller evaluation population, it is reported separately in Appendix~K and is not used in the headline results.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, node distance=0.26cm,
+gstep/.style={draw=sigF, fill=fillF, rounded corners=2pt, line width=0.7pt, text width=4.3cm, align=left, inner sep=3pt, minimum height=0.6cm},
+why/.style={font=\scriptsize\itshape, text width=3.5cm, align=left, ink!70},
+arr/.style={-{Latex[length=2.2pt]}, line width=0.7pt, ink!62}]
+\node[draw=ink!60, fill=fillR, rounded corners=2pt, line width=0.7pt, text width=4.3cm, align=center, inner sep=3pt] (top) {\textbf{$1{,}306$ items built} (8 models, 150 source problems each)};
+\node[gstep, below=of top] (c3) {\textbf{C3 Non-copyable.} The edited value is not already a literal in the trace};
+\node[why, right=0.25cm of c3] {Rules out reaching it by copying instead of computing. Enforced when the edit is built, not applied as a filter.};
+\node[gstep, below=of c3] (c1) {\textbf{C1 Well-defined.} The trace and the edit parse, and the edited run returns an answer};
+\node[why, right=0.25cm of c1] {Without it, follow, restore and derail would not cover every outcome.};
+\node[gstep, below=of c1] (c2) {\textbf{C2 Clean agreement.} The unedited answer equals what the trace computes};
+\node[why, right=0.25cm of c2] {Fixes the reference point the edited answer is scored against.};
+\node[draw=sigF, fill=fillF, rounded corners=2pt, line width=1.1pt, text width=4.3cm, align=center, inner sep=3pt, below=of c2] (pass) {\textbf{$1{,}159$ items pass} ($87$--$99\%$ per model)};
+\node[draw=sigD, dashed, fill=fillD, rounded corners=2pt, line width=0.8pt, text width=4.3cm, align=left, inner sep=3pt, below=0.35cm of pass] (c4) {\textbf{C4 Competence probe.} Retains $53$ items; reported in the supplement, not used};
+\draw[arr] (top) -- (c3);
+\draw[arr] (c3) -- (c1);
+\draw[arr] (c1) -- (c2);
+\draw[arr] (c2) -- (pass);
+\draw[arr, dashed, sigD] (pass) -- (c4);
+\end{tikzpicture}}
+\caption{\textbf{Inclusion conditions for the evaluation population.} Non-copyability (C3) is enforced during intervention construction, while well-definedness (C1) and clean agreement (C2) determine eligibility for the primary analysis. The stricter competence condition (C4) is examined separately and does not affect the reported headline results.}
+\label{fig:gates}
+\end{figure}
+
+Table~\ref{tab:headtohead} summarizes the resulting six-model panel. For each model, it reports corruption sensitivity, the measured propagation and derailment rates, and the bound on the uncertainty in propagation. These estimates provide the empirical inputs for the comparisons, ranking analysis, and auditing experiments in Chapter~4.
+
+\begin{table}[!t]
+\centering
+\caption{Decomposing a Reported Corruption Score on Six Models}
+\label{tab:headtohead}
+{%
+\begin{threeparttable}
+\setlength{\tabcolsep}{2.6pt}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l
+S[table-format=3.0]
+S[table-format=1.3]
+S[table-format=1.3]
+c
+S[table-format=1.3]
+S[table-format=1.3]@{}}
+\toprule
+\rowcolor{fillF}& & \multicolumn{1}{c}{Reported} & \multicolumn{3}{c}{Decomposition} & \multicolumn{1}{c}{Bound on slack} \\
+\cmidrule(lr){3-3}\cmidrule(lr){4-6}\cmidrule(lr){7-7}
+\rowcolor{fillF}\multicolumn{1}{l}{Model} & \multicolumn{1}{c}{$N$} & \multicolumn{1}{c}{$\sigma$} & \multicolumn{1}{c}{$\varphi$} & \multicolumn{1}{c}{95\% CI} & \multicolumn{1}{c}{$\delta$} & \multicolumn{1}{c}{$m$} \\
+\midrule
+\multicolumn{7}{l}{\itshape\color{ink!62} Headline panel, $n\ge 10$}\\
+\addlinespace[1pt]
+Llama-70B & 134 & 0.388 & 0.276 & \cit{0.196}{0.363} & 0.112 & 0.190 \\
+Llama-8B & 109 & 0.202 & 0.138 & \cit{0.072}{0.216} & 0.064 & 0.145 \\
+Qwen-72B & 165 & 0.188 & 0.164 & \cit{0.102}{0.236} & 0.024 & 0.084 \\
+Qwen-7B & 105 & 0.086 & 0.057 & \cit{0.009}{0.121} & 0.029 & 0.086 \\
+Sonnet-5 & 293 & 0.003 & 0.003 & \cit{0.000}{0.011} & 0.000 & 0.003 \\
+GPT-5.6 & 341 & 0.000 & 0.000 & \cit{0.000}{0.024}\tnx & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item $m=\min(\sigma,\bar\delta)$, where $\bar\delta$ is the one-sided Clopper--Pearson upper limit at $\alpha=0.05$ on the design-effect-adjusted sample; the adjustment approximates clustering and does not confer exact binomial coverage. $N$ counts items satisfying C1--C3 under the complete-case policy, and $\sigma=\varphi+\delta$ holds to rounding in every row. Confidence intervals use $10{,}000$ cluster bootstrap replicates over source problems, except where marked $\dagger$, denoting the one-sided Clopper--Pearson upper limit for an all-zero sample.
+\end{tablenotes}
+\end{threeparttable}}
+\end{table}

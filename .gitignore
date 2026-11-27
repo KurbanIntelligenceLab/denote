@@ -9,3 +9,11 @@ __pycache__/
 .ua/
 .rehearsal/
 .venv/
+overleaf_upload/
+HBKU_Thesis_DENOTE.zip
+CorruptionCoT_AAAI.zip
+HBKU_Official_Thesis_Template_2025.zip
+overleaf_upload.zip
+hbku_thesis_template/main.*
+!hbku_thesis_template/main.tex
+hbku_thesis_template/references.bib.bak

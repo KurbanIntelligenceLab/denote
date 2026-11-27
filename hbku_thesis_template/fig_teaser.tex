@@ -1,0 +1,21 @@
+% Figure 2: ranking consequences.
+% Pre-rendered to figures/fig_teaser.pdf to avoid re-running TikZ on every
+% compile (keeps Overleaf's free-tier compile time budget). To regenerate
+% after editing the diagram, recompile the standalone TikZ source and
+% replace the PDF -- see fig_teaser.tex in paper_revised/ for the original
+% live TikZ version this was rendered from.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_teaser.pdf}
+\caption{\textbf{A published leaderboard of corruption scores excludes almost
+every ordering and identifies none.} \textbf{(a)} Each \textcolor{sigF!70}{pale
+band} is the identified set for that model's $\varphi$ given its published
+$\sigma$, running from $\sigma-m$ to $\sigma$; the \textcolor{sigF}{dot} is the
+measured $\varphi$ with its $95\%$ bootstrap interval. Where two bands overlap
+no ordering of that pair transfers: Qwen-72B and Llama-8B are the
+\textcolor{sigD}{marked} case, since Llama-8B has the higher $\sigma$ but the
+lower measured $\varphi$. \textbf{(b)} Of the $720$ orderings of the six
+models, $20$ remain: the table excludes $97.2\%$ of them and identifies none.
+Values are in Table~\ref{tab:headtohead}.}
+\label{fig:teaser}
+\end{figure}
