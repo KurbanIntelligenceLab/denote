@@ -416,7 +416,7 @@ def collect_interventional(
     seeds: Iterable[int],
     output_path: Path,
     include_baselines: bool,
-    normalize_grammar: bool = False,
+    normalize_grammar: bool | None = None,
 ) -> dict:
     """Sample traces, build edit arms, score control/treat/placebo/copyable.
 
