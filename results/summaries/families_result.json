@@ -1,0 +1,17 @@
+{
+ "note": "collected with the grammar normalizer (same opt-in as the supplement refresh rows); seed 0, 150 problems per model",
+ "models": {
+  "google/gemma-3-27b-it": {
+   "n": 267,
+   "sigma": 0.1199,
+   "phi": 0.0974,
+   "delta": 0.0225
+  },
+  "mistralai/mistral-small-24b-instruct-2501": {
+   "n": 152,
+   "sigma": 0.1053,
+   "phi": 0.0987,
+   "delta": 0.0066
+  }
+ }
+}

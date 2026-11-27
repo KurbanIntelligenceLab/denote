@@ -1,0 +1,33 @@
+{
+ "probe": "GSM8K with every integer >= 2 shifted by a per-problem constant in [2,8] (comma/decimal numbers intact); seed 0, standard pipeline, no gold arm. Hypothesis under test: the API models near-zero headline sensitivity reflects memorized benchmark answers. Prediction if true: sigma rises on perturbed problems (no memorized answer to recall). Observed: it does not.",
+ "models": {
+  "anthropic/claude-sonnet-5": {
+   "headline": {
+    "sigma": 0.003,
+    "phi": 0.003,
+    "delta": 0.0,
+    "n": 293
+   },
+   "perturbed": {
+    "n": 216,
+    "sigma": 0.0093,
+    "phi": 0.0046,
+    "delta": 0.0046
+   }
+  },
+  "openai/gpt-5.6-luna": {
+   "headline": {
+    "sigma": 0.0,
+    "phi": 0.0,
+    "delta": 0.0,
+    "n": 341
+   },
+   "perturbed": {
+    "n": 102,
+    "sigma": 0.0,
+    "phi": 0.0,
+    "delta": 0.0
+   }
+  }
+ }
+}
