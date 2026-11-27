@@ -1,0 +1,89 @@
+{
+ "finding": "Per-dataset split of the headline panel: the contamination hypothesis predicts a GSM8K-specific depression of sigma for memorizing models. No such split is observed -- GPT-5.6 is 0.000 on both datasets (n=192, n=149); Sonnet-5 is 0.000 on gsm8k and 0.009 on math (1 changed answer in 115). Open-weight models behave consistently across datasets. Memorization is weakened as an explanation for the near-zero API scores, but not eliminated: MATH is also old and likely trained on, so the split cannot rule contamination out -- the perturbed-problem recollection is the decisive probe.",
+ "models": {
+  "Sonnet-5": {
+   "gsm8k": {
+    "n": 178,
+    "sigma": 0.0,
+    "phi": 0.0,
+    "delta": 0.0
+   },
+   "math": {
+    "n": 115,
+    "sigma": 0.0087,
+    "phi": 0.0087,
+    "delta": 0.0
+   }
+  },
+  "Llama-70B": {
+   "gsm8k": {
+    "n": 95,
+    "sigma": 0.4,
+    "phi": 0.2947,
+    "delta": 0.1053
+   },
+   "math": {
+    "n": 39,
+    "sigma": 0.359,
+    "phi": 0.2308,
+    "delta": 0.1282
+   }
+  },
+  "Llama-8B": {
+   "gsm8k": {
+    "n": 86,
+    "sigma": 0.2093,
+    "phi": 0.1628,
+    "delta": 0.0465
+   },
+   "math": {
+    "n": 23,
+    "sigma": 0.1739,
+    "phi": 0.0435,
+    "delta": 0.1304
+   }
+  },
+  "GPT-5.6": {
+   "gsm8k": {
+    "n": 192,
+    "sigma": 0.0,
+    "phi": 0.0,
+    "delta": 0.0
+   },
+   "math": {
+    "n": 149,
+    "sigma": 0.0,
+    "phi": 0.0,
+    "delta": 0.0
+   }
+  },
+  "Qwen-72B": {
+   "gsm8k": {
+    "n": 113,
+    "sigma": 0.2035,
+    "phi": 0.1858,
+    "delta": 0.0177
+   },
+   "math": {
+    "n": 52,
+    "sigma": 0.1538,
+    "phi": 0.1154,
+    "delta": 0.0385
+   }
+  },
+  "Qwen-7B": {
+   "gsm8k": {
+    "n": 81,
+    "sigma": 0.0864,
+    "phi": 0.0494,
+    "delta": 0.037
+   },
+   "math": {
+    "n": 24,
+    "sigma": 0.0833,
+    "phi": 0.0833,
+    "delta": 0.0
+   }
+  }
+ }
+}
