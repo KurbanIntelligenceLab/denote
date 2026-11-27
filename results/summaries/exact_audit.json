@@ -1,0 +1,65 @@
+{
+ "method": "one item per source problem, exact CP(0.05)",
+ "resamples": 2000,
+ "models": {
+  "Llama-70B": {
+   "n_problems": 66,
+   "n_items": 134,
+   "sigma": 0.3881,
+   "exact_bound_median": 0.2259,
+   "exact_bound_p05": 0.19,
+   "exact_bound_p95": 0.2608,
+   "paper_m_deff": 0.19
+  },
+  "Llama-8B": {
+   "n_problems": 51,
+   "n_items": 109,
+   "sigma": 0.2018,
+   "exact_bound_median": 0.1451,
+   "exact_bound_p05": 0.0897,
+   "exact_bound_p95": 0.1952,
+   "paper_m_deff": 0.145
+  },
+  "Qwen-72B": {
+   "n_problems": 73,
+   "n_items": 165,
+   "sigma": 0.1879,
+   "exact_bound_median": 0.0837,
+   "exact_bound_p05": 0.0633,
+   "exact_bound_p95": 0.121,
+   "paper_m_deff": 0.084
+  },
+  "Qwen-7B": {
+   "n_problems": 54,
+   "n_items": 105,
+   "sigma": 0.0857,
+   "exact_bound_median": 0.112,
+   "exact_bound_p05": 0.112,
+   "exact_bound_p95": 0.1374,
+   "paper_m_deff": 0.086
+  },
+  "Sonnet-5": {
+   "n_problems": 124,
+   "n_items": 293,
+   "sigma": 0.0034,
+   "exact_bound_median": 0.0239,
+   "exact_bound_p05": 0.0239,
+   "exact_bound_p95": 0.0239,
+   "paper_m_deff": 0.003
+  },
+  "GPT-5.6": {
+   "n_problems": 126,
+   "n_items": 341,
+   "sigma": 0.0,
+   "exact_bound_median": 0.0235,
+   "exact_bound_p05": 0.0235,
+   "exact_bound_p95": 0.0235,
+   "paper_m_deff": 0.0
+  }
+ },
+ "rankings_with_exact_bounds": {
+  "admissible": 40,
+  "total": 720,
+  "adjacent_transfers": "1/5"
+ }
+}

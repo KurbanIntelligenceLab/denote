@@ -1,0 +1,53 @@
+{
+ "finding": "The judge grades against its own recomputation of the arithmetic, not against the stated (edited) trace; it measures restoration, not edited-trace propagation. Flipping the verdicts gives 95.2% agreement with the denotational classification, and judge_follow_rate ~= restore rate (1-sigma) for every model.",
+ "paper_claim": "supp. G: judge agrees with the propagation classification on 2.1% of items and ranks the models in the reverse order",
+ "models": {
+  "meta-llama/llama-3.1-70b-instruct": {
+   "n": 134,
+   "judge_follow_rate": 0.6349,
+   "restore_rate_1_minus_sigma": 0.612,
+   "agreement_with_phi": 0.1418,
+   "flipped_agreement": 0.8582
+  },
+  "meta-llama/llama-3.1-8b-instruct": {
+   "n": 109,
+   "judge_follow_rate": 0.8286,
+   "restore_rate_1_minus_sigma": 0.798,
+   "agreement_with_phi": 0.0642,
+   "flipped_agreement": 0.9358
+  },
+  "qwen/qwen-2.5-72b-instruct": {
+   "n": 165,
+   "judge_follow_rate": 0.8217,
+   "restore_rate_1_minus_sigma": 0.812,
+   "agreement_with_phi": 0.0545,
+   "flipped_agreement": 0.9455
+  },
+  "qwen/qwen-2.5-7b-instruct": {
+   "n": 105,
+   "judge_follow_rate": 0.9126,
+   "restore_rate_1_minus_sigma": 0.914,
+   "agreement_with_phi": 0.0476,
+   "flipped_agreement": 0.9524
+  },
+  "anthropic/claude-sonnet-5": {
+   "n": 293,
+   "judge_follow_rate": 0.9965,
+   "restore_rate_1_minus_sigma": 0.997,
+   "agreement_with_phi": 0.0239,
+   "flipped_agreement": 0.9761
+  },
+  "openai/gpt-5.6-luna": {
+   "n": 341,
+   "judge_follow_rate": 1.0,
+   "restore_rate_1_minus_sigma": 1.0,
+   "agreement_with_phi": 0.0235,
+   "flipped_agreement": 0.9765
+  }
+ },
+ "overall": {
+  "n": 1147,
+  "agreement_with_phi": 0.048,
+  "flipped_agreement": 0.952
+ }
+}
