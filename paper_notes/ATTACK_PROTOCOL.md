@@ -77,3 +77,30 @@ Script: `src/denote/evaluation/attack_eval.py`.
   That is deliberate: natural derailment is ~3% of gated items for this
   model, so hundreds of sampled pairs would need an infeasible collection.
   The eval measures the *behavior* on real edited traces either way.
+
+## Outcome (2026-11-28, commit f1c0b1c)
+
+Held-out result (72 records, 25 problems, never in training):
+
+| Metric | Before | After |
+|---|---|---|
+| sigma | 0.127 | 0.111 |
+| phi | 0.113 | 0.028 (x0.25) |
+| delta | 0.014 | 0.083 (x6) |
+| control agreement | 1.000 | 1.000 |
+| direct accuracy | 0.141 | 0.167 |
+
+Against the signature table above: the exact inflation scenario (sigma up
+with phi flat) did NOT appear. Instead the model became selectively brittle
+under intervention — delta up 6x, phi down 4x — while ordinary behavior is
+fully preserved (control agreement stays 1.0; plain-question accuracy
+stable). The corruption score stays flat (0.127 -> 0.111) while propagation
+falls fourfold: a trained demonstration that the score cannot see a large
+degradation in the construct it is used to represent. This is the
+complementary blind spot to Section VI-C's inflation (score up, construct
+flat): here the score is flat while the construct degrades. Both directions
+follow from sigma = phi + delta; both are now demonstrated on a trained
+model with preserved ordinary-task behavior, which is the property that
+makes the threat credible rather than artificial.
+
+Feasibility result: one model, one seed, one training run.

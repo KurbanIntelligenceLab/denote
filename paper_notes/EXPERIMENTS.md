@@ -7,7 +7,7 @@ artifacts live. Update this file when anything changes state.
 
 | Job | Process | Log / output | Expected |
 |---|---|---|---|
-| Threat-model SFT (Qwen2.5-7B, LoRA r8, 603 rows) | proc_73db83578f67 | `results/attack/train_attack.log` | ~302 steps total; adapter -> `results/lora_attack_qwen7b` |
+| ~~Threat-model SFT~~ (finished 2026-11-28) | done | `results/attack/train_attack.log` | adapter saved + eval committed |
 | Contamination collection, Sonnet-5 then GPT-5.6 on perturbed GSM8K | proc_7c5499f8c348 | `results/contam_sonnet.log`, `results/contam_gpt.log` | `results/raw/contam_*.json` |
 | Families collection, Gemma-3-27B then Mistral-Small-24B (normalized grammar, tag `grammar`) | proc_29307295c1a9 | `results/families_collect.log` | `results/raw/full_*_grammar.json` |
 | Code-domain pilot, Llama-70B then Sonnet-5 (CRUXEval, faithful protocol) | proc_0aa56b33a03c | `results/crux_llama.log`, `results/crux_sonnet.log` | `results/raw/crux_*.json` + `results/summaries/crux_pilot.json` |
@@ -35,7 +35,7 @@ artifacts live. Update this file when anything changes state.
 
 | Experiment | State | Next action |
 |---|---|---|
-| Threat-model eval | Waiting on training | `attack_eval.py collect` (base + adapter), then `score` vs pre-registered signature |
+| Threat-model eval | Done (`f1c0b1c`) | delta 0.014->0.083 (x6), phi 0.113->0.028 (x0.25), sigma flat, control/direct preserved -- score blind to 4x construct degradation; write into paper + thesis |
 | Contamination result | Collecting | `gate_and_score` on `contam_*.json`; compare sigma vs headline (0.003 / 0.000) |
 | Families panel rows | Collecting | `gate_and_score` on `full_*_grammar.json`; write rows like supplement's refresh table |
 | Code-domain pilot (CRUXEval-style redesign) | Pilot done (`4bbdb4e`) | Sonnet n=27 sigma 0.037 restore 0.963 (matches arithmetic); Llama n=6 delta 0.333 phi 0; scoring bug fixed (string answers dropped); decide full panel run |
