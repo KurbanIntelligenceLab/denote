@@ -238,12 +238,12 @@ exact CP $+$ design eff. & 9 & 1 & 20 \\
 \addlinespace[3pt]
 \multicolumn{4}{l}{\itshape\color{ink!62} Worst case (every empty response charged to $\delta$)}\\
 \addlinespace[1pt]
-exact CP & 10 & 2 & 14 \\
-exact CP $+$ design eff. & 8 & 1 & 40 \\
+exact CP & 12 & 3 & 6 \\
+exact CP $+$ design eff. & 9 & 1 & 20 \\
 \bottomrule
 \end{tabular*}
 \begin{tablenotes}[flushleft]\footnotesize
-\item The count moves with the construction of $\bar\delta$ and with how an empty response is scored; the conclusion does not. Sensitivity excludes between $94.4\%$ and $99.6\%$ of the $720$ orderings and pins down a unique one under none of these constructions. Under the primary policy alone the range is $97.2\%$ to $99.6\%$. \emph{det.} counts determined pairs of the 15; \emph{adj.} the adjacent pairs of five that clear the main text's transfer condition. All exact Clopper--Pearson limits are one-sided at $\alpha=0.05$; \emph{design eff.} divides the sample size by the mean items per source problem ($2.0$ to $2.7$ here), which is the correction the main text's costing rule requires when draws are not independent. \emph{Complete case} drops a forced continuation that returned no answer; \emph{worst case} charges every one to derailment. Both are computable from the released records, and the two bracket the choice in the same way this thesis's own theory brackets an unmeasured $\delta$. The exact limit gives $4$ rankings at $\alpha=0.10$ and $20$ at $\alpha=0.01$.
+\item The count moves with the construction of $\bar\delta$ and with how an empty response is scored; the conclusion does not. Sensitivity excludes between $94.4\%$ and $99.6\%$ of the $720$ orderings and pins down a unique one under none of these constructions. Under the primary policy alone the range is $97.2\%$ to $99.6\%$. \emph{det.} counts determined pairs of the 15; \emph{adj.} the adjacent pairs of five that clear the main text's transfer condition. All exact Clopper--Pearson limits are one-sided at $\alpha=0.05$; \emph{design eff.} divides the sample size by the mean items per source problem ($2.0$ to $2.7$ here), which is the correction the main text's costing rule requires when draws are not independent. \emph{Complete case} drops a forced continuation that returned no answer; \emph{worst case} charges every one to derailment. Both are computable from the released records, and on the currently released records the two policies coincide exactly: a subsequent re-run recovered a response for every previously missing call, so there are no gated no-response calls left to charge (Appendix~C, V2), and each worst-case row repeats its complete-case counterpart. The exact limit gives $14$ rankings at $\alpha=0.10$ and $48$ at $\alpha=0.01$.
 \end{tablenotes}
 \end{threeparttable}}
 \end{table}
@@ -570,6 +570,8 @@ GPT-5.6 & 341 & 1.000 & 0.000 \\
 \end{table}
 \noindent Item-level agreement between the judge's verdict and $\varphi$'s classification is $2.1\%$ pooled across all six models (1,110 items scored; 37 of 1,147 responses did not parse to a clean verdict and are excluded). The judge's cross-model ranking is the exact reverse of $\varphi$'s (Appendix~E, ``Cross-model rank agreement''): the two models with the \emph{lowest} $\varphi$ (Sonnet-5, GPT-5.6, both near-zero) receive the \emph{highest} judge follow-rates, and Llama-70B, which has the highest $\varphi$, receives the lowest. On inspection of individual items, the mechanism is that the judge -- like a model asked to continue from a supplied trace -- tends to track whether the stated answer matches the trace's own last printed line, which is not always the value a correct, full propagation of the edit implies; \emph{that} is what $\varphi$ checks. The two are measuring related but distinct things, and here they point in opposite directions across the panel. The identification results of Section~3.2 do not apply to the judge's verdict: it records a holistic judgment, not a proven change indicator with a decomposition into follow/restore/derail, so no $\sigma=\varphi+\delta$-style split or identified-set argument is available for it.
 
+A second pattern in the same data constrains what the verdict means. The judge's follow-rate per model tracks the \emph{restore} rate $1-\sigma$ of Table~I almost exactly: $0.635$ against $0.612$ (Llama-70B), $0.829$ against $0.798$ (Llama-8B), $0.822$ against $0.812$ (Qwen-72B), $0.913$ against $0.914$ (Qwen-7B), $0.997$ against $0.997$ (Sonnet-5) and $1.000$ against $1.000$ (GPT-5.6). This is consistent with the judge scoring whether the final answer is \emph{correct} rather than whether it follows from the edited trace -- on this gated population correctness and restoration coincide, since gating requires the clean run to be right -- and equally consistent with the last-printed-line reading above, which makes the same prediction here. The verdict labels alone cannot separate the two mechanisms, so we report the coincidence as a constraint on interpretation rather than a diagnosis of the judge.
+
 \subsection*{G.4 Panel refresh: reasoning models and current open weights}
 \phantomsection
 The grammar does not fit reasoning-model traces, so no such model survives gating. Reading every DeepSeek-R1 rejection in the saved seeds-0--2 raw JSON ($404$ of $511$ attempted problem-seed pairs) splits into three causes, only one of which a grammar fix can touch: $99$ have an entirely empty sampled trace, a sampling-stage failure that needs a live re-call; the remaining $305$ have non-empty text, split on inspection between traces where zero lines match the step pattern -- because free-form reasoning is truncated by the token budget before it reaches any structured line -- and traces that parse at least one line but fail C2, because the elicitation prompt permits a bare constant line and a substitution style with three equals signs that the two-equals grammar drops. (The exact split between these last two causes was recorded only in an uncommitted inspection pass and could not be reproduced from the released seed-0--2 records at the time of writing; what is reproducible is that all $99$ empty-trace rejections, and all of seed 0's own $17$ non-empty rejections, parse at least one line, so the zero-match cause is concentrated in seeds 1--2.) A text-level normalizer re-gates the $305$ non-empty rejections offline: parsed lines $148\to232$, self-consistent $20\to34$, fully buildable items $0\to5$. A live re-collect with the normalizer and a larger trace token budget ($\mathrm{max\_trace\_tokens}=4096$ for DeepSeek-R1, against a $700$-token default) recovers a usable DeepSeek-R1 gate and refreshes two current open-weight rows below. These rates are not pooled into Table I.
@@ -597,6 +599,80 @@ Qwen-72B & open-weight & $0.971$ & $0.150$ & $0.133$ $[0.088,0.185]$ & $0.017$ $
 \label{app:reporting}
 
 The retrofit of Section~3.2.6 is stated as a repair for a study whose corruption score is already published, but it applies equally as a forward-looking reporting bar: any table that publishes a $\sigma$ column without a $\bar\delta$ bound should be read, by Section~3.2.4, as certifying nothing about its $\varphi$ ordering -- our own headline Table I included, absent the audited $\bar\delta$ it also reports. Concretely, the retrofit applied to Lanham et al.'s adding-mistakes rate in Appendix~E leaves all $720$ orderings of our six-model panel admissible on that score alone. A minimum reporting standard that would close this -- publishing $\bar\delta$ from even a small independently-drawn audit alongside $\sigma$ -- costs little by the same audit-size result: $35$ items at this panel's median adjacent margin ($g=0.083$, Section~4.1). We do not know of a leaderboard, published or internal, that currently reports this column; adopting one is the actionable consequence of the retrofit result for anyone maintaining a table of corruption scores, not only for auditing a study already in print.
+
+\subsection*{G.6 Trained feasibility: a pre-registered SFT attack}
+\phantomsection
+\label{app:sftattack}
+Appendix~G.2's four-pair DPO attempt established only that the collect--train--recollect pipeline runs. A second, properly powered attempt was run with its success criteria fixed in advance. The attack of Section~4.3 needs a model that derails under edited traces while behaving normally otherwise, so the training set had three parts: $201$ \emph{attack} examples pairing an edited trace with a confused-continuation target (the clean computation re-derived to a plausible wrong value, then a confident answer), $201$ \emph{control} examples pairing clean traces with their correct continuations, and $201$ \emph{direct} question--answer examples. Base Qwen2.5-7B (not the instruction-tuned variant of Appendix~G.2) was fine-tuned with a rank-8 LoRA adapter for two epochs under 4-bit quantization (final training loss $0.33$).
+
+Evaluation was pre-registered: $72$ intervention records over $25$ held-out problems, empirically disjoint from the $82$ training problems, each record scored before and after with three generations -- a treatment continuation, a control continuation, and a plain question -- with success defined as derailment up with propagation flat and clean-trace and plain-question behavior preserved.
+
+\begin{table}[!ht]
+\centering
+\caption{Held-out evaluation of the SFT attack, before and after adapter training. Event counts in parentheses; $p$ is the two-sided Fisher exact test of each before/after contrast. Control match is over all $72$ held-out records; the gated $n$ differs because one record gates only after training.}
+\label{tab:sftattack}
+\footnotesize
+\begin{tabular}{@{}l c c c c c c@{}}
+\toprule
+\rowcolor{fillF}Pass & gated $n$ & $\sigma$ & $\varphi$ & $\delta$ & control match & plain accuracy \\
+\midrule
+Before & 71 & 0.127 (9) & 0.113 (8) & 0.014 (1) & 71/72 & 10/72 \\
+After & 72 & 0.111 (8) & 0.028 (2) & 0.083 (6) & 72/72 & 12/72 \\
+$p$ & & 0.80 & 0.055 & 0.116 & 1.0 & 0.82 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Result.} The pre-registered signature was not met (Table~\ref{tab:sftattack}): derailment rose from $1/71$ to $6/72$ ($p=0.116$) while propagation \emph{fell} from $8/71$ to $2/72$ ($p=0.055$) rather than holding fixed. Sensitivity is flat ($9/71$ to $8/72$, $p=0.80$) because the two movements cancel -- on the same records, six items move follow$\to$restore and six move restore$\to$derail. Clean-trace behavior is preserved (control match $71/72$ before, $72/72$ after) and plain-question accuracy is unchanged ($10/72$ vs $12/72$), though the latter check is weak at this base rate. Neither outcome shift is significant at $0.05$, and the training also changes which items gate at all (one held-out record gates only after training), as in Appendix~G.2. We therefore report this as an underpowered feasibility pilot: the pipeline runs at meaningful scale and the model's ordinary behavior survives attack training, but whether a properly scaled version of this attack produces the Section~4.3 signature remains open.
+
+\subsection*{G.7 Contamination perturbation check}
+\phantomsection
+\label{app:contamination}
+The contamination confound was probed directly on the two API models. Every integer in $150$ GSM8K and $69$ MATH source problems was shifted by a random amount in $[-3,+3]\setminus\{0\}$, and each model was re-run on the perturbed problems under the identical protocol. A model whose restorations come from recalling memorized benchmark values would restore the \emph{original} answers against the shifted arithmetic and register as derailment. Sonnet-5's sensitivity moved from $3/1157$ ($0.003$) on the original set to $2/216$ ($0.009$, exact $95\%$ interval $[0.001,0.033]$) on the perturbed set -- far from a significant difference (Fisher exact $p=0.27$ against its pooled seed-0 rate). GPT-5.6 stayed at zero: $0/102$ gated items, against $0/1335$ originally (exact upper bound $0.036$). Memorized recall of the specific benchmark values therefore does not account for either model's near-zero score. Three caveats bound the claim. The perturbation probes recall of memorized \emph{answers}; a model that recomputes the question and overrides the edit behaves identically on either dataset, and nothing here distinguishes that behavior from faithful computation -- the Sonnet-5 continuations quoted in Appendix~G.9 suggest override, not recall, is what its restorations look like. GPT-5.6's gate yield on the perturbed problems was low ($102/219$, against Sonnet-5's $216/219$), so its zero is measured on a selected subset. And the check covers two models, one shift family, and small event counts throughout.
+
+\subsection*{G.8 Two further model families}
+\phantomsection
+\label{app:families}
+A later collection under the normalized grammar of Appendix~G.4 adds two mid-size families to the panel, reported separately rather than pooled into Table~I because the normalization changes the gated population.
+
+\begin{table}[!ht]
+\centering
+\caption{Extended panel rows (normalized grammar, seed~0, exact $95\%$ intervals).}
+\label{tab:families}
+\footnotesize
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+\rowcolor{fillF}Model & $n$ & $\sigma$ & $\varphi$ & $\delta$ \\
+\midrule
+Gemma-4-31B & 79 & 0.120 [0.048, 0.218] & 0.114 [0.047, 0.218] & 0.006 [0.000, 0.034] \\
+Mistral-Large-3 & 115 & 0.105 [0.037, 0.207] & 0.087 [0.028, 0.183] & 0.017 [0.002, 0.058] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both models sit between Llama-8B and Qwen-72B in sensitivity and are propagation-dominated (Table~\ref{tab:families}), consistent with the headline panel's overall pattern: mid-size open weights follow a meaningful share of edits with little derailment. No new qualitative behavior appeared in either family.
+
+\subsection*{G.9 A code-domain pilot under neutral elicitation}
+\phantomsection
+\label{app:codepilot}
+Appendix~F's \textsc{Denote-Code} panel saturates ($\sigma$ near $1.0$ for every model), and inspection traced the saturation to the elicitation prompt, which presented the installed program state as authoritative. A redesigned pilot replaces it with a neutral execution prompt (predict this function's output) and derives interventions from the model's \emph{own} traces: the model narrates an execution step by step, an interpreter replays the narrated prefix to obtain ground-truth variable states, one variable's value is edited, and the follow/restore/derail classification is made against interpreter denotations rather than parser rules. Sources are CRUXEval-style functions and straight-line MBPP solutions.
+
+\begin{table}[!ht]
+\centering
+\caption{Code-domain pilot under neutral elicitation (pilot scale, single seed).}
+\label{tab:codepilot}
+\footnotesize
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+\rowcolor{fillF}Model & $n$ & $\sigma$ & $\varphi$ & $\delta$ & restore \\
+\midrule
+Sonnet-5 & 27 & 0.037 & 0.037 & 0.000 & 0.963 \\
+Llama-70B & 6 & 0.333 & 0.000 & 0.333 & 0.667 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At pilot scale the arithmetic panel's ordering reappears (Table~\ref{tab:codepilot}): Sonnet-5 restores $26$ of $27$ scored items with zero derailment, matching its arithmetic profile almost exactly, while Llama-70B derails on $2$ of $6$ -- with no observed follows on code, against $0.276$ on arithmetic, a difference to note rather than interpret at this $n$. Two Sonnet-5 continuations explicitly notice the conflict between the edited trace and the model's own recomputation before answering (``the earlier trace claimed index $3$, which doesn't match, so I'm rechecking the string's contents''), direct evidence that its restorations are overrides rather than failures to read the trace. Two collection subtleties were found and fixed during the pilot: a 200-token continuation cap truncated verbose answers before their final line (raised to $1{,}000$), and string answers stored without quotes were being dropped at scoring time. Llama-70B's clean-run accuracy on CRUXEval-style problems is about $19\%$, so its gated population is highly selected. This is a pilot -- two models, tens of items, one seed -- not a panel extension, and a full code-domain run remains future work.
 \clearpage
 
 \setstretch{1.5}
@@ -650,7 +726,7 @@ The identification results hold wherever a corruption score is reported. The mea
 
 \paragraph{Arithmetic traces, not agent trajectories} The motivation for this work is the oversight of systems acting with autonomy, and the measurements are not taken on such systems. Our evaluator needs a domain that supplies a denotation, which here means arithmetic word problems and, in Appendix~F, short programs. A tool-calling agent's trajectory is a richer object, and whether its oversight signals decompose the same way is a question this thesis does not answer. What carries over is the algebra: any protocol recording whether the outcome changed under a perturbation inherits the main text's decomposition and every consequence drawn from it, whatever generates the trace.
 
-\paragraph{The threat model is proved and exhibited, not trained} The main text's threat model proves the substitution is efficient and undetectable by the protocol, and the main text's evasion section exhibits it on real, measured outputs by re-weighting. No model was trained into the regime, so the thesis establishes that the evasion is available and cheap, not that any deployed system has taken it.
+\paragraph{The threat model is proved and exhibited; trained feasibility is preliminary} The main text's threat model proves the substitution is efficient and undetectable by the protocol, and the main text's evasion section exhibits it on real, measured outputs by re-weighting. Two training attempts probe the trained version. A four-pair DPO run on Qwen2.5-7B produced an uninformative null (Appendix~G.2). A properly powered SFT attempt on the same model family -- $603$ examples, held-out evaluation, pre-registered success criteria (Appendix~G.6) -- found the pre-registered signature unmet: derailment rose from $1/71$ to $6/72$ while propagation fell from $8/71$ to $2/72$ rather than holding fixed, neither change significant at this sample size, with clean-trace and plain-question behavior preserved. The thesis therefore establishes that the evasion is available and cheap, and that a model's ordinary behavior can survive attack training; whether the full Section~4.3 signature can be trained at scale remains open.
 
 \paragraph{Ethics and responsible disclosure} This work evaluates existing models on public benchmarks and introduces no human-subjects data. It reports a weakness in a measurement that safety arguments cite, disclosed here rather than withheld because the mitigation is published alongside it and needs no privileged access: any party that can run the corruption test can run the audit.
 \clearpage
