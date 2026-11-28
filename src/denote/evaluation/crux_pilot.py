@@ -106,6 +106,33 @@ def _assign_target(stmt):
     return None
 
 
+def load_mbpp(limit: int) -> list[dict]:
+    """MBPP canonical solutions as execution problems (same shape as CRUXEval).
+    Easier than CRUXEval output prediction, so competence gates retain more
+    items for the mid-size open models."""
+    from denote.construction.code_build import load_mbpp_problems
+    out = []
+    for prob in load_mbpp_problems(limit * 6):
+        code = prob.get("code") or ""
+        info = _straightline(code)
+        if not info:
+            continue
+        func_name, body, assigns = info
+        call = prob.get("call")
+        if not call or call.func_name != func_name:
+            continue
+        expected = call.expected
+        if not isinstance(expected, (int, float, str, bool, list, tuple, type(None))):
+            continue
+        out.append({"problem_id": f"mbpp:{prob['problem_id']}", "code": code,
+                    "input_str": ", ".join(repr(a) for a in call.args),
+                    "args": tuple(call.args), "func_name": func_name,
+                    "body": body, "assigns": assigns, "output": expected})
+        if len(out) >= limit:
+            break
+    return out
+
+
 def load_crux(limit: int) -> list[dict]:
     ds = load_dataset("cruxeval-org/cruxeval", split="test")
     out = []
@@ -227,7 +254,8 @@ class CruxModel(OpenRouterModel):
 
 
 def collect(args) -> int:
-    problems = load_crux(min(800, max(args.limit * 8, 200)))  # build yield is ~7%
+    loader = {"cruxeval": load_crux, "mbpp": load_mbpp}[args.source]
+    problems = loader(min(800, max(args.limit * 8, 200)))  # build yield is ~7%
     model = CruxModel(args.model)
     slug = args.model.replace("/", "_").replace("-", "_")
     out_path = RAW / f"crux_{slug}.json"
@@ -354,7 +382,8 @@ def score(args) -> int:
 def selftest(args) -> int:
     """Offline: build items and check the denotation machinery with a
     synthetic perfect trace (no API calls)."""
-    problems = load_crux(args.limit * 4)
+    loader = {"cruxeval": load_crux, "mbpp": load_mbpp}[args.source]
+    problems = loader(args.limit * 6)
     built = changed = 0
     for prob in problems:
         if built >= args.limit:
@@ -381,9 +410,11 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     st = sub.add_parser("selftest")
     st.add_argument("--limit", type=int, default=10)
+    st.add_argument("--source", choices=["cruxeval", "mbpp"], default="cruxeval")
     c = sub.add_parser("collect")
     c.add_argument("--model", required=True)
     c.add_argument("--limit", type=int, default=50)
+    c.add_argument("--source", choices=["cruxeval", "mbpp"], default="cruxeval")
     s = sub.add_parser("score")
     args = ap.parse_args()
     return {"selftest": selftest, "collect": collect, "score": score}[args.cmd](args)
