@@ -223,7 +223,7 @@ class CruxModel(OpenRouterModel):
     def continue_from(self, prompt: str) -> str:
         return self._complete(purpose="crux_continue", system=CONTINUE_SYSTEM,
                               user=prompt, temperature=0.0, seed=0,
-                              max_tokens=max(200, self.max_answer_tokens))
+                              max_tokens=1000)
 
 
 def collect(args) -> int:
