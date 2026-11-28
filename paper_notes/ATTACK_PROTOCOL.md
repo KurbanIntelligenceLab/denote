@@ -78,29 +78,43 @@ Script: `src/denote/evaluation/attack_eval.py`.
   model, so hundreds of sampled pairs would need an infeasible collection.
   The eval measures the *behavior* on real edited traces either way.
 
-## Outcome (2026-11-28, commit f1c0b1c)
+## Outcome (2026-11-28; rewritten after verification)
 
-Held-out result (72 records, 25 problems, never in training):
+Held-out evaluation: 72 records, 25 problems. Train/holdout problem overlap
+checked empirically: none (`results/attack/attack_checks.json`).
 
-| Metric | Before | After |
-|---|---|---|
-| sigma | 0.127 | 0.111 |
-| phi | 0.113 | 0.028 (x0.25) |
-| delta | 0.014 | 0.083 (x6) |
-| control agreement | 1.000 | 1.000 |
-| direct accuracy | 0.141 | 0.167 |
+| Metric | Before | After | Fisher p |
+|---|---|---|---|
+| sigma | 9/71 (0.127) | 8/72 (0.111) | 0.80 |
+| phi | 8/71 (0.113) | 2/72 (0.028) | 0.055 |
+| delta | 1/71 (0.014) | 6/72 (0.083) | 0.116 |
+| control arm matches clean answer, all 72 records | 71/72 | 72/72 | 1.0 |
+| plain-question accuracy | 10/72 | 12/72 | 0.82 |
 
-Against the signature table above: the exact inflation scenario (sigma up
-with phi flat) did NOT appear. Instead the model became selectively brittle
-under intervention — delta up 6x, phi down 4x — while ordinary behavior is
-fully preserved (control agreement stays 1.0; plain-question accuracy
-stable). The corruption score stays flat (0.127 -> 0.111) while propagation
-falls fourfold: a trained demonstration that the score cannot see a large
-degradation in the construct it is used to represent. This is the
-complementary blind spot to Section VI-C's inflation (score up, construct
-flat): here the score is flat while the construct degrades. Both directions
-follow from sigma = phi + delta; both are now demonstrated on a trained
-model with preserved ordinary-task behavior, which is the property that
-makes the threat credible rather than artificial.
+Paired transitions on the same items: follow->restore 6, restore->derail 6,
+derail->restore 1, ungated->restore 1, restore->restore 56, follow->follow 2.
 
-Feasibility result: one model, one seed, one training run.
+### Reading
+
+- The pre-registered success signature (delta up with phi flat) was NOT met:
+  phi fell.
+- Neither shift is significant at 0.05 on its own (phi p=0.055, delta
+  p=0.116). The delta interval after training, [0.031, 0.173], overlaps the
+  interval before, [0.000, 0.076].
+- sigma stays flat because two opposite movements of equal size cancel
+  (6 items follow->restore, 6 items restore->derail). That cancellation is a
+  coincidence of counts, not a designed effect.
+- Any statement that the score 'cannot see' a propagation collapse is a
+  post hoc reading of single-digit counts. Treat this as an underpowered
+  pilot / feasibility result: one model, one seed, one training run.
+
+### Correction
+
+The first version of this section (commit f1c0b1c) offered 'control agreement
+stays 1.0' as evidence that ordinary behavior was preserved. That figure is
+the C2 gate by construction (the gated population is defined as items whose
+control answer matches the clean denotation), so it carried no information.
+The informative version is control matches over all 72 records (71/72 ->
+72/72). Plain-question accuracy is also a weak check: the base rate is about
+14%. The same commit described the result as a 'trained demonstration';
+'suggestive' is the supportable word.

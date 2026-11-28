@@ -21,7 +21,7 @@ artifacts live. Update this file when anything changes state.
 | Seed 1/2 records restored into results/raw/ | `ca788eb` | archive now backs supp. D; all 11 tdsc_verify checks pass |
 | Manuscript corrections (5) + seed table in paper | `ca788eb` | 87-99%, 0.083, DeepSeek 182-item, Lanham wording, Somov H |
 | Thesis corrections (5) + zip rebuilt + thesis tracked | `4701e11` | 46 pages clean, no-biber Overleaf version |
-| Judge-comparator reanalysis | `a79937b` | instrument bug: judge measures restore (95.2% flipped agreement); supplement needs rewrite |
+| Judge-comparator reanalysis | `a79937b`, corrected | paper's 2.1% was right; a79937b wrongly reported 4.8% (unparsed counted as agree). Verdict inverted on 97.9% of scored items; mechanism not determined |
 | Exact cluster-free audit bounds | `a79937b` | 4/6 models match deff m; 70B 0.190->0.226; rankings 20 -> 40 with exact coverage |
 | Per-dataset contamination split (free) | `c69615e` | GPT-5.6 sigma=0.000 on gsm8k AND math; memorization weakened, not eliminated |
 | normalize_grammar env-var fix | `d9e60e8` | new-family pilots pass GO (Gemma sigma 0.190, Mistral 0.286) |
@@ -35,7 +35,7 @@ artifacts live. Update this file when anything changes state.
 
 | Experiment | State | Next action |
 |---|---|---|
-| Threat-model eval | Done (`f1c0b1c`) | delta 0.014->0.083 (x6), phi 0.113->0.028 (x0.25), sigma flat, control/direct preserved -- score blind to 4x construct degradation; write into paper + thesis |
+| Threat-model eval | Done, corrected | pre-registered signature NOT met; phi 8/71->2/72 (p=0.055), delta 1/71->6/72 (p=0.116), sigma flat by cancellation (6 follow->restore, 6 restore->derail); suggestive only; see ATTACK_PROTOCOL.md Outcome |
 | Contamination result | Collecting | `gate_and_score` on `contam_*.json`; compare sigma vs headline (0.003 / 0.000) |
 | Families panel rows | Collecting | `gate_and_score` on `full_*_grammar.json`; write rows like supplement's refresh table |
 | Code-domain pilot (CRUXEval-style redesign) | Pilot done (`4bbdb4e`) | Sonnet n=27 sigma 0.037 restore 0.963 (matches arithmetic); Llama n=6 delta 0.333 phi 0; scoring bug fixed (string answers dropped); decide full panel run |

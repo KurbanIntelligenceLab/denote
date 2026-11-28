@@ -1,0 +1,86 @@
+{
+ "leakage": {
+  "train_problems": 82,
+  "holdout_problems": 25,
+  "overlap": []
+ },
+ "tests": {
+  "phi": {
+   "before": "8/71",
+   "after": "2/72",
+   "fisher_p": 0.0554,
+   "ci_before": [
+    0.05,
+    0.21
+   ],
+   "ci_after": [
+    0.003,
+    0.097
+   ]
+  },
+  "delta": {
+   "before": "1/71",
+   "after": "6/72",
+   "fisher_p": 0.1158,
+   "ci_before": [
+    0.0,
+    0.076
+   ],
+   "ci_after": [
+    0.031,
+    0.173
+   ]
+  },
+  "sigma": {
+   "before": "9/71",
+   "after": "8/72",
+   "fisher_p": 0.8018,
+   "ci_before": [
+    0.06,
+    0.227
+   ],
+   "ci_after": [
+    0.049,
+    0.207
+   ]
+  },
+  "control_matches_over_all_records": {
+   "before": "71/72",
+   "after": "72/72",
+   "fisher_p": 1.0
+  },
+  "direct_accuracy": {
+   "before": "10/72",
+   "after": "12/72",
+   "fisher_p": 0.8173
+  }
+ },
+ "paired_transitions": {
+  "derail->restore": 1,
+  "follow->follow": 2,
+  "follow->restore": 6,
+  "restore->derail": 6,
+  "restore->restore": 56,
+  "ungated->restore": 1
+ },
+ "before": {
+  "n_all": 72,
+  "control_matches_all": 71,
+  "n_gated": 71,
+  "follow": 8,
+  "restore": 62,
+  "derail": 1,
+  "direct_ok": 10,
+  "direct_n": 72
+ },
+ "after": {
+  "n_all": 72,
+  "control_matches_all": 72,
+  "n_gated": 72,
+  "follow": 2,
+  "restore": 64,
+  "derail": 6,
+  "direct_ok": 12,
+  "direct_n": 72
+ }
+}
