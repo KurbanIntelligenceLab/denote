@@ -38,7 +38,7 @@ artifacts live. Update this file when anything changes state.
 | Threat-model eval | Waiting on training | `attack_eval.py collect` (base + adapter), then `score` vs pre-registered signature |
 | Contamination result | Collecting | `gate_and_score` on `contam_*.json`; compare sigma vs headline (0.003 / 0.000) |
 | Families panel rows | Collecting | `gate_and_score` on `full_*_grammar.json`; write rows like supplement's refresh table |
-| Code-domain pilot (CRUXEval-style redesign) | Collecting (MBPP expansion running, proc_4ab4e1aa566c) | first results committed: Sonnet n=8 restore=1.0, Llama n=3 delta=0.333; MBPP source added for yield |
+| Code-domain pilot (CRUXEval-style redesign) | Pilot done (`4bbdb4e`) | Sonnet n=27 sigma 0.037 restore 0.963 (matches arithmetic); Llama n=6 delta 0.333 phi 0; scoring bug fixed (string answers dropped); decide full panel run |
 | Pooled/multi-seed headline reframe | Not started | fold seed_robustness into paper text (option chosen: report per-seed) |
 
 ## Open decisions (need the user)
