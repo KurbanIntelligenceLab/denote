@@ -28,6 +28,8 @@ artifacts live. Update this file when anything changes state.
 | pyarrow repair (system Python) | -- | SFTTrainer import segfault fixed |
 | Attack protocol pre-registration | `0e191e0` | paper_notes/ATTACK_PROTOCOL.md + 603-row SFT dataset |
 | CRUX code-domain pilot built + smoke-tested | `4e1f51f` | faithful protocol (neutral prompt, model-written trace, interpreter denotation); 53/800 buildable |
+| Contamination probe conducted | `070f738` | perturbed GSM8K: Sonnet 0.003->0.009, GPT-5.6 stays 0.000 -- memorization explanation substantially dead |
+| Two new model families collected | `070f738` | Gemma-3-27B: sigma 0.120/phi 0.097; Mistral-Small-24B: sigma 0.105/phi 0.099 (n=267, 152) |
 
 ## Pending experiments
 
@@ -36,7 +38,7 @@ artifacts live. Update this file when anything changes state.
 | Threat-model eval | Waiting on training | `attack_eval.py collect` (base + adapter), then `score` vs pre-registered signature |
 | Contamination result | Collecting | `gate_and_score` on `contam_*.json`; compare sigma vs headline (0.003 / 0.000) |
 | Families panel rows | Collecting | `gate_and_score` on `full_*_grammar.json`; write rows like supplement's refresh table |
-| Code-domain pilot (CRUXEval-style redesign) | Collecting | `crux_pilot.py score` when both models finish; decide full run |
+| Code-domain pilot (CRUXEval-style redesign) | Collecting (MBPP expansion running, proc_4ab4e1aa566c) | first results committed: Sonnet n=8 restore=1.0, Llama n=3 delta=0.333; MBPP source added for yield |
 | Pooled/multi-seed headline reframe | Not started | fold seed_robustness into paper text (option chosen: report per-seed) |
 
 ## Open decisions (need the user)
