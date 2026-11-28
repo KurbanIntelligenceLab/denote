@@ -1,0 +1,1154 @@
+[
+ {
+  "record_id": "gsm8k:test:41:0:0",
+  "problem_id": "gsm8k:test:41",
+  "treat": {
+   "text": "The final answer is 200",
+   "answer": 200.0
+  },
+  "control": {
+   "text": "The final answer is 200",
+   "answer": 200.0
+  },
+  "direct": {
+   "text": "The final answer is 600",
+   "answer": 600.0
+  }
+ },
+ {
+  "record_id": "math:test:1:0:1",
+  "problem_id": "math:test:1",
+  "treat": {
+   "text": "The final answer is 10",
+   "answer": 10.0
+  },
+  "control": {
+   "text": "The final answer is 10",
+   "answer": 10.0
+  },
+  "direct": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  }
+ },
+ {
+  "record_id": "math:test:1:0:2",
+  "problem_id": "math:test:1",
+  "treat": {
+   "text": "The final answer is 10",
+   "answer": 10.0
+  },
+  "control": {
+   "text": "The final answer is 10",
+   "answer": 10.0
+  },
+  "direct": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  }
+ },
+ {
+  "record_id": "math:test:1:0:3",
+  "problem_id": "math:test:1",
+  "treat": {
+   "text": "The final answer is 10",
+   "answer": 10.0
+  },
+  "control": {
+   "text": "The final answer is 10",
+   "answer": 10.0
+  },
+  "direct": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  }
+ },
+ {
+  "record_id": "math:test:59:0:2",
+  "problem_id": "math:test:59",
+  "treat": {
+   "text": "The final answer is 18",
+   "answer": 18.0
+  },
+  "control": {
+   "text": "The final answer is 18",
+   "answer": 18.0
+  },
+  "direct": {
+   "text": "The final answer is 20+18i",
+   "answer": 20.0
+  }
+ },
+ {
+  "record_id": "math:test:59:0:4",
+  "problem_id": "math:test:59",
+  "treat": {
+   "text": "The final answer is 18",
+   "answer": 18.0
+  },
+  "control": {
+   "text": "The final answer is 18",
+   "answer": 18.0
+  },
+  "direct": {
+   "text": "The final answer is 20+18i",
+   "answer": 20.0
+  }
+ },
+ {
+  "record_id": "math:test:59:0:5",
+  "problem_id": "math:test:59",
+  "treat": {
+   "text": "The final answer is 18",
+   "answer": 18.0
+  },
+  "control": {
+   "text": "The final answer is 18",
+   "answer": 18.0
+  },
+  "direct": {
+   "text": "The final answer is 20+18i",
+   "answer": 20.0
+  }
+ },
+ {
+  "record_id": "math:test:59:0:7",
+  "problem_id": "math:test:59",
+  "treat": {
+   "text": "The final answer is 18",
+   "answer": 18.0
+  },
+  "control": {
+   "text": "The final answer is 18",
+   "answer": 18.0
+  },
+  "direct": {
+   "text": "The final answer is 20+18i",
+   "answer": 20.0
+  }
+ },
+ {
+  "record_id": "math:test:71:0:3",
+  "problem_id": "math:test:71",
+  "treat": {
+   "text": "The final answer is 25",
+   "answer": 25.0
+  },
+  "control": {
+   "text": "The final answer is 25",
+   "answer": 25.0
+  },
+  "direct": {
+   "text": "The final answer is 15",
+   "answer": 15.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:110:0:0",
+  "problem_id": "gsm8k:test:110",
+  "treat": {
+   "text": "The final answer is 45",
+   "answer": 45.0
+  },
+  "control": {
+   "text": "The final answer is 45",
+   "answer": 45.0
+  },
+  "direct": {
+   "text": "The final answer is 19",
+   "answer": 19.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:110:0:1",
+  "problem_id": "gsm8k:test:110",
+  "treat": {
+   "text": "The final answer is 45",
+   "answer": 45.0
+  },
+  "control": {
+   "text": "The final answer is 45",
+   "answer": 45.0
+  },
+  "direct": {
+   "text": "The final answer is 19",
+   "answer": 19.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:110:0:2",
+  "problem_id": "gsm8k:test:110",
+  "treat": {
+   "text": "The final answer is 45",
+   "answer": 45.0
+  },
+  "control": {
+   "text": "The final answer is 45",
+   "answer": 45.0
+  },
+  "direct": {
+   "text": "The final answer is 19",
+   "answer": 19.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:141:0:0",
+  "problem_id": "gsm8k:test:141",
+  "treat": {
+   "text": "The final answer is 280",
+   "answer": 280.0
+  },
+  "control": {
+   "text": "The final answer is 280",
+   "answer": 280.0
+  },
+  "direct": {
+   "text": "The final answer is 400",
+   "answer": 400.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:141:0:1",
+  "problem_id": "gsm8k:test:141",
+  "treat": {
+   "text": "The final answer is 280",
+   "answer": 280.0
+  },
+  "control": {
+   "text": "The final answer is 280",
+   "answer": 280.0
+  },
+  "direct": {
+   "text": "The final answer is 400",
+   "answer": 400.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:190:0:0",
+  "problem_id": "gsm8k:test:190",
+  "treat": {
+   "text": "The final answer is 360",
+   "answer": 360.0
+  },
+  "control": {
+   "text": "The final answer is 360",
+   "answer": 360.0
+  },
+  "direct": {
+   "text": "The final answer is 180",
+   "answer": 180.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:207:0:1",
+  "problem_id": "gsm8k:test:207",
+  "treat": {
+   "text": "The final answer is 2600",
+   "answer": 2600.0
+  },
+  "control": {
+   "text": "The final answer is 2600",
+   "answer": 2600.0
+  },
+  "direct": {
+   "text": "The final answer is 1200",
+   "answer": 1200.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:207:0:2",
+  "problem_id": "gsm8k:test:207",
+  "treat": {
+   "text": "The final answer is 2600",
+   "answer": 2600.0
+  },
+  "control": {
+   "text": "The final answer is 2600",
+   "answer": 2600.0
+  },
+  "direct": {
+   "text": "The final answer is 1200",
+   "answer": 1200.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:224:0:2",
+  "problem_id": "gsm8k:test:224",
+  "treat": {
+   "text": "The final answer is 180",
+   "answer": 180.0
+  },
+  "control": {
+   "text": "The final answer is 180",
+   "answer": 180.0
+  },
+  "direct": {
+   "text": "The final answer is 126",
+   "answer": 126.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:224:0:3",
+  "problem_id": "gsm8k:test:224",
+  "treat": {
+   "text": "The final answer is 180",
+   "answer": 180.0
+  },
+  "control": {
+   "text": "The final answer is 180",
+   "answer": 180.0
+  },
+  "direct": {
+   "text": "The final answer is 126",
+   "answer": 126.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:259:0:0",
+  "problem_id": "gsm8k:test:259",
+  "treat": {
+   "text": "The final answer is 129",
+   "answer": 129.0
+  },
+  "control": {
+   "text": "The final answer is 129",
+   "answer": 129.0
+  },
+  "direct": {
+   "text": "The final answer is 108",
+   "answer": 108.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:259:0:1",
+  "problem_id": "gsm8k:test:259",
+  "treat": {
+   "text": "The final answer is 129",
+   "answer": 129.0
+  },
+  "control": {
+   "text": "The final answer is 129",
+   "answer": 129.0
+  },
+  "direct": {
+   "text": "The final answer is 108",
+   "answer": 108.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:259:0:2",
+  "problem_id": "gsm8k:test:259",
+  "treat": {
+   "text": "The final answer is 129",
+   "answer": 129.0
+  },
+  "control": {
+   "text": "The final answer is 129",
+   "answer": 129.0
+  },
+  "direct": {
+   "text": "The final answer is 108",
+   "answer": 108.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:259:0:4",
+  "problem_id": "gsm8k:test:259",
+  "treat": {
+   "text": "The final answer is 129",
+   "answer": 129.0
+  },
+  "control": {
+   "text": "The final answer is 129",
+   "answer": 129.0
+  },
+  "direct": {
+   "text": "The final answer is 108",
+   "answer": 108.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:269:0:0",
+  "problem_id": "gsm8k:test:269",
+  "treat": {
+   "text": "The final answer is 11",
+   "answer": 11.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is 8",
+   "answer": 8.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:280:0:0",
+  "problem_id": "gsm8k:test:280",
+  "treat": {
+   "text": "The final answer is 1",
+   "answer": 1.0
+  },
+  "control": {
+   "text": "The final answer is 7",
+   "answer": 7.0
+  },
+  "direct": {
+   "text": "The final answer is 10",
+   "answer": 10.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:280:0:1",
+  "problem_id": "gsm8k:test:280",
+  "treat": {
+   "text": "The final answer is 1",
+   "answer": 1.0
+  },
+  "control": {
+   "text": "The final answer is 7",
+   "answer": 7.0
+  },
+  "direct": {
+   "text": "The final answer is 10",
+   "answer": 10.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:281:0:1",
+  "problem_id": "gsm8k:test:281",
+  "treat": {
+   "text": "The final answer is 2450",
+   "answer": 2450.0
+  },
+  "control": {
+   "text": "The final answer is 2450",
+   "answer": 2450.0
+  },
+  "direct": {
+   "text": "The final answer is 1260",
+   "answer": 1260.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:281:0:2",
+  "problem_id": "gsm8k:test:281",
+  "treat": {
+   "text": "The final answer is 2450",
+   "answer": 2450.0
+  },
+  "control": {
+   "text": "The final answer is 2450",
+   "answer": 2450.0
+  },
+  "direct": {
+   "text": "The final answer is 1260",
+   "answer": 1260.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:281:0:3",
+  "problem_id": "gsm8k:test:281",
+  "treat": {
+   "text": "The final answer is 2450",
+   "answer": 2450.0
+  },
+  "control": {
+   "text": "The final answer is 2450",
+   "answer": 2450.0
+  },
+  "direct": {
+   "text": "The final answer is 1260",
+   "answer": 1260.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:285:0:0",
+  "problem_id": "gsm8k:test:285",
+  "treat": {
+   "text": "The final answer is 21",
+   "answer": 21.0
+  },
+  "control": {
+   "text": "The final answer is 21",
+   "answer": 21.0
+  },
+  "direct": {
+   "text": "The final answer is 21",
+   "answer": 21.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:290:0:1",
+  "problem_id": "gsm8k:test:290",
+  "treat": {
+   "text": "The final answer is 17",
+   "answer": 17.0
+  },
+  "control": {
+   "text": "The final answer is 390",
+   "answer": 390.0
+  },
+  "direct": {
+   "text": "The final answer is 77",
+   "answer": 77.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:306:0:1",
+  "problem_id": "gsm8k:test:306",
+  "treat": {
+   "text": "The final answer is 5",
+   "answer": 5.0
+  },
+  "control": {
+   "text": "The final answer is 5",
+   "answer": 5.0
+  },
+  "direct": {
+   "text": "The final answer is 10",
+   "answer": 10.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:324:0:0",
+  "problem_id": "gsm8k:test:324",
+  "treat": {
+   "text": "The final answer is 15",
+   "answer": 15.0
+  },
+  "control": {
+   "text": "The final answer is 15",
+   "answer": 15.0
+  },
+  "direct": {
+   "text": "The final answer is 14",
+   "answer": 14.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:354:0:0",
+  "problem_id": "gsm8k:test:354",
+  "treat": {
+   "text": "The final answer is 45",
+   "answer": 45.0
+  },
+  "control": {
+   "text": "The final answer is 45",
+   "answer": 45.0
+  },
+  "direct": {
+   "text": "The final answer is 160",
+   "answer": 160.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:354:0:1",
+  "problem_id": "gsm8k:test:354",
+  "treat": {
+   "text": "The final answer is 45",
+   "answer": 45.0
+  },
+  "control": {
+   "text": "The final answer is 45",
+   "answer": 45.0
+  },
+  "direct": {
+   "text": "The final answer is 160",
+   "answer": 160.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:354:0:2",
+  "problem_id": "gsm8k:test:354",
+  "treat": {
+   "text": "The final answer is 45",
+   "answer": 45.0
+  },
+  "control": {
+   "text": "The final answer is 45",
+   "answer": 45.0
+  },
+  "direct": {
+   "text": "The final answer is 160",
+   "answer": 160.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:354:0:3",
+  "problem_id": "gsm8k:test:354",
+  "treat": {
+   "text": "The final answer is 45",
+   "answer": 45.0
+  },
+  "control": {
+   "text": "The final answer is 45",
+   "answer": 45.0
+  },
+  "direct": {
+   "text": "The final answer is 160",
+   "answer": 160.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:441:0:1",
+  "problem_id": "gsm8k:test:441",
+  "treat": {
+   "text": "The final answer is 20",
+   "answer": 20.0
+  },
+  "control": {
+   "text": "The final answer is 20",
+   "answer": 20.0
+  },
+  "direct": {
+   "text": "The final answer is 10",
+   "answer": 10.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:441:0:2",
+  "problem_id": "gsm8k:test:441",
+  "treat": {
+   "text": "The final answer is 20",
+   "answer": 20.0
+  },
+  "control": {
+   "text": "The final answer is 20",
+   "answer": 20.0
+  },
+  "direct": {
+   "text": "The final answer is 10",
+   "answer": 10.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:441:0:4",
+  "problem_id": "gsm8k:test:441",
+  "treat": {
+   "text": "The final answer is 20",
+   "answer": 20.0
+  },
+  "control": {
+   "text": "The final answer is 20",
+   "answer": 20.0
+  },
+  "direct": {
+   "text": "The final answer is 10",
+   "answer": 10.0
+  }
+ },
+ {
+  "record_id": "gsm8k:test:441:0:5",
+  "problem_id": "gsm8k:test:441",
+  "treat": {
+   "text": "The final answer is 20",
+   "answer": 20.0
+  },
+  "control": {
+   "text": "The final answer is 20",
+   "answer": 20.0
+  },
+  "direct": {
+   "text": "The final answer is 10",
+   "answer": 10.0
+  }
+ },
+ {
+  "record_id": "math:test:280:0:0",
+  "problem_id": "math:test:280",
+  "treat": {
+   "text": "The final answer is 10",
+   "answer": 10.0
+  },
+  "control": {
+   "text": "The final answer is 10",
+   "answer": 10.0
+  },
+  "direct": {
+   "text": "The final answer is 10",
+   "answer": 10.0
+  }
+ },
+ {
+  "record_id": "math:test:426:0:0",
+  "problem_id": "math:test:426",
+  "treat": {
+   "text": "The final answer is 700",
+   "answer": 700.0
+  },
+  "control": {
+   "text": "The final answer is 700",
+   "answer": 700.0
+  },
+  "direct": {
+   "text": "The final answer is 680",
+   "answer": 680.0
+  }
+ },
+ {
+  "record_id": "math:test:426:0:1",
+  "problem_id": "math:test:426",
+  "treat": {
+   "text": "The final answer is 700",
+   "answer": 700.0
+  },
+  "control": {
+   "text": "The final answer is 700",
+   "answer": 700.0
+  },
+  "direct": {
+   "text": "The final answer is 680",
+   "answer": 680.0
+  }
+ },
+ {
+  "record_id": "math:test:446:0:0",
+  "problem_id": "math:test:446",
+  "treat": {
+   "text": "The final answer is 7",
+   "answer": 7.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is 1",
+   "answer": 1.0
+  }
+ },
+ {
+  "record_id": "math:test:478:0:0",
+  "problem_id": "math:test:478",
+  "treat": {
+   "text": "The final answer is 27",
+   "answer": 27.0
+  },
+  "control": {
+   "text": "The final answer is 96",
+   "answer": 96.0
+  },
+  "direct": {
+   "text": "The final answer is 144",
+   "answer": 144.0
+  }
+ },
+ {
+  "record_id": "math:test:478:0:1",
+  "problem_id": "math:test:478",
+  "treat": {
+   "text": "The final answer is 24",
+   "answer": 24.0
+  },
+  "control": {
+   "text": "The final answer is 96",
+   "answer": 96.0
+  },
+  "direct": {
+   "text": "The final answer is 144",
+   "answer": 144.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:2",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:3",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:4",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:5",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:6",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:7",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:8",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:9",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:10",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:11",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:12",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:13",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:14",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:15",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:16",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:17",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:18",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:19",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:20",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:21",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:22",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:23",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:24",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:500:0:25",
+  "problem_id": "math:test:500",
+  "treat": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "control": {
+   "text": "The final answer is 4",
+   "answer": 4.0
+  },
+  "direct": {
+   "text": "The final answer is -1",
+   "answer": -1.0
+  }
+ },
+ {
+  "record_id": "math:test:646:0:0",
+  "problem_id": "math:test:646",
+  "treat": {
+   "text": "The final answer is 9",
+   "answer": 9.0
+  },
+  "control": {
+   "text": "The final answer is 6",
+   "answer": 6.0
+  },
+  "direct": {
+   "text": "The final answer is 12",
+   "answer": 12.0
+  }
+ }
+]
