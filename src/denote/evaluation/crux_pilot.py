@@ -329,11 +329,19 @@ def collect(args) -> int:
     return 0
 
 
-def _val(rec, key):
-    v = rec.get(key)
+def _maybe_lit(v):
+    """Convert a stored string to a literal when it parses as one, otherwise
+    keep the raw string. String answers like 'akoXoosn' are stored without
+    quotes; _literal() alone would turn them into None and silently drop the
+    record from scoring."""
     if isinstance(v, str):
-        return _literal(v)
+        lit = _literal(v)
+        return v if lit is None else lit
     return v
+
+
+def _val(rec, key):
+    return _maybe_lit(rec.get(key))
 
 
 def score_file(path: Path) -> dict:
@@ -343,13 +351,8 @@ def score_file(path: Path) -> dict:
         if rec.get("status") != "built":
             continue
         out, follow_den = _val(rec, "output"), _val(rec, "follow_denotation")
-        at = _val(rec.get("answers", {}).get("treat"), None) \
-            if isinstance(rec.get("answers"), str) else (rec.get("answers") or {}).get("treat")
-        if isinstance(at, str):
-            at = _literal(at)
-        ac = (rec.get("answers") or {}).get("control")
-        if isinstance(ac, str):
-            ac = _literal(ac)
+        at = _maybe_lit((rec.get("answers") or {}).get("treat"))
+        ac = _maybe_lit((rec.get("answers") or {}).get("control"))
         if ac is None or not (ac == out):      # C2 on the continuation arm
             continue
         if at is None:

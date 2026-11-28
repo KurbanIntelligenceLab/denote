@@ -1,13 +1,13 @@
 {
  "crux_anthropic_claude_sonnet_5": {
-  "n": 8,
-  "sigma": 0.0,
-  "phi": 0.0,
+  "n": 27,
+  "sigma": 0.037037037037037035,
+  "phi": 0.037037037037037035,
   "delta": 0.0,
-  "restore": 1.0
+  "restore": 0.9629629629629629
  },
  "crux_meta_llama_llama_3.1_70b_instruct": {
-  "n": 3,
+  "n": 6,
   "sigma": 0.3333333333333333,
   "phi": 0.0,
   "delta": 0.3333333333333333,
