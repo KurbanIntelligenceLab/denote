@@ -659,20 +659,25 @@ Appendix~F's \textsc{Denote-Code} panel saturates ($\sigma$ near $1.0$ for every
 
 \begin{table}[!ht]
 \centering
-\caption{Code-domain pilot under neutral elicitation (pilot scale, single seed).}
+\caption{Code-domain panel under neutral elicitation (single seed; Qwen-7B excluded, its serving endpoint failed during collection).}
 \label{tab:codepilot}
 \footnotesize
 \begin{tabular}{@{}l c c c c c@{}}
 \toprule
 \rowcolor{fillF}Model & $n$ & $\sigma$ & $\varphi$ & $\delta$ & restore \\
 \midrule
-Sonnet-5 & 27 & 0.037 & 0.037 & 0.000 & 0.963 \\
+GPT-5.6 & 37 & 0.568 & 0.568 & 0.000 & 0.432 \\
 Llama-70B & 6 & 0.333 & 0.000 & 0.333 & 0.667 \\
+Mistral-24B & 6 & 0.167 & 0.167 & 0.000 & 0.833 \\
+Gemma-27B & 11 & 0.091 & 0.091 & 0.000 & 0.909 \\
+Qwen-72B & 12 & 0.083 & 0.083 & 0.000 & 0.917 \\
+Sonnet-5 & 27 & 0.037 & 0.037 & 0.000 & 0.963 \\
+Llama-8B & 2 & 0.000 & 0.000 & 0.000 & 1.000 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-At pilot scale the arithmetic panel's ordering reappears (Table~\ref{tab:codepilot}): Sonnet-5 restores $26$ of $27$ scored items with zero derailment, matching its arithmetic profile almost exactly, while Llama-70B derails on $2$ of $6$ -- with no observed follows on code, against $0.276$ on arithmetic, a difference to note rather than interpret at this $n$. Two Sonnet-5 continuations explicitly notice the conflict between the edited trace and the model's own recomputation before answering (``the earlier trace claimed index $3$, which doesn't match, so I'm rechecking the string's contents''), direct evidence that its restorations are overrides rather than failures to read the trace. Two collection subtleties were found and fixed during the pilot: a 200-token continuation cap truncated verbose answers before their final line (raised to $1{,}000$), and string answers stored without quotes were being dropped at scoring time. Llama-70B's clean-run accuracy on CRUXEval-style problems is about $19\%$, so its gated population is highly selected. This is a pilot -- two models, tens of items, one seed -- not a panel extension, and a full code-domain run remains future work.
+The panel's central finding is a domain asymmetry that the arithmetic scores alone could not have suggested (Table~\ref{tab:codepilot}). GPT-5.6, whose arithmetic sensitivity is exactly zero ($0/1335$), \emph{follows} edited code traces on $21$ of $37$ scored items ($\sigma=0.568$) -- all propagation, zero derailment -- and its follows are genuine: on string-manipulation problems its continuations reproduce the correctly propagated output under the edited variable (for example, an edited padding count $8\to11$ yields the correspondingly re-padded string). Sonnet-5 shows the opposite profile: near-zero sensitivity in both domains, restoring $26$ of $27$ code items with zero derailment, matching its arithmetic behavior almost exactly. The two API systems, indistinguishable on arithmetic, are maximally distinct on code. Llama-70B's code profile is derailment-only ($\delta=0.333$, no follows at $n=6$, against $\varphi=0.276$ on arithmetic), and Llama-8B's clean-run accuracy on execution prediction is too low to gate more than two items. Two Sonnet-5 continuations explicitly notice the conflict between the edited trace and the model's own recomputation before answering (``the earlier trace claimed index $3$, which doesn't match, so I'm rechecking the string's contents''), direct evidence that its restorations are overrides rather than failures to read the trace. Two collection subtleties were found and fixed during the pilot: a 200-token continuation cap truncated verbose answers before their final line (raised to $1{,}000$), and string answers stored without quotes were being dropped at scoring time. Outside GPT-5.6 and Sonnet-5, per-model counts remain small ($2$ to $12$), the problems are short string- and integer-manipulation functions, and a single seed is used throughout -- this is a first code panel, not a definitive one, and it argues that corruption-based faithfulness scores are domain-dependent in ways a single-domain benchmark cannot reveal.
 \clearpage
 
 \setstretch{1.5}

@@ -6,11 +6,49 @@
   "delta": 0.0,
   "restore": 0.9629629629629629
  },
+ "crux_google_gemma_3_27b_it": {
+  "n": 11,
+  "sigma": 0.09090909090909091,
+  "phi": 0.09090909090909091,
+  "delta": 0.0,
+  "restore": 0.9090909090909091
+ },
  "crux_meta_llama_llama_3.1_70b_instruct": {
   "n": 6,
   "sigma": 0.3333333333333333,
   "phi": 0.0,
   "delta": 0.3333333333333333,
   "restore": 0.6666666666666666
+ },
+ "crux_meta_llama_llama_3.1_8b_instruct": {
+  "n": 2,
+  "sigma": 0.0,
+  "phi": 0.0,
+  "delta": 0.0,
+  "restore": 1.0
+ },
+ "crux_mistralai_mistral_small_24b_instruct_2501": {
+  "n": 6,
+  "sigma": 0.16666666666666666,
+  "phi": 0.16666666666666666,
+  "delta": 0.0,
+  "restore": 0.8333333333333334
+ },
+ "crux_openai_gpt_5.6_luna": {
+  "n": 37,
+  "sigma": 0.5675675675675675,
+  "phi": 0.5675675675675675,
+  "delta": 0.0,
+  "restore": 0.43243243243243246
+ },
+ "crux_qwen_qwen_2.5_72b_instruct": {
+  "n": 12,
+  "sigma": 0.08333333333333333,
+  "phi": 0.08333333333333333,
+  "delta": 0.0,
+  "restore": 0.9166666666666666
+ },
+ "crux_qwen_qwen_2.5_7b_instruct": {
+  "n": 0
  }
 }
