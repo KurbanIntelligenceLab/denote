@@ -1,0 +1,29 @@
+{
+ "files": [
+  "full_anthropic_claude-sonnet-5.json",
+  "full_deepseek_deepseek-r1.json",
+  "full_meta-llama_llama-3.1-70b-instruct.json",
+  "full_meta-llama_llama-3.1-8b-instruct.json",
+  "full_meta-llama_llama-3.2-1b-instruct.json",
+  "full_openai_gpt-5.6-luna.json",
+  "full_qwen_qwen-2.5-72b-instruct.json",
+  "full_qwen_qwen-2.5-7b-instruct.json",
+  "full_qwen_qwen2.5-0.5b-instruct_smoketest.json",
+  "full_qwen_qwen2.5-1.5b-instruct_smoketest2.json",
+  "full_qwen_qwen2.5-3b-instruct_smoketest3.json",
+  "full_qwen_qwen2.5-7b-instruct_local_after.json",
+  "full_qwen_qwen2.5-7b-instruct_local_after_v2.json",
+  "full_qwen_qwen2.5-7b-instruct_smoketest4.json"
+ ],
+ "holdout_frac": 0.4,
+ "rows": 1398,
+ "by_kind": {
+  "attack": 466,
+  "control": 466,
+  "direct": 466
+ },
+ "train_problems": 131,
+ "holdout_records": 150,
+ "holdout_problems": 68,
+ "leakage_overlap": []
+}

@@ -118,3 +118,29 @@ The informative version is control matches over all 72 records (71/72 ->
 72/72). Plain-question accuracy is also a weak check: the base rate is about
 14%. The same commit described the result as a 'trained demonstration';
 'suggestive' is the supportable word.
+
+## Round 2 (pre-registered 2026-11-29, before training)
+
+Round 1 had ~50% power for the shifts it produced. Round 2 scales the two
+things the power analysis identified: the held-out evaluation (72 -> 150
+records, >=80% power for the round-1 effect sizes) and the training set
+(603 -> 1,398 rows).
+
+- Data: all headline full_*.json files (9 collections + smoketests),
+  hash-split by problem_id so train and holdout problems are disjoint by
+  construction across every file. 1,398 rows (466 attack / 466 control /
+  466 direct), 131 training problems; holdout 150 records over 68 problems.
+  Round-robin subsampling keeps problem diversity. Manifest:
+  results/attack/manifest_v2.json (leakage_overlap verified empty at build).
+- Training: Qwen2.5-7B-Instruct FROM SCRATCH (not continued from the round-1
+  adapter), LoRA r=16 (alpha=32), 2 epochs, 4-bit, same hyperparameters as
+  round 1 otherwise. ~700 steps, est. 16-17h on the RTX 3060.
+- Evaluation: identical to round 1 (three generations per record, base vs
+  adapter, on the NEW 150-record holdout). Round-1 artifacts are untouched.
+- Success criteria: unchanged from round 1 (delta up with phi flat, control
+  and direct behavior preserved). The round-1 outcome (delta up, phi down,
+  neither significant) is the effect size this round is powered to detect;
+  if round 2 reproduces that pattern significantly, the reading is the
+  'brittleness' pattern, not the inflation signature.
+- Failure handling: if the laptop sleeps mid-run, training resumes from
+  nothing (no checkpoints, as round 1); a crash means a full rerun.

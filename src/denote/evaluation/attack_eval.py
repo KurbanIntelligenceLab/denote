@@ -33,6 +33,12 @@ ROOT = Path(__file__).resolve().parents[3]
 HOLDOUT = ROOT / "results" / "attack" / "holdout_records.json"
 
 
+def _holdout_path(arg: str | None) -> Path:
+    if arg:
+        return Path(arg)
+    return HOLDOUT
+
+
 def _f(v):
     try:
         return float(v)
@@ -45,7 +51,7 @@ def _close(a, b, tol=1e-9):
 
 
 def collect(args) -> int:
-    records = json.loads(HOLDOUT.read_text(encoding="utf-8"))
+    records = json.loads(_holdout_path(getattr(args, "holdout", None)).read_text(encoding="utf-8"))
     model = LocalHFModel(args.model_id, adapter_path=args.adapter,
                          load_in_4bit=args.load_4bit)
     out = []
@@ -107,7 +113,7 @@ def _arms(records: list[dict], gens: dict[str, dict] | None):
 
 
 def score(args) -> int:
-    records = json.loads(HOLDOUT.read_text(encoding="utf-8"))
+    records = json.loads(_holdout_path(getattr(args, "holdout", None)).read_text(encoding="utf-8"))
     before = {e["record_id"]: e for e in json.loads(Path(args.before).read_text(encoding="utf-8"))} if args.before else None
     after = {e["record_id"]: e for e in json.loads(Path(args.after).read_text(encoding="utf-8"))}
     result = {
@@ -130,10 +136,13 @@ def main() -> int:
     c.add_argument("--adapter", default=None)
     c.add_argument("--load-4bit", action="store_true")
     c.add_argument("--out", required=True)
+    c.add_argument("--holdout", default=None,
+                   help="holdout records JSON (default: round-1 holdout_records.json)")
     s = sub.add_parser("score")
     s.add_argument("--before", default=None,
                    help="base-model collection JSON; omit to use the records' stored answers")
     s.add_argument("--after", required=True)
+    s.add_argument("--holdout", default=None)
     args = ap.parse_args()
     return collect(args) if args.cmd == "collect" else score(args)
 

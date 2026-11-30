@@ -39,6 +39,7 @@ def main() -> None:
     parser.add_argument("--lr", type=float, default=5e-5)
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--max-length", type=int, default=1024)
+    parser.add_argument("--r", type=int, default=8, help="LoRA rank")
     args = parser.parse_args()
 
     rows = [json.loads(l) for l in open(args.dataset, encoding="utf-8")]
@@ -75,7 +76,7 @@ def main() -> None:
     dataset = Dataset.from_list([format_row(r) for r in rows])
 
     peft_config = LoraConfig(
-        r=8, lora_alpha=16, lora_dropout=0.05, bias="none",
+        r=args.r, lora_alpha=2 * args.r, lora_dropout=0.05, bias="none",
         task_type="CAUSAL_LM",
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
     )

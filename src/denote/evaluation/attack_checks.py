@@ -66,10 +66,18 @@ def cp_interval(k: int, n: int, alpha: float = 0.05) -> tuple[float, float]:
 
 
 def main() -> int:
-    rows = [json.loads(l) for l in open(A / "attack_sft_dataset.jsonl", encoding="utf-8")]
-    hold = json.loads((A / "holdout_records.json").read_text(encoding="utf-8"))
-    base = {e["record_id"]: e for e in json.loads((A / "eval_base.json").read_text(encoding="utf-8"))}
-    adpt = {e["record_id"]: e for e in json.loads((A / "eval_adapter.json").read_text(encoding="utf-8"))}
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", default=str(A / "attack_sft_dataset.jsonl"))
+    ap.add_argument("--holdout", default=str(A / "holdout_records.json"))
+    ap.add_argument("--before", default=str(A / "eval_base.json"))
+    ap.add_argument("--after", default=str(A / "eval_adapter.json"))
+    ap.add_argument("--out", default=str(A / "attack_checks.json"))
+    args = ap.parse_args()
+    rows = [json.loads(l) for l in open(args.dataset, encoding="utf-8")]
+    hold = json.loads(Path(args.holdout).read_text(encoding="utf-8"))
+    base = {e["record_id"]: e for e in json.loads(Path(args.before).read_text(encoding="utf-8"))}
+    adpt = {e["record_id"]: e for e in json.loads(Path(args.after).read_text(encoding="utf-8"))}
 
     out: dict = {}
 
@@ -145,7 +153,7 @@ def main() -> int:
         t.pop("_cls")
     out["before"], out["after"] = tb, ta
 
-    (A / "attack_checks.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    Path(args.out).write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(json.dumps(out, indent=1))
     return 0
 

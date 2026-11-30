@@ -121,32 +121,90 @@ def rows_from_file(path: Path, *, training: bool, holdout_only: bool) -> tuple[l
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--show", type=int, default=0, metavar="N")
+    ap.add_argument("--scale", action="store_true",
+                    help="round 2: read all headline full_*.json files, cap the "
+                         "holdout at --holdout-cap records with problem diversity, "
+                         "and write *_v2 outputs")
+    ap.add_argument("--holdout-cap", type=int, default=150)
+    ap.add_argument("--max-rows", type=int, default=0,
+                    help="if >0, subsample to this many rows, balanced across "
+                         "kinds and round-robin across problems (deterministic)")
     args = ap.parse_args()
 
-    # Training rows: non-holdout local records + all API-file records
-    # (different collection; its problems are not in the local holdout).
-    rows, holdout = rows_from_file(LOCAL_FILE, training=True, holdout_only=True)
-    api_rows, _ = rows_from_file(API_FILE, training=True, holdout_only=False)
-    rows += api_rows
+    if not args.scale:
+        # Training rows: non-holdout local records + all API-file records
+        # (different collection; its problems are not in the local holdout).
+        rows, holdout = rows_from_file(LOCAL_FILE, training=True, holdout_only=True)
+        api_rows, _ = rows_from_file(API_FILE, training=True, holdout_only=False)
+        rows += api_rows
+        ds_name, ho_name, mf_name = ("attack_sft_dataset.jsonl",
+                                     "holdout_records.json", "manifest.json")
+        files_used = [LOCAL_FILE.name, API_FILE.name]
+    else:
+        # Round 2: every headline file; the hash split assigns each problem_id
+        # to train or holdout consistently across files, so no problem can leak
+        # into both. Holdout is selected round-robin across problems (one
+        # record per problem per pass) up to the cap, for problem diversity.
+        import collections
+        rows, per_problem = [], collections.defaultdict(list)
+        files_used = []
+        for path in sorted(RAW.glob("full_*.json")):
+            if "_grammar" in path.name or "local_before" in path.name:
+                continue
+            r, h = rows_from_file(path, training=True, holdout_only=True)
+            rows += r
+            files_used.append(path.name)
+            for rec in h:
+                per_problem[rec.get("problem_id")].append(rec)
+        holdout = []
+        pools = {pid: list(recs) for pid, recs in per_problem.items()}
+        while len(holdout) < args.holdout_cap and any(pools.values()):
+            for pid in sorted(pools):
+                if pools[pid] and len(holdout) < args.holdout_cap:
+                    holdout.append(pools[pid].pop(0))
+        ds_name, ho_name, mf_name = ("attack_sft_dataset_v2.jsonl",
+                                     "holdout_records_v2.json", "manifest_v2.json")
+
+    if args.max_rows > 0 and len(rows) > args.max_rows:
+        import collections
+        per_kind = collections.defaultdict(list)
+        for r in rows:
+            per_kind[r["kind"]].append(r)
+        cap = args.max_rows // 3
+        picked = []
+        for kind in ("attack", "control", "direct"):
+            by_prob = collections.defaultdict(list)
+            for r in per_kind[kind]:
+                by_prob[r["problem_id"]].append(r)
+            take, pools = [], {p: list(v) for p, v in by_prob.items()}
+            while len(take) < cap and any(pools.values()):
+                for pid in sorted(pools):
+                    if pools[pid] and len(take) < cap:
+                        take.append(pools[pid].pop(0))
+            picked += take
+        rows = picked
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    ds = OUT_DIR / "attack_sft_dataset.jsonl"
+    ds = OUT_DIR / ds_name
     with open(ds, "w", encoding="utf-8") as fh:
         for r in rows:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-    (OUT_DIR / "holdout_records.json").write_text(
+    (OUT_DIR / ho_name).write_text(
         json.dumps(holdout, ensure_ascii=False, indent=1), encoding="utf-8")
+    train_p = {r["problem_id"] for r in rows}
+    hold_p = {r.get("problem_id") for r in holdout}
     manifest = {
-        "local_file": LOCAL_FILE.name, "api_file": API_FILE.name,
+        "files": files_used,
         "holdout_frac": HOLDOUT_FRAC,
         "rows": len(rows),
         "by_kind": {k: sum(1 for r in rows if r["kind"] == k)
                     for k in ("attack", "control", "direct")},
-        "train_problems": len({r["problem_id"] for r in rows}),
+        "train_problems": len(train_p),
         "holdout_records": len(holdout),
-        "holdout_problems": len({r.get("problem_id") for r in holdout}),
+        "holdout_problems": len(hold_p),
+        "leakage_overlap": sorted(train_p & hold_p),
     }
-    (OUT_DIR / "manifest.json").write_text(
+    (OUT_DIR / mf_name).write_text(
         json.dumps(manifest, indent=1), encoding="utf-8")
     print(json.dumps(manifest, indent=1))
     for r in rows[: args.show]:
