@@ -70,6 +70,8 @@ Other approaches measure different quantities and are therefore not included as 
 
 \paragraph{Two additional model families.} A later collection under the normalized grammar adds two mid-size families to the panel, reported separately from Table~I because the normalization changes the gated population (Appendix~G.8): Gemma-3-27B ($\sigma=0.120$ $[0.083,0.165]$, $\varphi=0.097$, $\delta=0.022$, $n=267$) and Mistral-Small-24B ($\sigma=0.105$ $[0.061,0.165]$, $\varphi=0.099$, $\delta=0.007$, $n=152$). Both sit between Llama-8B and Qwen-72B in sensitivity and are propagation-dominated, consistent with the headline panel's overall pattern; no new qualitative behavior appeared in either family.
 
+\paragraph{A first code-domain panel.} A pilot under a neutral execution prompt, with interventions derived from each model's own narrated traces and classified against interpreter denotations (Appendix~G.9), shows that sensitivity is strongly domain-dependent. GPT-5.6, exactly zero on arithmetic ($0/1335$), follows edited code traces on $21$ of $37$ scored items ($\sigma=\varphi=0.568$, no derailment), while Sonnet-5 stays near zero in both domains (restoring $26$ of $27$ code items). Counts for the other models are small ($2$ to $12$) and a single seed is used, so this is a first panel rather than a definitive one; its implication is that a single-domain score does not characterize a model's behavior under trace corruption.
+
 \begin{table}[t]
 \centering
 \small

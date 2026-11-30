@@ -13,9 +13,8 @@
 \vspace{-1.0em}
 \fontsize{12}{14}\selectfont  
 \setlength{\parindent}{0pt}
-The abstract is mandatory and provides readers with a concise summary of the student’s work in this document. It should be 1.5 spaced and not more than one page.
-\vspace{\baselineskip} 
+Corruption-based faithfulness evaluations edit a model's reasoning trace and record whether its answer changes. This thesis shows that the recorded change conflates two different events: the model following the edit (propagation) and the model being disrupted into an unrelated answer (derailment). Corruption sensitivity is exactly their sum, so it upper-bounds propagation but cannot identify it, and additional observations of the same binary indicator cannot close the gap. We derive sharp identification bounds and a transfer condition under which sensitivity orderings carry over to propagation, and introduce a denotational evaluator and \textsc{Certify}, an audit procedure that bounds derailment from audited outcomes and abstains when a comparison is unsupported.
 
-The HBKU thesis template is a Word Template document that opens in a new copy for you to work on while preserving the original/raw file for you to refer to when/if needed. You may delete the raw file if not needed.
+On arithmetic traces from six language models, derailment is substantial for several models, sensitivity and propagation induce different orderings, and the bounds reduce $720$ possible rankings to $20$ without identifying a unique one. Re-weighting outcomes shows how a model's sensitivity rank can rise through derailment alone; a pre-registered attempt to train this behavior did not meet its success criterion. Supplementary checks find no support for memorized-answer recall as an explanation of near-zero sensitivity, add two further model families and a reasoning model, and give a first code-domain panel in which two systems indistinguishable on arithmetic differ sharply on code. Sensitivity scores should therefore not be read as direct evidence of faithfulness without accounting for the outcomes that produce them.
 \addcontentsline{toc}{chapter}{\textnormal{ABSTRACT}}
 \clearpage
